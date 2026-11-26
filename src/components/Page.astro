@@ -166,7 +166,7 @@ const ld = {
           <img src={url('/brand/mark-on-dark.svg')} alt="" width="30" height="30" class="h-[1.9rem] w-[1.9rem]" />
           <span class="flex flex-col leading-none">
           <span class="display text-[0.85rem] leading-tight tracking-[-0.01em] sm:text-lg" lang="en">Sri Venkateshwara</span>
-          <span class="mt-1 text-[0.7rem] font-medium tracking-[0.12em] text-mist uppercase" lang="en">Motors · Anekal</span>
+          <span class="mt-1 hidden text-[0.7rem] font-medium tracking-[0.12em] text-mist uppercase sm:block" lang="en">Motors · Anekal</span>
           </span>
         </a>
         <nav aria-label="Sections" class:list={['hidden', lang === 'en' ? 'xl:block' : '2xl:block']}>
@@ -212,7 +212,8 @@ const ld = {
               <span data-open class="inline-flex items-center gap-2 text-white" hidden></span>
             </p>
             <h1 id="hero-title" class="mt-4 text-white">
-              <span class="display hero-name block max-w-[14ch] text-[clamp(2.3rem,5.4vw,4.75rem)]" lang="en">Sri Venkateshwara Motors</span>
+              <span class="display hero-name block whitespace-nowrap text-[clamp(1.9rem,8.6vw,3.4rem)] lg:text-[clamp(3rem,4.3vw,4.1rem)]" lang="en">Sri Venkateshwara</span>
+              <span class="hero-sub mt-3 flex items-center gap-4 text-[clamp(0.9rem,1.7vw,1.3rem)] font-semibold uppercase" lang="en"><span class="tracking-[0.42em]">Motors</span><span class="h-[3px] w-10 flex-none bg-accent" aria-hidden="true"></span><span class="tracking-[0.22em] text-mist">Anekal</span></span>
               <span class="mt-5 block max-w-xl text-[clamp(1.1rem,1.6vw,1.3rem)] font-normal text-white/85">{t.tagline}.</span>
             </h1>
             <p class="hero-next mt-6 flex items-baseline gap-3 text-[clamp(1.25rem,2.2vw,1.75rem)] font-semibold" aria-hidden="true">

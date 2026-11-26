@@ -1282,3 +1282,7 @@ h4 {
 .stage-tag {
   min-height: 0;
 }
+
+.hero-sub {
+  font-variation-settings: 'wdth' 125;
+}
