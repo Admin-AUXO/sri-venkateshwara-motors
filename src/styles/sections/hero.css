@@ -43,7 +43,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
   gap: 0.5rem;
+}
+
+.hero-in {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .hero-chip {
@@ -52,7 +60,8 @@
   gap: 0.5rem;
   min-height: 2.75rem;
   padding: 0 0.7rem;
-  white-space: nowrap;
+  max-width: 100%;
+  white-space: normal;
   border: 1px solid var(--line-night);
   border-radius: 4px;
   background: rgb(11 12 16 / 0.72);
@@ -306,23 +315,10 @@
   line-height: 1.35;
 }
 
-.fact-you {
-  margin-top: 0.25rem;
-  color: var(--color-ink-2);
-  font-size: 0.875rem;
-  line-height: 1.4;
-}
-
 :lang(kn) .fact-lab,
-:lang(ta) .fact-lab,
-:lang(kn) .fact-you,
-:lang(ta) .fact-you {
+:lang(ta) .fact-lab {
   font-size: 0.9375rem;
   line-height: 1.55;
-}
-
-.fact-cell.is-quiet .fact-you {
-  display: none;
 }
 
 .fact-note {
@@ -364,13 +360,6 @@
 
   .fact-lab {
     margin-top: 0.55rem;
-  }
-
-  .fact-you,
-  .fact-cell.is-quiet .fact-you {
-    display: block;
-    margin-top: auto;
-    padding-top: 0.5rem;
   }
 }
 

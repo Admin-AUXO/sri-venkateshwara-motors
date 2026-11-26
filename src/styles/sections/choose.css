@@ -89,11 +89,11 @@
   transition: opacity 300ms var(--ease), box-shadow 300ms var(--ease), transform 300ms var(--ease);
 }
 
-.ch-stories[data-chosen] .ch-story[aria-pressed='false'] {
+.ch-stories[data-chosen] .ch-story[aria-pressed='false'] .ch-story-media {
   opacity: 0.6;
 }
 
-.ch-stories[data-chosen] .ch-story[aria-pressed='false']:hover {
+.ch-stories[data-chosen] .ch-story[aria-pressed='false']:hover .ch-story-media {
   opacity: 1;
 }
 
@@ -102,6 +102,7 @@
 }
 
 .ch-story-media {
+  transition: opacity 300ms var(--ease);
   position: relative;
   display: block;
   aspect-ratio: 16 / 11;
@@ -1053,4 +1054,17 @@
     min-height: 20rem;
     padding: 1.5rem;
   }
+}
+
+.ch-seg-3 {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.ch-seg-3 > label {
+  flex: 1 1 auto;
+}
+
+.ch-seg span {
+  white-space: nowrap;
 }

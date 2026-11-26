@@ -954,13 +954,6 @@ html:lang(en) .v-copy {
   }
 }
 
-@media (min-width: 80rem) {
-  .area-towns .towns {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1.5rem;
-  }
-}
 
 @media (min-width: 48rem) {
   .area-map {
@@ -1014,4 +1007,97 @@ html:lang(en) .v-copy {
   #faq .f-col {
     grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
   }
+}
+
+.area-towns {
+  container-type: inline-size;
+}
+
+.town-name {
+  white-space: nowrap;
+}
+
+@container (min-width: 30rem) {
+  .area-towns .towns {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    column-gap: 1.5rem;
+  }
+}
+
+.b-models {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.b-models a {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  height: 100%;
+  padding: 0.9rem 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--color-white);
+  color: var(--color-ink);
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 200ms var(--ease);
+}
+
+.b-models a:hover {
+  border-color: var(--line-strong);
+}
+
+.b-models img {
+  height: 5.5rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.b-model-name {
+  font-weight: 700;
+}
+
+.b-model-meta {
+  font-size: 0.88rem;
+  color: var(--color-ink-2);
+}
+
+.b-models-note {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--color-ink-3);
+}
+
+.b-service {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 4px;
+  background: var(--color-night);
+  color: var(--color-white);
+}
+
+.b-service p {
+  max-width: 36rem;
+}
+
+.v-soon {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+}
+
+.v-quiet {
+  min-width: 0;
+}
+
+.v-quiet-name,
+.v-quiet-sub {
+  overflow-wrap: break-word;
 }

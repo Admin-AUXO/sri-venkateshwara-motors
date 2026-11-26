@@ -29,6 +29,7 @@ const scenes: string[] = [];
 const downs = [10, 20, 30, 40];
 const monthsList = [12, 24, 36, 48, 60];
 const kmList = [10, 20, 30, 40, 60, 80];
+const en = lang === 'en' ? undefined : 'en';
 const startOnRoad = Math.round((start.from * 1.15) / 500) * 500;
 ---
 <section id="choose" class="ch band-paper" aria-labelledby="choose-title" data-choose data-default={defaultModel}>
@@ -40,7 +41,7 @@ const startOnRoad = Math.round((start.from * 1.15) / 500) * 500;
 
     <div id="finder" data-track-from="finder" class="ch-finder">
       <h3 class="ch-q" id="ch-how">{c.howQ}</h3>
-      <ul class="ch-stories" role="group" aria-labelledby="ch-how" data-stories>
+      <ul class="ch-stories" aria-labelledby="ch-how" data-stories>
         {stories.map((s) => {
           const img = storyImages[s.image];
           const photo = s.image === 'xl100' || s.image === 'apache-life';
@@ -96,7 +97,7 @@ const startOnRoad = Math.round((start.from * 1.15) / 500) * 500;
             <span class="ch-badge" data-badge hidden>{c.bestFit}</span>
             <span class="ch-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
           </span>
-          <span class="ch-card-name">TVS {m.name}</span>
+          <span class="ch-card-name" lang={en}>TVS {m.name}</span>
           <span class="ch-card-meta"><span class="num ch-card-price">{inr(m.from)}</span><span class="num">{economyOf(m, lang)}</span></span>
         </button>
       </li>
@@ -107,11 +108,11 @@ const startOnRoad = Math.round((start.from * 1.15) / 500) * 500;
     <article class="ch-detail" data-detail data-model={start.name} aria-label={c.detail}>
       <div class="ch-stage">
         <span class="ch-badge ch-badge-lg" data-d="fit" hidden>{c.bestFit}</span>
-        <img data-d="img" class="ch-pic" src={pics.big[start.id]} alt={`TVS ${start.name}`} width="900" height="600" decoding="async" hidden={!pics.big[start.id]} />
+        <img data-d="img" class="ch-pic" src={pics.big[start.id]} alt={c.picAlt.replace('{model}', start.name)} data-tpl={c.picAlt} width="900" height="600" decoding="async" hidden={!pics.big[start.id]} />
         <span class="ch-ghost ch-ghost-lg" data-d="ghost" aria-hidden="true" hidden={!!pics.big[start.id]}>{start.name}</span>
       </div>
       <div class="ch-info">
-        <h3 class="display ch-name" data-d="name">TVS {start.name}</h3>
+        <h3 class="display ch-name" data-d="name" lang={en}>TVS {start.name}</h3>
         <p class="ch-pitch" data-d="pitch">{start.pitch[lang]}</p>
         <div class="ch-pricebox">
           <p class="label">{t.finder.from}</p>
@@ -148,11 +149,12 @@ const startOnRoad = Math.round((start.from * 1.15) / 500) * 500;
           <div class="result night band ch-result">
             <div class="ch-who">
               <span class="ch-who-pic"><img data-who-img src={pics.card[start.id]} alt="" width="76" height="48" hidden={!pics.card[start.id]} /></span>
-              <span class="ch-who-name" data-model-name>{start.name}</span>
+              <span class="ch-who-name" data-model-name lang={en}>{start.name}</span>
               <a href="#range" class="ch-who-change">{c.changeModel}</a>
             </div>
             <p class="ch-lead">{x.emiLead}</p>
             <p class="num ch-big" data-out="emi">—</p>
+            <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-status="emi" data-tpl={c.emiStatus}></p>
             <p class="ch-per">{t.costs.perMonth} · <span data-out="rateline" data-tpl={x.atRate}>{x.atRate.replace('{rate}', '11')}</span></p>
             <dl class="ch-trio">
               <div><dt>{t.costs.loan}</dt><dd class="num" data-out="loan">—</dd></div>
@@ -189,15 +191,16 @@ const startOnRoad = Math.round((start.from * 1.15) / 500) * 500;
           <div class="result night band ch-result">
             <div class="ch-who">
               <span class="ch-who-pic"><img data-who-img src={pics.card[start.id]} alt="" width="76" height="48" hidden={!pics.card[start.id]} /></span>
-              <span class="ch-who-name" data-model-name>{start.name}</span>
+              <span class="ch-who-name" data-model-name lang={en}>{start.name}</span>
               <a href="#range" class="ch-who-change">{c.changeModel}</a>
             </div>
             <p class="ch-lead">{x.runLead}</p>
             <p class="num ch-big" data-out="run">—</p>
+            <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-status="run" data-tpl={c.runStatus}></p>
             <p class="ch-per">{t.costs.perMonth} · <span class="num" data-out="perkm">—</span> {x.perKm}</p>
             <div class="ch-compare" data-compare-block hidden>
-              <div><p><span data-model-name>{start.name}</span><span class="num" data-out="runA">—</span></p><span class="ch-bar ch-bar-thin"><span data-bar="a" class="bar"></span></span></div>
-              <div><p><span data-compare-name></span><span class="num" data-out="runB">—</span></p><span class="ch-bar ch-bar-thin"><span data-bar="b" class="bar ch-bar-alt"></span></span></div>
+              <div><p><span data-model-name lang={en}>{start.name}</span><span class="num" data-out="runA">—</span></p><span class="ch-bar ch-bar-thin"><span data-bar="a" class="bar"></span></span></div>
+              <div><p><span data-compare-name lang={en}></span><span class="num" data-out="runB">—</span></p><span class="ch-bar ch-bar-thin"><span data-bar="b" class="bar ch-bar-alt"></span></span></div>
               <p class="ch-fine" data-out="diff"></p>
             </div>
             <button type="button" class="link-arrow ch-nudge" data-ev-nudge>{x.evNudge}<Icon name="arrow" /></button>
@@ -211,7 +214,7 @@ const startOnRoad = Math.round((start.from * 1.15) / 500) * 500;
               </div>
             </fieldset>
             <div class="field"><label for="run-compare">{x.compare}</label>
-              <select id="run-compare" name="compare"><option value="">{x.noCompare}</option>{models.map((m) => <option value={m.id}>TVS {m.name}</option>)}</select>
+              <select id="run-compare" name="compare"><option value="">{x.noCompare}</option>{models.map((m) => <option value={m.id} lang={en}>TVS {m.name}</option>)}</select>
             </div>
             <div class="ch-pair">
                 <div class="field"><label for="run-petrol">{t.costs.petrolPrice} <span class="font-normal text-ink-3">· {fuel.city}, {new Intl.DateTimeFormat(lang === 'en' ? 'en-IN' : lang === 'kn' ? 'kn-IN' : 'ta-IN', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(fuel.date))}</span></label><div class="stepper"><button type="button" data-step="-1" data-for="run-petrol" aria-label={c.minus}>−</button><input id="run-petrol" name="petrol" type="number" inputmode="decimal" min="50" max="200" step="0.5" value={fuel.price} /><button type="button" data-step="1" data-for="run-petrol" aria-label={c.plus}>+</button></div></div>

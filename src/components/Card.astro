@@ -1,4 +1,6 @@
 ---
+import anekLatin from '@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2?url';
+import Analytics from './Analytics.astro';
 import '../styles/global.css';
 import Icon from './Icon.astro';
 import Lockup from './Lockup.astro';
@@ -29,10 +31,11 @@ const quick = [
 <html lang={here.hreflang}>
   <head>
     <meta charset="utf-8" />
+    <link rel="preload" href={anekLatin} as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{c.title}</title>
     <meta name="description" content={t.description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href={self} />
     {langs.map((l) => <link rel="alternate" hreflang={l.hreflang} href={abs(cardPath(l.code))} />)}
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
@@ -40,59 +43,51 @@ const quick = [
     <meta property="og:title" content={c.title} />
     <meta property="og:description" content={t.tagline} />
     <meta property="og:url" content={self} />
+    <Analytics />
   </head>
   <body class="card-page night">
-    <main class="card-wrap">
-      <nav class="card-langs" aria-label="Language">
+    <main class="vc" data-track-from="card">
+      <nav class="lang-seg vc-langs" aria-label={({ en: 'Language', kn: 'ಭಾಷೆ', ta: 'மொழி' } as Record<string, string>)[lang]}>
         {langs.map((l) => <a href={url(cardPath(l.code))} lang={l.hreflang} hreflang={l.hreflang} aria-current={l.code === lang ? 'page' : undefined}>{l.label}</a>)}
       </nav>
 
-      <header class="mt-8">
-        <img src={url('/brand/mark-on-dark.svg')} alt="" width="76" height="56" class="h-14 w-auto" />
-        <h1 class="mt-6 text-[clamp(1.6rem,7.4vw,2.1rem)]"><Lockup /></h1>
-        {lang !== 'en' && <p class="mt-1 text-lg font-semibold">{site.names[lang]}</p>}
-        <p class="mt-2 text-mist">{t.tagline}</p>
-        <p data-open class="mt-4 inline-flex items-center gap-2 text-[0.95rem] font-medium" hidden></p>
+      <header class="vc-card">
+        <h1 class="vc-brand">
+          <img src={url('/brand/mark-on-dark.svg')} alt="" width="60" height="44" />
+          <Lockup />
+        </h1>
+        {lang !== 'en' && <p class="vc-local">{site.names[lang]}</p>}
+        <p class="vc-tag">{t.tagline.split('. ')[0].replace(/\.$/, '')}.</p>
+        <div class="vc-meta">
+          <p data-open class="vc-open" hidden></p>
+          <p class="vc-hours num">{c.hoursText}</p>
+        </div>
+        <a href={site.directionsUrl} class="vc-addr" target="_blank" rel="noopener" lang="en"><Icon name="pin" /><span>{site.street}, {site.locality} {site.postcode}</span></a>
       </header>
 
-      <a href={url('/contact.vcf')} class="btn btn-primary mt-8 w-full" download="sri-venkateshwara-motors.vcf"><Icon name="phone" />{c.save}</a>
-      <div class="mt-3 grid grid-cols-3 gap-2">
+      <a href={url('/contact.vcf')} class="btn btn-primary vc-save" download="sri-venkateshwara-motors.vcf"><Icon name="phone" />{c.save}</a>
+      <div class="vc-tiles">
         <a href={telHref} class="card-tile"><Icon name="phone" /><span>{c.call}</span></a>
         <a href={waHref(wt.hello)} class="card-tile" target="_blank" rel="noopener"><Icon name="chat" /><span>{c.whatsapp}</span></a>
         <a href={site.directionsUrl} class="card-tile" target="_blank" rel="noopener"><Icon name="pin" /><span>{c.directions}</span></a>
       </div>
 
-      <section class="mt-10" aria-labelledby="card-quick">
+      <section class="vc-quick" aria-labelledby="card-quick">
         <h2 id="card-quick" class="card-h">{c.quick}</h2>
-        <ul class="card-rows mt-3">
-          {quick.map((q) => <li><a href={q.href} target="_blank" rel="noopener"><Icon name={q.icon} /><span>{q.label}</span><Icon name="arrow" /></a></li>)}
+        <ul class="vc-chips">
+          {quick.map((q) => <li><a href={q.href} target="_blank" rel="noopener"><Icon name={q.icon} />{q.label}</a></li>)}
         </ul>
       </section>
 
-      <section class="mt-10" aria-labelledby="card-rooms">
-        <h2 id="card-rooms" class="card-h">{c.showrooms}</h2>
-        <ul class="card-rows mt-3">
-          {showrooms.map((r) => (
-            <li>
-              {r.status === 'open' ? (
-                <a href={r.directionsUrl} target="_blank" rel="noopener"><Icon name="pin" /><span><strong class="block">{r.area[lang]}</strong><span class="block text-[0.9rem] text-mist" lang="en">{r.street}</span></span><Icon name="arrow" /></a>
-              ) : (
-                <div class="card-row-soon"><Icon name="pin" /><span><strong class="block">{r.area[lang]}</strong><span class="block text-[0.9rem] text-mist">{c.soon}</span></span></div>
-              )}
-            </li>
-          ))}
-        </ul>
-        <p class="mt-4 text-[0.95rem] text-mist"><span class="font-semibold text-white">{c.hours}</span> · <span class="num">{c.hoursText}</span></p>
-      </section>
+      <p class="vc-more">{showrooms.some((r) => r.status !== 'open') && c.more}</p>
 
-      <div class="mt-10 grid gap-2">
-        <button type="button" class="btn btn-line w-full" data-share data-text={c.shareText} data-url={self} data-done={c.shared}>{c.share}</button>
-        <a href={url(here.path)} class="btn btn-line w-full">{c.website}<Icon name="arrow" /></a>
-        <a href={site.mapsUrl} class="link-arrow mx-auto mt-3 text-mist" target="_blank" rel="noopener">{c.review}<Icon name="arrow" /></a>
+      <div class="vc-foot">
+        <button type="button" class="btn btn-line" data-share data-text={c.shareText} data-url={self} data-done={c.shared}>{c.share}</button>
+        <a href={url(here.path)} class="btn btn-line">{c.website}<Icon name="arrow" /></a>
       </div>
+      <a href={site.mapsUrl} data-ev="Review Click" class="vc-review" target="_blank" rel="noopener">{c.review}<Icon name="arrow" /></a>
 
-      <p class="mt-12 text-center text-[0.8rem] text-mist">{t.footer.trademark}</p>
-      <p class="mt-3 text-center text-[0.8rem] text-mist">{t.footer.preview}</p>
+      <p class="vc-legal">{t.footer.trademark} {t.footer.preview}</p>
     </main>
 
     <script is:inline set:html={`

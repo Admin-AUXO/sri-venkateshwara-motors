@@ -51,7 +51,7 @@ const href = waHref(c.wa);
         <p class="cu-lede">{c.lede}</p>
       </div>
 
-      <ul class="cu-rail" data-cu-list>
+      <ul class="cu-rail" data-cu-list tabindex="0" aria-label={c.railLabel}>
         {showSamples
           ? samples.map((i) => (
               <li class={`cu-card cu-sample${i >= LIMIT ? ' cu-extra' : ''}`}>
@@ -68,14 +68,14 @@ const href = waHref(c.wa);
               <li class={`cu-card${i >= LIMIT ? ' cu-extra' : ''}`}>
                 <div class="cu-frame">
                   {x.img ? (
-                    <Image src={x.img} alt={c.photoAlt.replace('{name}', x.firstName).replace('{town}', x.town).replace('{model}', x.modelName)} widths={[360, 560, 800]} sizes="(min-width: 768px) 25vw, 72vw" loading="lazy" />
+                    <Image src={x.img} alt={c.photoAlt.replace('{name}', x.firstName).replace('{model}', x.modelName)} widths={[360, 560, 800]} sizes="(min-width: 768px) 25vw, 72vw" loading="lazy" />
                   ) : (
                     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5" /></svg>
                   )}
                 </div>
                 <div class="cu-cap">
                   <p class="cu-who">{x.firstName}, {x.town}</p>
-                  <p class="cu-meta"><span>TVS {x.modelName}</span><span class="num">{monthOf(x.month)}</span></p>
+                  <p class="cu-meta"><span lang={lang === 'en' ? undefined : 'en'}>TVS {x.modelName}</span><span class="num">{monthOf(x.month)}</span></p>
                   {x.story && <blockquote class="cu-story" lang={x.story.other}>{x.story.text}</blockquote>}
                 </div>
               </li>

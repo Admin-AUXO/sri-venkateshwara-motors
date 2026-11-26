@@ -1,4 +1,6 @@
 ---
+import anekLatin from '@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2?url';
+import Analytics from './Analytics.astro';
 import '../styles/global.css';
 import '../styles/sections/visit.css';
 import { Image, getImage } from 'astro:assets';
@@ -12,7 +14,10 @@ import { site, waHref, showrooms } from '../data/site';
 import { extra } from '../data/extra';
 import { mapCopy } from '../data/places';
 import { visitCopy, branchPath } from '../data/copy-visit';
-import { weekDays } from '../lib/page-helpers';
+import { weekDays, buildPics, inr } from '../lib/page-helpers';
+import { models, economyOf } from '../data/models';
+import { chooseCopy } from '../data/copy-choose';
+import { waText } from '../data/wa';
 import { abs, url, noindex } from '../lib/url';
 import { photo } from '../lib/photos';
 const storefront = photo('storefront-day');
@@ -31,6 +36,10 @@ const mc = mapCopy[lang];
 const here = langs.find((l) => l.code === lang)!;
 const days = weekDays(lang);
 const area = r.area[lang];
+const pics = await buildPics();
+const popular = ['jupiter-110', 'xl100', 'apache-rtr-160', 'raider-125', 'iqube', 'ntorq-125'].map((id) => models.find((m) => m.id === id)!).filter(Boolean);
+const cc = chooseCopy[lang];
+const wtx = waText[lang];
 const title = v.branchTitle.replace('{area}', area);
 const description = v.branchDesc.replace('{area}', area);
 const canonical = abs(branchPath(lang, id));
@@ -41,7 +50,7 @@ const jpg = await getImage({ src: storefront, width: 1200, format: 'jpg' });
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'MotorcycleDealer',
-  '@id': `${canonical}#dealer`,
+  '@id': abs(`/showrooms/${r.id}/#dealer`),
   name: `${site.name}, ${r.area.en}`,
   url: canonical,
   telephone: site.phoneE164,
@@ -55,11 +64,13 @@ const ld = {
   ],
   brand: { '@type': 'Brand', name: 'TVS Motor Company' },
   inLanguage: here.hreflang,
-  parentOrganization: { '@type': 'Organization', name: 'Sri Venkateshwara Motors' }
+  parentOrganization: { '@id': abs('/#org') },
+  sameAs: [site.mapsUrl],
+  areaServed: site.areas.map((name) => ({ '@type': 'Place', name })),
+  currenciesAccepted: 'INR',
+  makesOffer: ['Test ride', 'Two-wheeler finance', 'Vehicle exchange', 'Two-wheeler service and repair'].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } }))
 };
 const visitData = { hours: site.hours, t: { open: t.open, closed: t.closed, opensAt: t.opensAt, closesAt: t.closesAt } };
-const analyticsDomain = import.meta.env.PUBLIC_ANALYTICS_DOMAIN;
-const analyticsSrc = import.meta.env.PUBLIC_ANALYTICS_SRC ?? 'https://plausible.io/js/script.js';
 const more = [
   { label: t.nav.finder, href: home('#finder') },
   { label: t.nav.costs, href: home('#costs') },
@@ -70,6 +81,7 @@ const more = [
 <html lang={here.hreflang}>
   <head>
     <meta charset="utf-8" />
+    <link rel="preload" href={anekLatin} as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -86,12 +98,12 @@ const more = [
     <meta property="og:image" content={new URL(ogImage.src, Astro.site).href} />
     <meta property="og:locale" content={here.hreflang.replace('-', '_')} />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-    {analyticsDomain && <script is:inline defer data-domain={analyticsDomain} src={analyticsSrc}></script>}
+    <Analytics />
   </head>
-  <body class="pb-20 md:pb-0">
+  <body class="pb-20 md:pb-0" data-showroom={r.id}>
     <Header lang={lang} />
     <main>
-      <section id="visit" class="bg-white py-[var(--space-section)]" aria-labelledby="branch-title">
+      <section id="visit" class="band-white py-[var(--space-section)]" aria-labelledby="branch-title">
         <div class="wrap">
           <a href={home('#visit')} class="link-arrow mb-6">{v.all}</a>
           <div class="b-hero">
@@ -124,7 +136,28 @@ const more = [
           </div>
         </div>
       </section>
-      <section class="bg-paper py-[var(--space-section)]" aria-labelledby="route-title">
+      <section class="band-paper py-[var(--space-section)]" aria-labelledby="models-title">
+        <div class="wrap">
+          <h2 id="models-title" class="display h-col">{v.modelsTitle.replace('{area}', area)}</h2>
+          <ul class="b-models">
+            {popular.map((m) => (
+              <li>
+                <a href={home(`#model=${m.id}`)} data-model={m.name}>
+                  {pics.card[m.id] && <img src={pics.card[m.id]} alt="" width="190" height="120" loading="lazy" decoding="async" />}
+                  <span class="b-model-name" lang="en">TVS {m.name}</span>
+                  <span class="b-model-meta num">{inr(m.from)} · {economyOf(m, lang)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="b-models-note">{cc.shelfNote}</p>
+          <div class="b-service">
+            <p>{v.serviceLine}</p>
+            <a href={waHref(wtx.service)} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="wrench" />{t.service.book}</a>
+          </div>
+        </div>
+      </section>
+      <section class="band-white py-[var(--space-section)]" aria-labelledby="route-title">
         <div class="wrap">
           <div class="v-head">
             <h2 id="route-title" class="display h-col">{mc.title}</h2>

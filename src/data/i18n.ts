@@ -66,7 +66,7 @@ export interface Copy {
 
 export const copy: Record<Lang, Copy> = {
   en: {
-    title: 'Sri Venkateshwara Motors | TVS two-wheelers, Anekal',
+    title: 'Sri Venkateshwara Motors | TVS Showroom & Service, Anekal',
     description: 'Our Anekal showroom is on Anekal–Hosur Road, with two more showrooms coming soon. TVS Jupiter, Raider, Apache, iQube and more. Call 082173 06680.',
     tagline: 'TVS two-wheelers, test rides and service. Main showroom on Anekal–Hosur Road.',
     nav: { finder: 'Choose your TVS', costs: 'Costs and EMI', after: 'After you choose', service: 'Service', visit: 'Showrooms', faq: 'Questions' },
@@ -156,7 +156,7 @@ export const copy: Record<Lang, Copy> = {
     }
   },
   kn: {
-    title: 'ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್ | TVS ಟೂ-ವೀಲರ್‌ಗಳು, ಆನೇಕಲ್',
+    title: 'ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್ | ಆನೇಕಲ್ TVS ಶೋರೂಂ ಮತ್ತು ಸರ್ವಿಸ್',
     description: 'ನಮ್ಮ ಆನೇಕಲ್ ಶೋರೂಂ ಆನೇಕಲ್–ಹೊಸೂರು ರಸ್ತೆಯಲ್ಲಿದೆ, ಇನ್ನೆರಡು ಶೋರೂಂಗಳು ಶೀಘ್ರದಲ್ಲೇ. TVS ಜುಪಿಟರ್, ರೈಡರ್, ಅಪಾಚೆ, iQube ಮತ್ತು ಇನ್ನಷ್ಟು. ಕರೆ: 082173 06680.',
     tagline: 'TVS ಟೂ-ವೀಲರ್, ಟೆಸ್ಟ್ ರೈಡ್ ಮತ್ತು ಸರ್ವಿಸ್. ಮುಖ್ಯ ಶೋರೂಂ ಆನೇಕಲ್–ಹೊಸೂರು ರಸ್ತೆಯಲ್ಲಿ.',
     nav: { finder: 'ನಿಮ್ಮ TVS ಆರಿಸಿ', costs: 'ಖರ್ಚು, EMI', after: 'ಆಯ್ಕೆ ಮಾಡಿದ ನಂತರ', service: 'ಸರ್ವಿಸ್', visit: 'ಶೋರೂಂಗಳು', faq: 'ಪ್ರಶ್ನೆಗಳು' },
@@ -246,7 +246,7 @@ export const copy: Record<Lang, Copy> = {
     }
   },
   ta: {
-    title: 'ஸ்ரீ வெங்கடேஸ்வரா மோட்டார்ஸ் | TVS டூ-வீலர்கள், ஆனேக்கல்',
+    title: 'ஸ்ரீ வெங்கடேஸ்வரா மோட்டார்ஸ் | ஆனேக்கல் TVS ஷோரூம் & சர்வீஸ்',
     description: 'எங்க ஆனேக்கல் ஷோரூம் ஆனேக்கல்–ஓசூர் சாலையில் இருக்கு, இன்னும் ரெண்டு ஷோரூம்கள் விரைவில். TVS ஜூபிடர், ரைடர், அப்பாச்சி, iQube இன்னும் பல. போன்: 082173 06680.',
     tagline: 'TVS டூ-வீலர், டெஸ்ட் ரைடு மற்றும் சர்வீஸ். முதன்மை ஷோரூம் ஆனேக்கல்–ஓசூர் சாலையில்.',
     nav: { finder: 'உங்க TVS-ஐ தேர்ந்தெடுங்க', costs: 'செலவு, EMI', after: 'தேர்ந்தெடுத்த பின்', service: 'சர்வீஸ்', visit: 'ஷோரூம்கள்', faq: 'கேள்விகள்' },

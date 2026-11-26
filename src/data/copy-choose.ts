@@ -26,6 +26,9 @@ export interface ChooseCopy {
   next: string;
   minus: string;
   plus: string;
+  picAlt: string;
+  emiStatus: string;
+  runStatus: string;
 }
 
 export const chooseCopy: Record<Lang, ChooseCopy> = {
@@ -54,7 +57,10 @@ export const chooseCopy: Record<Lang, ChooseCopy> = {
     previous: 'Previous',
     next: 'Next',
     minus: 'Decrease',
-    plus: 'Increase'
+    plus: 'Increase',
+    picAlt: 'TVS {model}, side view',
+    emiStatus: 'Example EMI {emi} a month',
+    runStatus: 'Running cost about {cost} a month'
   },
   kn: {
     title: 'ನಿಮ್ಮ TVS ಆರಿಸಿ',
@@ -81,7 +87,10 @@ export const chooseCopy: Record<Lang, ChooseCopy> = {
     previous: 'ಹಿಂದಿನದು',
     next: 'ಮುಂದಿನದು',
     minus: 'ಕಡಿಮೆ',
-    plus: 'ಹೆಚ್ಚು'
+    plus: 'ಹೆಚ್ಚು',
+    picAlt: 'TVS {model}, ಪಕ್ಕದಿಂದ ನೋಟ',
+    emiStatus: 'ಮಾದರಿ EMI ತಿಂಗಳಿಗೆ {emi}',
+    runStatus: 'ಓಡಿಸುವ ಖರ್ಚು ತಿಂಗಳಿಗೆ ಸುಮಾರು {cost}'
   },
   ta: {
     title: 'உங்க TVS-ஐ தேர்ந்தெடுங்க',
@@ -108,6 +117,9 @@ export const chooseCopy: Record<Lang, ChooseCopy> = {
     previous: 'முந்தையது',
     next: 'அடுத்தது',
     minus: 'குறை',
-    plus: 'கூட்டு'
+    plus: 'கூட்டு',
+    picAlt: 'TVS {model}, பக்கவாட்டுப் பார்வை',
+    emiStatus: 'மாதிரி EMI மாதத்துக்கு {emi}',
+    runStatus: 'ஓட்டும் செலவு மாதத்துக்கு சுமார் {cost}'
   }
 };

@@ -17,6 +17,10 @@ function attach(rail: HTMLElement) {
   btn.type = 'button';
   btn.className = dark ? 'rail-hint is-dark' : 'rail-hint';
   btn.setAttribute('aria-label', more);
+  btn.setAttribute('aria-hidden', 'true');
+  btn.tabIndex = -1;
+  btn.style.width = '2.75rem';
+  btn.style.height = '2.75rem';
   btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   host.appendChild(btn);
   const place = () => {
@@ -39,12 +43,11 @@ function attach(rail: HTMLElement) {
 }
 
 function scan() {
-  document.querySelectorAll<HTMLElement>('main *').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('main ul, main ol, main [data-shelf], main [class*="rail"]').forEach((el) => {
     if (el.children.length > 1 && scrollable(el)) attach(el);
   });
 }
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan);
-else scan();
-addEventListener('load', scan);
+if (document.readyState === 'complete') scan();
+else addEventListener('load', scan);
 export {};

@@ -1,4 +1,6 @@
 ---
+import anekLatin from '@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2?url';
+import Analytics from './Analytics.astro';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import { copy, langs, type Lang } from '../data/i18n';
@@ -32,8 +34,6 @@ const t = copy[lang];
 const here = langs.find((l) => l.code === lang)!;
 const canonical = abs(here.path);
 
-const analyticsDomain = import.meta.env.PUBLIC_ANALYTICS_DOMAIN;
-const analyticsSrc = import.meta.env.PUBLIC_ANALYTICS_SRC ?? 'https://plausible.io/js/script.js';
 const pics = await buildPics();
 const cc = chooseCopy[lang];
 const wt = waText[lang];
@@ -79,32 +79,19 @@ const ld = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'MotorcycleDealer',
-      '@id': abs('/#dealer'),
+      '@type': 'Organization',
+      '@id': abs('/#org'),
       name: site.name,
-      alternateName: [site.names.kn, site.names.ta, 'Sri Venkateshwara TVS', 'Sri Venkateshwara Motors - TVS Showroom'],
+      alternateName: [site.names.kn, site.names.ta, 'Sri Venkateshwara TVS'],
       url: abs('/'),
-      telephone: site.phoneE164,
-      image: new URL(storefrontJpg.src, Astro.site).href,
-      address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: site.locality, addressRegion: site.region, postalCode: site.postcode, addressCountry: site.country },
-      geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
-      hasMap: site.mapsUrl,
-      sameAs: [site.mapsUrl],
       logo: abs('/brand/badge.svg'),
-      openingHoursSpecification: [
-        { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '19:00' },
-        { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '09:00', closes: '17:00' }
-      ],
-      areaServed: site.areas.map((name) => ({ '@type': 'Place', name })),
-      brand: { '@type': 'Brand', name: 'TVS Motor Company' },
-      department: showrooms.filter((r) => r.status === 'open').map((r) => ({ '@id': abs(`/showrooms/${r.id}/#dealer`) })),
-      currenciesAccepted: 'INR',
-      makesOffer: [
-        ...models.map((m) => ({ '@type': 'Offer', itemOffered: { '@type': 'Product', name: `TVS ${m.name}`, brand: { '@type': 'Brand', name: 'TVS' }, category: m.segment } })),
-        ...['Test ride', 'Two-wheeler finance', 'Vehicle exchange', 'Two-wheeler service and repair'].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } }))
-      ]
+      image: new URL(storefrontJpg.src, Astro.site).href,
+      telephone: site.phoneE164,
+      sameAs: [site.mapsUrl],
+      subOrganization: showrooms.filter((r) => r.status === 'open').map((r) => ({ '@id': abs(`/showrooms/${r.id}/#dealer`) }))
     },
-    { '@type': 'WebPage', '@id': canonical, url: canonical, name: t.title, description: t.description, inLanguage: here.hreflang, about: { '@id': abs('/#dealer') } },
+    { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: site.name, inLanguage: ['en-IN', 'kn-IN', 'ta-IN'], publisher: { '@id': abs('/#org') } },
+    { '@type': 'WebPage', '@id': canonical, url: canonical, name: t.title, description: t.description, inLanguage: here.hreflang, about: { '@id': abs('/#org') }, isPartOf: { '@id': abs('/#website') } },
     { '@type': 'FAQPage', inLanguage: here.hreflang, mainEntity: t.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
   ]
 };
@@ -113,6 +100,7 @@ const ld = {
 <html lang={here.hreflang}>
   <head>
     <meta charset="utf-8" />
+    <link rel="preload" href={anekLatin} as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{t.title}</title>
     <meta name="description" content={t.description} />
@@ -134,15 +122,14 @@ const ld = {
     <meta name="geo.placename" content="Anekal" />
     <meta name="geo.position" content={`${site.geo.lat};${site.geo.lng}`} />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-    {analyticsDomain && <script is:inline defer data-domain={analyticsDomain} src={analyticsSrc}></script>}
-    {analyticsDomain && <script is:inline set:html="window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}"></script>}
+    <Analytics />
   </head>
   <body class="pb-20 md:pb-0">
-    <a href="#finder" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn btn-primary">{t.nav.finder}</a>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn btn-primary">{({ en: 'Skip to content', kn: 'ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ', ta: 'முக்கிய உள்ளடக்கத்துக்குச் செல்லவும்' })[lang]}</a>
 
     <Header lang={lang} />
 
-    <main>
+    <main id="main" tabindex="-1">
       <Hero lang={lang} />
       <Facts lang={lang} />
       <Visit lang={lang} />

@@ -1,22 +1,29 @@
-# Photo brief for Sri Venkateshwara Motors
+# Photos: what to shoot and where it goes
 
-The site now runs on a few showroom photos taken from the Google listing. Most of them are phone snapshots: dim, tilted, and with customers in frame. This list says what each new photo is for, where it appears, and how to take it. One good session per showroom covers everything.
+The site runs on stand-in photos from the Google listing. Each row below is one photo to take, the file name to save it as, and where the site uses it. Photos with a file name replace their stand-in automatically on the next build (drop them in `src/assets/photos/`). How to take each one is further down.
+
+| Priority | Shot | Save as | Used on the site |
+|---|---|---|---|
+| 1 | Storefront, day (shot 1) | `src/assets/photos/storefront-day.jpg` | Hero, Our showrooms card, Anekal page, WhatsApp/Google link preview |
+| 1 | Service bay at work (shot 6) | `src/assets/photos/service-bay.jpg` | Service and repairs |
+| 1 | Delivery moment (shot 8) | `src/assets/photos/delivery.jpg` | After you choose, "Bring it home on your day" |
+| 1 | Every new customer (shot 13) | `src/assets/customers/YYYY-MM-firstname-model.jpg` + an entry in `src/data/customers.ts` | "New riders, new stories" (hidden on the live site until the first one) |
+| 2 | XL100 with a load (shot 4) | `src/assets/photos/load-moped.jpg` | The "Milk cans at dawn" rider story card |
+| 2 | Showroom floor, wide (shot 3) | keep for now | Anekal page gallery (next update) |
+| 2 | Team photo (shot 10) | keep for now | Anekal page "who you'll meet", only with consent |
+| 2 | Other two showrooms (shot 11) | keep for now | Their showroom pages, when the addresses are confirmed |
+| 3 | Storefront evening, model hero shots, EV charging, service desk, lounge, paperwork (shots 2, 4, 5, 7, 9, 12) | keep for now | Google Business Profile posts and later sections |
+
+Every Google Business Profile post and photo upload helps ranking (see `local-seo.md`), so the same photos do double duty.
 
 ## Before the shoot
 
-- **Phone:** any phone from the last 3 years. Use the main (1x) camera, not the wide lens. The wide lens bends straight lines.
-- **Settings:** HDR on or auto. No filters, no beauty mode, no portrait blur, no zoom. Highest resolution. Wipe the lens with a soft cloth first.
-- **Hold it level:** turn on the grid (Camera settings → Grid). Keep vertical lines, such as pillars, door frames and shutters, parallel to the grid. Shoot from chest height, about 1.3 m, unless the brief says otherwise.
-- **Two versions of every shot:** one horizontal (landscape) and one vertical (portrait), with the same subject. The site crops differently on phones and computers.
-- **Leave space around the subject:** the site crops the edges. Keep anything important away from the outer 10% of the frame.
-- **People:** only staff or customers who have agreed, in writing on WhatsApp is enough. No children's faces. Blur or avoid other customers' faces and vehicle number plates.
-- **Clear the scene first:** move dustbins, cartons, loose cables, stacked chairs, wet mops and parked staff bikes out of frame.
-- **No TVS ads in focus:** posters and standees with TVS campaign art, film stars or prices date quickly and may need TVS permission. Frame around them where you can.
-- **File names:** `branch-shot-number`, for example `anekal-storefront-1.jpg`. Send the originals on WhatsApp as Document, not Photo, so they are not compressed. Or use Google Drive.
-
-## Where each photo goes
-
-Save finished photos with these file names into `src/assets/photos/` (the site picks them up on the next build): shot 1 → `storefront-day.jpg`, shot 6 → `service-bay.jpg`, shot 8 → `delivery.jpg`, shot 4 (XL100 with a load) → `load-moped.jpg`. Customer delivery photos (shot 13) go into `src/assets/customers/` named `YYYY-MM-firstname-model.jpg`, with one entry added to `src/data/customers.ts`. The other shots are for the branch pages, social posts and later sections.
+- **Phone:** main (1x) camera, not the wide lens. HDR on, no filters, beauty mode, portrait blur or zoom. Wipe the lens first.
+- **Level:** turn on the grid; keep pillars and door frames vertical. Chest height, about 1.3 m. Step back rather than tilt.
+- **Both shapes:** one horizontal and one vertical of every shot (phones and computers crop differently). Keep important things away from the outer 10% of the frame.
+- **People:** only with consent (a WhatsApp "yes" is enough). No children's faces. Hide customer number plates.
+- **Clean up:** dustbins, cartons, cables, mops and staff bikes out of frame. Avoid TVS campaign posters and film-star standees in focus.
+- **Send:** originals on WhatsApp as Document (not Photo) or via Google Drive, one folder per showroom, with a note on anything that must not be shown.
 
 ## The shots
 
@@ -85,10 +92,3 @@ Save finished photos with these file names into `src/assets/photos/` (the site p
 - **Ask, every time:** "Can we put this photo on our website with your first name, town and the model?" Keep the yes as a WhatsApp message. Ask for one line in their own words, in their language ("why this model", "who it's for"); never write it for them.
 - **Send:** the photo as a Document plus first name, town, model and the line, to whoever updates the site.
 
-## What to send back
-
-- All files as Documents (originals), named as above, in one folder per showroom.
-- A one-line note per photo if anything in it must not be shown, for example "staff on the right did not agree".
-- Written consent messages from anyone whose face is recognisable.
-
-Once the photos arrive, the site gets new hero crops for phone and desktop, a real workshop image in Service, a delivery photo in After you choose, and per-branch photos on the branch pages.

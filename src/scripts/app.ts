@@ -1,3 +1,4 @@
+import { track, trackOnce } from './track';
 type M = { id: string; name: string; body: string; power: string; uses: string[]; from: number; engine: string; economy: string; kmpl: number | null; kwh: number | null; pitch: string; thumb: string | null; big: string | null; official: string };
 type D = { lang: string; models: M[]; hours: { days: number[]; open: string; close: string }[]; t: Record<string, string>; wa: string };
 
@@ -105,7 +106,7 @@ function renderDetail(m: M, animate: boolean) {
   img.hidden = !m.big;
   ghost.hidden = !!m.big;
   if (m.big) {
-    img.alt = `TVS ${m.name}`;
+    img.alt = (img.dataset.tpl ?? 'TVS {model}').replace('{model}', m.name);
     img.src = m.big;
   } else ghost.textContent = m.name;
   q('fit').hidden = !badged.has(m.id);
@@ -135,10 +136,11 @@ function renderSimilar(m: M) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'ch-sim';
-    b.innerHTML = (x.thumb ? `<img src="${x.thumb}" alt="" loading="lazy" decoding="async">` : '<span></span>') + `<span class="ch-sim-name">TVS ${x.name}</span><span class="ch-sim-price num">${inr(x.from)}</span>`;
+    const nameLang = data.lang === 'en' ? '' : ' lang="en"';
+    b.innerHTML = (x.thumb ? `<img src="${x.thumb}" alt="" loading="lazy" decoding="async">` : '<span></span>') + `<span class="ch-sim-name"${nameLang}>TVS ${x.name}</span><span class="ch-sim-price num">${inr(x.from)}</span>`;
     b.addEventListener('click', () => {
       selectModel(x.id, { animate: true });
-      track('Similar model', { from: m.id, to: x.id });
+      track('Similar Model Selected', { model: x.name });
     });
     return b;
   }));
@@ -225,7 +227,7 @@ function finder() {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.ch-card');
     if (!b) return;
     selectModel(b.dataset.pick!);
-    track('Model selected', { model: byId(b.dataset.pick!)?.name ?? '', lang: document.documentElement.lang });
+    track('Model Selected', { model: byId(b.dataset.pick!)?.name ?? '' });
   });
   document.querySelectorAll<HTMLButtonElement>('[data-preset-use]').forEach((b) =>
     b.addEventListener('click', () => {
@@ -239,6 +241,16 @@ function finder() {
       document.getElementById('finder')!.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
     })
   );
+}
+
+const announceTimers: Record<string, number> = {};
+function announce(key: string, vars: Record<string, string>) {
+  const el = document.querySelector<HTMLElement>(`[data-status="${key}"]`);
+  if (!el) return;
+  clearTimeout(announceTimers[key]);
+  announceTimers[key] = window.setTimeout(() => {
+    el.textContent = (el.dataset.tpl ?? '').replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? '');
+  }, 600);
 }
 
 function budget() {
@@ -306,6 +318,8 @@ function budget() {
     }
     if (nudge) nudge.hidden = m.power === 'electric' || !!other;
     if (ask) ask.href = wa(data.t.waEv, { km: String(km), model: m.name });
+    announce('emi', { emi: inr(pay) });
+    announce('run', { cost: inr(a) });
   };
   refreshCalc = () => {
     price.value = String(Math.round((pick().from * 1.15) / 500) * 500);
@@ -448,49 +462,26 @@ function countUp() {
   els.forEach((el) => io.observe(el));
 }
 
-type Plausible = (name: string, opts?: { props: Record<string, string> }) => void;
-const track = (name: string, props?: Record<string, string>) => (window as unknown as { plausible?: Plausible }).plausible?.(name, props ? { props } : undefined);
-const once = new Set<string>();
-const trackOnce = (name: string, props?: Record<string, string>) => {
-  if (once.has(name)) return;
-  once.add(name);
-  track(name, props);
-};
-
-function analytics() {
-  const where = (el: Element) => el.closest('[data-track-from]')?.getAttribute('data-track-from') ?? el.closest('section[id]')?.id ?? (el.closest('footer') ? 'footer' : el.closest('header') ? 'header' : 'page');
-  document.addEventListener('click', (e) => {
-    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
-    if (!a) return;
-    const href = a.getAttribute('href') ?? '';
-    const from = where(a);
-    if (href.startsWith('tel:')) track('Call', { from, lang: document.documentElement.lang });
-    else if (href.includes('wa.me/')) {
-      const tag = /\(web: ([a-z-]+)/.exec(decodeURIComponent(href))?.[1] ?? 'other';
-      const model = a.closest<HTMLElement>('[data-model]')?.dataset.model;
-      track('WhatsApp', { intent: tag, from, lang: document.documentElement.lang, ...(model ? { model } : {}) });
-    } else if (/google\.com\/maps|maps\.app\.goo\.gl/.test(href)) track('Directions', { from, lang: document.documentElement.lang });
-    else if (a.hasAttribute('hreflang')) track('Language switch', { to: a.getAttribute('hreflang') ?? '' });
-  });
-  document.querySelector('#finder')?.addEventListener('click', (e) => (e.target as HTMLElement).closest('button') && trackOnce('Finder used', { lang: document.documentElement.lang }));
-  document.querySelector('#costs')?.addEventListener('input', () => trackOnce('Calculator used', { lang: document.documentElement.lang }));
-  document.querySelector('#costs')?.addEventListener('change', () => trackOnce('Calculator used', { lang: document.documentElement.lang }));
-  document.querySelector('#faq')?.addEventListener('click', (e) => (e.target as HTMLElement).closest('summary') && trackOnce('FAQ opened', { lang: document.documentElement.lang }));
-  const map = document.querySelector('#visit iframe');
-  map?.addEventListener('load', () => trackOnce('Map loaded'), true);
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      io.unobserve(en.target);
-      track('Section view', { section: en.target.id, lang: document.documentElement.lang });
-    }), { threshold: 0.4 });
-    document.querySelectorAll('main section[id]').forEach((s) => io.observe(s));
-  }
+function interest() {
+  document.querySelector('#finder')?.addEventListener('click', (e) => (e.target as HTMLElement).closest('button') && trackOnce('Finder Used'));
+  ['input', 'change'].forEach((t) => document.querySelector('#costs')?.addEventListener(t, () => trackOnce('Calculator Used')));
+  document.querySelector('#faq')?.addEventListener('click', (e) => (e.target as HTMLElement).closest('summary') && trackOnce('FAQ Opened'));
 }
 
 openStatus();
-analytics();
+interest();
 document.querySelectorAll<HTMLAnchorElement>('.menu a').forEach((l) => l.addEventListener('click', () => l.closest('details')?.removeAttribute('open')));
+const menu = document.querySelector<HTMLDetailsElement>('details.menu');
+if (menu) {
+  menu.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !menu.open) return;
+    menu.removeAttribute('open');
+    menu.querySelector<HTMLElement>('summary')?.focus();
+  });
+  document.addEventListener('click', (e) => {
+    if (menu.open && !menu.contains(e.target as Node)) menu.removeAttribute('open');
+  });
+}
 budget();
 finder();
 update({ fromStart: true });
