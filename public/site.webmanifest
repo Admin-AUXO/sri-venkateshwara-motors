@@ -1,0 +1,9 @@
+{
+  "name": "Sri Venkateshwara Motors, TVS Anekal",
+  "short_name": "SV Motors TVS",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#f5f6fa",
+  "theme_color": "#0c1630",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

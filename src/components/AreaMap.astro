@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import { places, mapCopy } from '../data/places';
+import { site } from '../data/site';
+import type { Lang } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+  directions: string;
+}
+
+const { lang, directions } = Astro.props;
+const c = mapCopy[lang];
+const { lat: lat0, lng: lng0 } = site.geo;
+const km = (lat: number, lng: number) => {
+  const r = Math.PI / 180;
+  const a = Math.sin(((lat - lat0) * r) / 2) ** 2 + Math.cos(lat0 * r) * Math.cos(lat * r) * Math.sin(((lng - lng0) * r) / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(a));
+};
+const dest = `${lat0},${lng0}`;
+const rows = places
+  .map((p) => ({ label: p.name[lang], d: Math.round(km(p.lat, p.lng)), href: `https://www.google.com/maps/dir/?api=1&origin=${p.lat},${p.lng}&destination=${dest}&travelmode=driving` }))
+  .sort((a, b) => a.d - b.d);
+const embed = `https://maps.google.com/maps?q=${lat0},${lng0}&z=14&output=embed`;
+---
+<div class="grid overflow-hidden rounded-[4px] border border-[var(--line)] lg:grid-cols-[1.45fr_1fr]">
+  <div class="relative min-h-[22rem] bg-paper lg:min-h-[34rem]">
+    <div class="absolute inset-0 grid place-items-center bg-[linear-gradient(rgb(14_16_20/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(14_16_20/0.05)_1px,transparent_1px)] bg-[size:40px_40px] text-ink-3" aria-hidden="true">
+      <span class="flex flex-col items-center gap-2"><span class="grid h-12 w-12 place-items-center rounded-full bg-accent text-white"><Icon name="pin" /></span><span class="text-[0.9rem] font-medium">Google Maps</span></span>
+    </div>
+    <iframe src={embed} title={`Google Maps: ${site.name}, ${site.locality}`} class="absolute inset-0 h-full w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+  <div class="night flex flex-col p-6 md:p-8">
+    <p class="text-xl font-semibold">{c.title}</p>
+    <p class="mt-1 text-mist">{c.body}</p>
+    <a href={directions} target="_blank" rel="noopener" class="btn btn-primary mt-6 w-full"><Icon name="pin" />{c.here}</a>
+    <p class="label mt-8 !text-mist">{c.from}</p>
+    <ul class="rows mt-2">
+      {rows.map((r) => (
+        <li>
+          <a href={r.href} target="_blank" rel="noopener" class="group flex min-h-12 items-center justify-between gap-4 py-2.5 no-underline">
+            <span class="font-semibold">{r.label}</span>
+            <span class="flex items-center gap-3 text-mist"><span class="num text-[0.92rem]">≈ {r.d} km</span><span class="transition-transform group-hover:translate-x-1 group-hover:text-white"><Icon name="arrow" /></span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-auto pt-6 text-[0.82rem] text-mist">{c.note}</p>
+  </div>
+</div>

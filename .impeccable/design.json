@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T00:00:00.000Z",
+  "title": "Design System: Sri Venkateshwara Motors",
+  "extensions": {
+    "colorMeta": {
+      "accent": { "role": "primary", "displayName": "TVS Red", "canonical": "#d3151b", "tonalRamp": ["#3a0507", "#640a0d", "#8a0e12", "#a50f14", "#d3151b", "#e4474c", "#f08589", "#fbd0d2"] },
+      "accent-deep": { "role": "primary", "displayName": "Deep Red", "canonical": "#a50f14", "tonalRamp": ["#3a0507", "#640a0d", "#8a0e12", "#a50f14", "#d3151b", "#e4474c", "#f08589", "#fbd0d2"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#0e1014", "tonalRamp": ["#0e1014", "#252932", "#3a3f4a", "#474c57", "#5c616b", "#8a8e97", "#b9bcc4", "#e4e5e8"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#f3f3f0", "tonalRamp": ["#8d8d8a", "#a9a9a6", "#c2c2bf", "#d6d6d3", "#e4e4e1", "#ececE9", "#f3f3f0", "#fafaf8"] },
+      "night": { "role": "neutral", "displayName": "Night", "canonical": "#0b0c10", "tonalRamp": ["#0b0c10", "#101218", "#15171d", "#1d2028", "#2a2e38", "#474c57", "#8a8e97", "#b9bcc4"] },
+      "go": { "role": "status", "displayName": "Open Green", "canonical": "#34c26b", "tonalRamp": ["#0e3a20", "#14592f", "#1c7a41", "#26a057", "#34c26b", "#66d68e", "#a0e8ba", "#d5f6e1"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero name and section headlines, Archivo expanded to width 118; tracking and leading reset for Kannada and Tamil." },
+      "body": { "displayName": "Body", "purpose": "Reading text; 1.0625rem Latin, 1.125rem at 1.7 for Kannada and Tamil." },
+      "numeral": { "displayName": "Numeral", "purpose": "Prices, EMI, running cost, fact strip; tabular lining at width 112." },
+      "label": { "displayName": "Label", "purpose": "Legends and table heads; uppercase Latin only." }
+    },
+    "shadows": [
+      { "name": "checked-ring", "value": "inset 0 0 0 1px #0e1014", "purpose": "Selected model card in the rail." },
+      { "name": "live-pulse", "value": "0 0 0 0.55rem rgb(52 194 107 / 0)", "purpose": "Open-now dot pulse keyframe end state; status only." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The only easing curve." },
+      { "name": "state", "value": "200ms", "purpose": "Hover, pressed and selected transitions." },
+      { "name": "tween", "value": "450ms", "purpose": "Result figures and bars changing." },
+      { "name": "count-up", "value": "900ms", "purpose": "Fact strip numbers, once, at 60% visibility." },
+      { "name": "view-transition", "value": "260ms", "purpose": "Finder result swap." },
+      { "name": "reduced-motion", "value": "no animation, instant values", "purpose": "Final states shown; no reveal, settle, drift, pulse, count-up or view transition." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "40rem" },
+      { "name": "md", "value": "48rem" },
+      { "name": "lg", "value": "64rem" },
+      { "name": "xl", "value": "80rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one red action: book, get price, ask.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Book a test ride</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.75rem 1.5rem;border-radius:4px;background:#d3151b;color:#fff;font-weight:600;font-size:1rem;line-height:1.2;text-decoration:none;transition:background-color 200ms cubic-bezier(.16,1,.3,1)}.ds-btn-primary:hover{background:#a50f14}.ds-btn-primary:focus-visible{outline:2px solid #d3151b;outline-offset:3px}.ds-btn-primary:active{transform:scale(.98)}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action on paper.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\">Find your TVS</a>",
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.75rem 1.5rem;border:1px solid rgb(14 16 20/.28);border-radius:4px;color:#0e1014;font-weight:600;text-decoration:none;transition:border-color 200ms,background-color 200ms}.ds-btn-line:hover{border-color:#0e1014;background:#fff}.ds-btn-line:focus-visible{outline:2px solid #d3151b;outline-offset:3px}"
+    },
+    {
+      "name": "Tile",
+      "kind": "chip",
+      "refersTo": "tile",
+      "description": "Finder answer; inverts to ink when pressed.",
+      "html": "<button class=\"ds-tile\" aria-pressed=\"true\">Daily commute</button>",
+      "css": ".ds-tile{display:flex;align-items:center;gap:.75rem;min-height:3.5rem;padding:.75rem 1rem;border:1px solid rgb(14 16 20/.12);border-radius:4px;background:#fff;color:#0e1014;font-weight:600;text-align:left;cursor:pointer;transition:border-color 200ms,background-color 200ms,color 200ms}.ds-tile:hover{border-color:rgb(14 16 20/.28)}.ds-tile[aria-pressed=true]{background:#0e1014;border-color:#0e1014;color:#fff}.ds-tile:focus-visible{outline:2px solid #d3151b;outline-offset:3px}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Distance option in the running-cost calculator.",
+      "html": "<span class=\"ds-chip\">30 km</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;min-height:3rem;padding:.5rem 1.05rem;border:1px solid rgb(14 16 20/.28);border-radius:999px;background:#fff;font-weight:600;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Stepper",
+      "kind": "input",
+      "refersTo": "panel",
+      "description": "Minus, number, plus in one bordered box.",
+      "html": "<div class=\"ds-stepper\"><button type=\"button\">−</button><input type=\"number\" value=\"103\"><button type=\"button\">+</button></div>",
+      "css": ".ds-stepper{display:grid;grid-template-columns:3rem 1fr 3rem;border:1px solid rgb(14 16 20/.28);border-radius:4px;overflow:hidden;background:#fff}.ds-stepper button{min-height:3rem;font-size:1.3rem;font-weight:500;cursor:pointer}.ds-stepper button:hover{background:#f3f3f0}.ds-stepper input{min-height:3rem;border:0;border-inline:1px solid rgb(14 16 20/.12);text-align:center;font-weight:600;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Result Card",
+      "kind": "card",
+      "refersTo": "result-night",
+      "description": "Night card with the saving figure, two bars and one action.",
+      "html": "<div class=\"ds-result\"><p class=\"ds-mist\">You save about</p><p class=\"ds-num\">₹2,450</p><span class=\"ds-track\"><span class=\"ds-bar\"></span></span></div>",
+      "css": ".ds-result{background:#0b0c10;color:#fff;border-radius:4px;padding:2rem}.ds-mist{color:#b9bcc4}.ds-num{font-size:3.5rem;line-height:1;font-weight:600;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.02em}.ds-track{display:block;height:.625rem;margin-top:1rem;border-radius:999px;background:rgb(255 255 255/.1);overflow:hidden}.ds-bar{display:block;height:100%;width:100%;background:#d3151b;transform-origin:left;transform:scaleX(.4)}"
+    },
+    {
+      "name": "Story Card",
+      "kind": "card",
+      "refersTo": "story-card",
+      "description": "Snap-scrolling night card with media, display line and link-arrow.",
+      "html": "<article class=\"ds-story\"><div class=\"ds-media\"></div><div class=\"ds-body\"><p class=\"ds-label\">Jupiter 110</p><h3>Quiet mornings to the factory gate</h3></div></article>",
+      "css": ".ds-story{width:24rem;border:1px solid rgb(255 255 255/.14);border-radius:4px;overflow:hidden;background:#15171d;color:#fff}.ds-media{aspect-ratio:4/3;background:radial-gradient(70% 60% at 50% 70%,#2a2e38,#15171d)}.ds-body{padding:1.5rem}.ds-label{font-size:.75rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#b9bcc4}.ds-body h3{margin-top:.75rem;font-size:1.65rem;font-weight:700;line-height:1.08;letter-spacing:-.035em}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Showroom Floor at Dusk",
+    "overview": "A premium automotive page that lets the real Anekal showroom and the riders' own lives do the selling. Near-black night bands and paper-white reading bands alternate, switching only at section edges. Everything on them is flat: 4px corners, hairline rules, large tabular numerals, and photographs of the actual floor. One red, TVS red, marks the thing to press and the figure the visitor saves.",
+    "keyCharacteristics": [
+      "Two bands, night and paper, never mixed inside a section.",
+      "One accent, reserved.",
+      "Expanded Archivo display against normal-width body; big tabular numerals as the data voice.",
+      "Flat surfaces, hairlines, 4px corners. No shadows for depth.",
+      "Real showroom photography; motion that explains change, not decorates it."
+    ],
+    "rules": [
+      { "name": "The One Red Rule", "body": "Red marks the primary action and the saving or EV figure. It is not for headings, borders, icons, badges, decoration or sale emphasis.", "section": "colors" },
+      { "name": "The Band Rule", "body": "Night and paper change only at section edges. A panel inside a band never flips the band.", "section": "colors" },
+      { "name": "The Script Rule", "body": "Never apply negative tracking, uppercase or tight leading to Kannada or Tamil text.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Every number a visitor compares uses the numeral style.", "section": "typography" },
+      { "name": "The Flat Rule", "body": "Surfaces do not lift. If something needs emphasis, change its band or fill, not its shadow.", "section": "elevation" },
+      { "name": "The Explains-Change Rule", "body": "Motion shows that a number or list changed or arrived. It never loops, except the open-now pulse.", "section": "motion" }
+    ],
+    "dos": [
+      "Do keep red for the primary action, the EV or saving figure and the focus ring.",
+      "Do set every comparable number in the tabular numeral style.",
+      "Do keep 4px corners, hairline rules and flat surfaces.",
+      "Do switch bands only at section edges.",
+      "Do give Kannada and Tamil their own size, leading and tracking, and test each language page.",
+      "Do keep controls at 3rem or taller on touch.",
+      "Do honour reduced motion with final states, not just shorter durations.",
+      "Do mark prices as indicative starting ex-showroom and keep photo provenance."
+    ],
+    "donts": [
+      "Don't use sale ribbons, carousels, equal-weight model-card walls, glows or drop shadows.",
+      "Don't use red for headings, decoration or secondary links.",
+      "Don't apply uppercase, negative tracking or tight leading to Kannada or Tamil.",
+      "Don't present TVS marks as the dealer's own, or use TVS imagery beyond the pending permission.",
+      "Don't invent staff names, ratings, offers or EMI figures that the dealer has not confirmed.",
+      "Don't show a Latin-only page to Kannada or Tamil visitors; keep the language switch in the header."
+    ]
+  }
+}

@@ -1,0 +1,649 @@
+---
+import '../styles/global.css';
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+import AreaMap from './AreaMap.astro';
+import { copy, langs, type Lang } from '../data/i18n';
+import { models, priceNote, type Use } from '../data/models';
+import { site, telHref, waHref } from '../data/site';
+import { url, abs, noindex } from '../lib/url';
+import storefront from '../assets/showroom/storefront.jpg';
+import heroShot from '../assets/showroom/hero-floor.jpg';
+import jupiterRows from '../assets/showroom/jupiter-rows.jpg';
+import lounge from '../assets/showroom/lounge.jpg';
+import festive from '../assets/showroom/festive-entrance.jpg';
+import xlForecourt from '../assets/showroom/xl-forecourt.jpg';
+import { stories, storiesCopy, goodDay } from '../data/stories';
+import { waText, ctaText, fillWa } from '../data/wa';
+import { extra, faqCats } from '../data/extra';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const here = langs.find((l) => l.code === lang)!;
+const canonical = abs(here.path);
+
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/tvs/*.png', { eager: true });
+const shot = (id?: string) => (id ? shots[`../assets/tvs/${id}.png`]?.default : undefined);
+
+const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
+const fill = (s: string, model: string) => s.replace('{model}', model);
+
+const thumbs: Record<string, string> = {};
+for (const m of models) {
+  const img = shot(m.image);
+  if (img) thumbs[m.id] = (await getImage({ src: img, width: 520, format: 'webp' })).src;
+}
+
+const countAttrs = (v: string) => {
+  const m = v.match(/^(₹?)([0-9]+)(.*)$/);
+  return m && Number(m[2]) >= 10 ? { 'data-count': m[2], 'data-pre': m[1], 'data-post': m[3] } : {};
+};
+const sc = storiesCopy[lang];
+const storyModel: Record<string, string> = { commute: 'sport', load: 'xl100', college: 'apache-rtr-160', family: 'jupiter-110', electric: 'iqube' };
+const wt = waText[lang];
+const ct = ctaText[lang];
+const x = extra[lang];
+const heroSlides = await Promise.all(
+  ['jupiter-110', 'ntorq-125', 'raider-125', 'iqube', 'ronin'].map(async (id) => {
+    const m = models.find((x) => x.id === id)!;
+    return { id, name: m.name, economy: m.economy, from: m.from, src: (await getImage({ src: shot(m.image)!, width: 900, format: 'webp' })).src };
+  })
+);
+const factKeys = ['jupiter', 'mileage', 'warranty', 'finance'] as const;
+const jupOnRoad = Math.round((models.find((m) => m.id === 'jupiter-110')!.from * 1.15) / 500) * 500;
+const factText = factKeys.map((k) => x.fact[k].replace('{price}', inr(jupOnRoad)).replace('{down}', inr(Math.round((jupOnRoad * 0.05) / 50) * 50)));
+const factLinks = ['#jupiter-110', '#costs', '#service', '#costs'];
+const weekFmt = new Intl.DateTimeFormat(here.hreflang, { weekday: 'short', timeZone: 'UTC' });
+const weekDays = [1, 2, 3, 4, 5, 6, 0].map((n) => ({ n, short: weekFmt.format(new Date(Date.UTC(2026, 10, 1 + n))) }));
+const gd = goodDay[lang];
+const storyImages: Record<string, ImageMetadata | undefined> = Object.fromEntries(stories.map((s) => [s.image, s.image === 'xl100' ? xlForecourt : shot(s.image)]));
+
+const useOrder: Use[] = ['commute', 'load', 'college', 'family', 'delivery'];
+const segments = ['all', 'scooter', 'commuter', 'sport', 'electric', 'moped'] as const;
+const inSeg = (s: (typeof segments)[number]) => models.filter((m) => s === 'all' || m.segment === s);
+const segLabel = (s: (typeof segments)[number]) => (s === 'all' ? x.allTab : t.range.segments[s]);
+const petrolModels = models.filter((m) => m.power === 'petrol');
+
+const data = {
+  models: models.map((m) => ({ id: m.id, name: m.name, body: m.body, power: m.power, uses: m.uses, from: m.from, engine: m.engine, economy: m.economy, kmpl: m.kmpl ?? null, kwh: m.kwhPer100 ?? null, pitch: m.pitch[lang], thumb: thumbs[m.id] ?? null })),
+  hours: site.hours,
+  t: {
+    open: t.open,
+    closed: t.closed,
+    opensAt: t.opensAt,
+    closesAt: t.closesAt,
+    from: t.finder.from,
+    testRide: t.finder.testRide,
+    askPrice: t.askPrice,
+    waTestRide: wt.testRide,
+    waPrice: wt.price,
+    waEv: wt.ev,
+    waPlan: wt.emiPlan,
+    diff: x.diff,
+    noMatch: x.noMatch,
+    getPrice: ct.getPrice,
+    myTestRide: ct.myTestRide,
+    economy: t.range.economy,
+    engine: t.range.engine
+  },
+  wa: site.whatsapp
+};
+
+const storefrontJpg = await getImage({ src: storefront, width: 1200, format: 'jpg' });
+const ogImage = await getImage({ src: storefront, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'MotorcycleDealer',
+      '@id': abs('/#dealer'),
+      name: site.name,
+      alternateName: [site.names.kn, site.names.ta, 'Sri Venkateshwara TVS', 'Sri Venkateshwara Motors - TVS Showroom'],
+      url: abs('/'),
+      telephone: site.phoneE164,
+      image: new URL(storefrontJpg.src, Astro.site).href,
+      address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: site.locality, addressRegion: site.region, postalCode: site.postcode, addressCountry: site.country },
+      geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+      hasMap: site.mapsUrl,
+      sameAs: [site.mapsUrl],
+      logo: abs('/brand/badge.svg'),
+      openingHoursSpecification: [
+        { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '19:00' },
+        { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '09:00', closes: '17:00' }
+      ],
+      areaServed: site.areas.map((name) => ({ '@type': 'Place', name })),
+      brand: { '@type': 'Brand', name: 'TVS Motor Company' },
+      knowsLanguage: ['kn', 'ta', 'en'],
+      currenciesAccepted: 'INR',
+      makesOffer: [
+        ...models.map((m) => ({ '@type': 'Offer', itemOffered: { '@type': 'Product', name: `TVS ${m.name}`, brand: { '@type': 'Brand', name: 'TVS' }, category: m.segment } })),
+        ...['Test ride', 'Two-wheeler finance', 'Vehicle exchange', 'Two-wheeler service and repair'].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } }))
+      ]
+    },
+    { '@type': 'WebPage', '@id': canonical, url: canonical, name: t.title, description: t.description, inLanguage: here.hreflang, about: { '@id': abs('/#dealer') } },
+    { '@type': 'FAQPage', inLanguage: here.hreflang, mainEntity: t.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+  ]
+};
+---
+<!doctype html>
+<html lang={here.hreflang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    {langs.map((l) => <link rel="alternate" hreflang={l.hreflang} href={abs(l.path)} />)}
+    <link rel="alternate" hreflang="x-default" href={abs('/')} />
+    <link rel="alternate" type="text/markdown" href={url('/index.md')} />
+    <link rel="manifest" href={url('/site.webmanifest')} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#0b0c10" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage.src, Astro.site).href} />
+    <meta property="og:locale" content={here.hreflang.replace('-', '_')} />
+    <meta name="geo.region" content="IN-KA" />
+    <meta name="geo.placename" content="Anekal" />
+    <meta name="geo.position" content={`${site.geo.lat};${site.geo.lng}`} />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body class="pb-20 md:pb-0">
+    <a href="#finder" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn btn-primary">{t.nav.finder}</a>
+
+    <header class="night sticky top-0 z-40 border-b border-white/10">
+      <div class="wrap flex h-16 items-center gap-6">
+        <a href={url(here.path)} class="mr-auto flex min-w-0 items-center gap-2.5 no-underline sm:gap-3 sm:whitespace-nowrap">
+          <img src={url('/brand/mark-on-dark.svg')} alt="" width="30" height="30" class="h-[1.9rem] w-[1.9rem]" />
+          <span class="flex flex-col leading-none">
+          <span class="display text-[0.85rem] leading-tight tracking-[-0.01em] sm:text-lg" lang="en">Sri Venkateshwara</span>
+          <span class="mt-1 text-[0.7rem] font-medium tracking-[0.12em] text-mist uppercase" lang="en">Motors · Anekal</span>
+          </span>
+        </a>
+        <nav aria-label="Sections" class:list={['hidden', lang === 'en' ? 'xl:block' : '2xl:block']}>
+          <ul class="flex gap-7 text-[0.94rem] whitespace-nowrap text-mist">
+            <li><a class="no-underline hover:text-white" href="#finder">{t.nav.finder}</a></li>
+            <li><a class="no-underline hover:text-white" href="#range">{t.nav.range}</a></li>
+            <li><a class="no-underline hover:text-white" href="#costs">{t.nav.costs}</a></li>
+            <li><a class="no-underline hover:text-white" href="#after">{t.nav.after}</a></li>
+            <li><a class="no-underline hover:text-white" href="#visit">{t.nav.visit}</a></li>
+          </ul>
+        </nav>
+        <details class:list={['menu relative', lang === 'en' ? 'xl:hidden' : '2xl:hidden']}>
+          <summary class="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-[4px] border border-white/25 [&::-webkit-details-marker]:hidden" aria-label="Menu"><span class="menu-icon" aria-hidden="true"></span></summary>
+          <ul class="night absolute top-12 right-0 z-50 w-64 rounded-[4px] border border-white/15 p-2 text-[0.98rem] shadow-[0_18px_40px_-12px_rgb(0_0_0/0.6)]">
+            {[['#finder', t.nav.finder], ['#range', t.nav.range], ['#costs', t.nav.costs], ['#after', t.nav.after], ['#service', t.nav.service], ['#visit', t.nav.visit], ['#faq', t.nav.faq]].map(([h, l]) => <li><a href={h} class="block rounded-[4px] px-3 py-2.5 no-underline hover:bg-white/10">{l}</a></li>)}
+          </ul>
+        </details>
+        <ul class="flex items-center text-[0.85rem] font-medium whitespace-nowrap" aria-label="Language">
+          {langs.map((l, i) => (
+            <li class="flex items-center">
+              {i > 0 && <span class="mx-1.5 h-3 w-px bg-white/25" aria-hidden="true"></span>}
+              <a href={url(l.path)} lang={l.hreflang} hreflang={l.hreflang} aria-current={l.code === lang ? 'page' : undefined} class:list={['inline-flex min-h-11 items-center px-0.5 no-underline', l.code === lang ? 'text-white' : 'text-mist hover:text-white']}>{l.label}</a>
+            </li>
+          ))}
+        </ul>
+        <a href={telHref} class="btn btn-primary hidden !min-h-11 !px-4 !py-2 text-[0.9rem] md:inline-flex"><Icon name="phone" />{site.phoneDisplay}</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="on-photo night relative isolate overflow-hidden" aria-labelledby="hero-title">
+        <div class="hero-settle absolute inset-0 -z-10 overflow-hidden">
+          <Image src={heroShot} alt="" widths={[640, 960, 1440, 1920]} sizes="100vw" loading="eager" fetchpriority="high" class="hero-drift h-full w-full object-cover object-center opacity-45 blur-[2px]" />
+          <div class="absolute inset-0 bg-[radial-gradient(60%_70%_at_75%_55%,rgb(11_12_16/0.35),rgb(11_12_16/0.92)_75%)]"></div>
+          <div class="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgb(11_12_16/0.9)_100%)]"></div>
+        </div>
+        <div class="wrap grid min-h-[min(92svh,54rem)] items-center gap-6 pt-24 pb-10 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-14">
+          <div class="hero-in">
+            <p class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[1rem] text-white/80">
+              <span lang="kn" class="font-medium text-white">{site.names.kn}</span>
+              {lang === 'ta' && <span lang="ta">{site.names.ta}</span>}
+              <span data-open class="inline-flex items-center gap-2 text-white" hidden></span>
+            </p>
+            <h1 id="hero-title" class="mt-4 text-white">
+              <span class="display hero-name block max-w-[14ch] text-[clamp(2.3rem,5.4vw,4.75rem)]" lang="en">Sri Venkateshwara Motors</span>
+              <span class="mt-5 block max-w-xl text-[clamp(1.1rem,1.6vw,1.3rem)] font-normal text-white/85">{t.tagline}.</span>
+            </h1>
+            <p class="hero-next mt-6 flex items-baseline gap-3 text-[clamp(1.25rem,2.2vw,1.75rem)] font-semibold" aria-hidden="true">
+              <span class="text-mist">{x.heroNext}</span>
+              <span class="hero-next-word" data-next>{heroSlides[0].name}</span>
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href={waHref(wt.testRideAny)} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="chat" />{t.bookRide}</a>
+              <a href="#finder" class="btn btn-line">{t.finder.title}<Icon name="arrow" /></a>
+            </div>
+            <p class="mt-7 hidden items-center gap-2 text-[0.92rem] text-mist sm:flex"><Icon name="pin" />{site.street}, {site.locality} {site.postcode}</p>
+          </div>
+          <div class="stage" data-stage aria-roledescription="carousel" aria-label={t.range.title}>
+            <div class="stage-light" aria-hidden="true"></div>
+            <div class="stage-floor" aria-hidden="true"></div>
+            {heroSlides.map((s, i) => (
+              <a href={`#${s.id}`} class:list={['stage-slide', i === 0 && 'is-on']} data-slide={i} aria-label={`TVS ${s.name}`} tabindex={i === 0 ? 0 : -1}>
+                <img src={s.src} alt={`TVS ${s.name}`} width="900" height="600" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+                <span class="stage-tag"><span class="font-semibold text-white">TVS {s.name}</span><span class="num text-mist">{s.economy} · {t.finder.from} {inr(s.from)}</span></span>
+              </a>
+            ))}
+            <div class="stage-dots" role="group" aria-label={t.range.title}>
+              {heroSlides.map((s, i) => <button type="button" data-dot={i} aria-label={`TVS ${s.name}`} aria-pressed={i === 0 ? 'true' : 'false'}><span></span></button>)}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-b border-[var(--line)] bg-white" aria-label="Key facts">
+        <ul class="wrap grid grid-cols-2 lg:grid-cols-4">
+          {t.strip.map((s, i) => (
+            <li class:list={['fact', i % 2 === 1 && 'border-l border-[var(--line)]', i >= 2 && 'border-t border-[var(--line)] lg:border-t-0', i === 2 && 'lg:border-l']}>
+              <button type="button" class="fact-btn" aria-expanded="false" aria-controls={`fact-${i}`}>
+                <span class="num strip-v block text-[clamp(1.8rem,4.4vw,3.4rem)] leading-none font-semibold whitespace-nowrap" {...countAttrs(s.v)}>{s.v}</span>
+                <span class="mt-3 block max-w-[22ch] text-[0.92rem] leading-snug text-ink-2">{s.l}</span>
+                <span class="fact-hint">{x.factHint}<span class="fact-plus" aria-hidden="true"></span></span>
+              </button>
+              <div id={`fact-${i}`} class="fact-back night" data-fact={factKeys[i]} hidden>
+                <p class="text-[1rem] leading-snug" data-fact-text data-tpl={factText[i]}>{factText[i].replace('{km}', '30').replace('{cost}', inr(Math.round((30 * 26 * 103) / 70)))}</p>
+                {factKeys[i] === 'mileage' && <input type="range" min="10" max="100" step="5" value="30" class="fact-range" aria-label={t.costs.km} data-fact-km />}
+                <a href={factLinks[i]} class="link-arrow mt-auto self-start pt-3 text-[0.9rem] text-white">{x.factCta[i]}<Icon name="arrow" /></a>
+                <button type="button" class="fact-close" aria-label={x.close} data-fact-close><span aria-hidden="true">×</span></button>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="wrap pb-4 text-[0.78rem] text-ink-3">{lang === 'en' ? '*TVS Motor Company figures.' : lang === 'kn' ? '*TVS ಕಂಪನಿಯ ಅಂಕಿಅಂಶಗಳು.' : '*TVS நிறுவனத்தின் கணக்குகள்.'}</p>
+      </section>
+
+      <section class="night py-[var(--space-section)]" aria-labelledby="stories-title">
+        <div class="wrap">
+          <div class="reveal grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+            <h2 id="stories-title" class="display h-section max-w-[16ch]">{sc.title}</h2>
+            <p class="lede md:max-w-sm">{sc.intro}</p>
+          </div>
+        </div>
+        <div class="wrap -mt-2 flex justify-end"><div class="rail-nav" data-rail={'.story-rail'}><button type="button" data-dir="-1" aria-label="Previous"><Icon name="arrow" /></button><button type="button" data-dir="1" aria-label="Next"><Icon name="arrow" /></button></div></div>
+        <ul class="story-rail mt-6" aria-label={sc.title}>
+          {stories.map((s) => {
+            const img = storyImages[s.image];
+            const photo = s.image === 'xl100' || s.image === 'apache-life';
+            return (
+              <li class="story-card reveal">
+                <div class:list={['relative aspect-[4/3] overflow-hidden', photo ? 'bg-night-2' : 'bg-[radial-gradient(70%_60%_at_50%_70%,#2a2e38,#15171d)]']}>
+                  {img && <Image src={img} alt={s.model} widths={photo ? [420, 720] : [420, 640]} sizes="(min-width: 768px) 24rem, 82vw" class:list={['absolute inset-0 h-full w-full', photo ? 'object-cover object-bottom' : 'object-contain p-6 pt-10']} />}
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                  <p class="label !text-mist">{s.model}</p>
+                  <h3 class="display mt-3 text-[1.65rem] leading-[1.08]">{s.line[lang]}</h3>
+                  <p class="mt-3 text-mist">{s.body[lang]}</p>
+                  <a href={`#${storyModel[s.id]}`} class="link-arrow mt-auto self-start pt-6 text-white" data-plan-model={storyModel[s.id]}>{s.model}<Icon name="arrow" /></a>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section id="finder" class="fade-bottom py-[var(--space-section)]" aria-labelledby="finder-title">
+        <div class="wrap">
+          <div class="reveal grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+            <h2 id="finder-title" class="display h-section">{t.finder.title}</h2>
+            <p class="lede md:max-w-sm">{t.finder.intro}</p>
+          </div>
+          <div class="mt-[var(--space-head)] grid gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-14">
+            <ol class="space-y-8">
+              <li>
+                <p class="label mb-3"><span class="num">1</span> · {t.ask}</p>
+                <div class="grid gap-2" data-group="use" role="group" aria-label={t.ask}>
+                  {useOrder.map((u) => <button type="button" class="tile" data-value={u} aria-pressed="false"><Icon name={u} />{t.uses[u]}</button>)}
+                </div>
+              </li>
+              <li>
+                <p class="label mb-3"><span class="num">2</span> · {t.finder.bodyQ}</p>
+                <div class="flex flex-wrap gap-2" data-group="body" role="group" aria-label={t.finder.bodyQ}>
+                  {(['scooter', 'bike', 'any'] as const).map((b) => <button type="button" class="tile flex-[1_1_auto] !justify-center !px-4 text-center" data-value={b} aria-pressed={b === 'any' ? 'true' : 'false'}>{t.finder.body[b]}</button>)}
+                </div>
+              </li>
+              <li>
+                <p class="label mb-3"><span class="num">3</span> · {t.finder.powerQ}</p>
+                <div class="flex flex-wrap gap-2" data-group="power" role="group" aria-label={t.finder.powerQ}>
+                  {(['petrol', 'electric', 'any'] as const).map((p) => <button type="button" class="tile flex-[1_1_auto] !justify-center !px-4 text-center" data-value={p} aria-pressed={p === 'any' ? 'true' : 'false'}>{t.finder.power[p]}</button>)}
+                </div>
+              </li>
+            </ol>
+            <div aria-live="polite" class="flex flex-col">
+              <p class="label mb-3" data-results-title hidden>{t.finder.results}</p>
+              <div data-empty class="relative min-h-[18rem] flex-1 overflow-hidden rounded-[4px]">
+                <Image src={jupiterRows} alt="TVS Jupiter scooters lined up in the showroom" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 50vw, 100vw" class="absolute inset-0 h-full w-full object-cover" />
+                <p class="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgb(11_12_16/0.85))] p-6 pt-16 text-lg text-white">{t.finder.empty}</p>
+              </div>
+              <ol data-results class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="range" class="bg-white py-[var(--space-section)]" aria-labelledby="range-title">
+        <div class="wrap">
+          <div class="reveal grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+            <h2 id="range-title" class="display h-section">{t.range.title}</h2>
+            <p class="lede md:max-w-sm">{t.range.intro}</p>
+          </div>
+          <div class="mt-10 flex items-end gap-6 border-b border-[var(--line)]">
+          <div class="flex min-w-0 flex-1 gap-1 overflow-x-auto" role="tablist" aria-label={t.range.title}>
+            {segments.map((s, i) => (
+              <button type="button" role="tab" id={`tab-${s}`} aria-controls={`shelf-${s}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="tab whitespace-nowrap">
+                {segLabel(s)} <span class="num ml-1 text-[0.85rem] text-ink-3">{inSeg(s).length}</span>
+              </button>
+            ))}
+          </div>
+          <div class="pb-2"><div class="rail-nav" data-rail={'.shelf:not([hidden])'}><button type="button" data-dir="-1" aria-label="Previous"><Icon name="arrow" /></button><button type="button" data-dir="1" aria-label="Next"><Icon name="arrow" /></button></div></div>
+          </div>
+        </div>
+        {segments.map((s, i) => (
+          <ul id={`shelf-${s}`} role="tabpanel" aria-labelledby={`tab-${s}`} class="shelf mt-8" hidden={i !== 0}>
+            {inSeg(s).map((m) => (
+              <li id={s === 'all' ? m.id : `${m.id}-${s}`} class="shelf-card">
+                <div class="grid aspect-[16/10] place-items-center bg-paper px-6">
+                  {thumbs[m.id] ? <img src={thumbs[m.id]} alt={`TVS ${m.name}`} width="260" height="160" loading="lazy" decoding="async" class="max-h-[85%] w-auto object-contain" /> : <span class="display text-[1rem] tracking-[0.12em] text-ink-3">TVS</span>}
+                </div>
+                <div class="flex flex-1 flex-col p-5">
+                  <h3 class="text-xl font-semibold">TVS {m.name}</h3>
+                  <dl class="mt-3 grid grid-cols-[repeat(auto-fit,minmax(5.25rem,1fr))] gap-x-2 gap-y-3 border-t border-[var(--line)] pt-3">
+                    <div><dt class="label">{t.range.economy.split(' / ')[m.power === 'electric' ? 1 : 0] ?? t.range.economy}</dt><dd class="num mt-1 font-semibold">{m.economy}</dd></div>
+                    <div><dt class="label">{t.range.engine.split(' / ')[m.power === 'electric' ? 1 : 0] ?? t.range.engine}</dt><dd class="num mt-1 text-[0.95rem] font-semibold">{m.engine}</dd></div>
+                    <div><dt class="label">{t.finder.from}</dt><dd class="num mt-1 font-semibold">{inr(m.from)}</dd></div>
+                  </dl>
+                  <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-5">
+                    <a class="btn btn-primary !min-h-11 !px-4 text-[0.92rem]" href={waHref(fillWa(wt.price, { model: m.name }))} target="_blank" rel="noopener">{ct.getPrice}</a>
+                    <a class="link-arrow text-[0.92rem]" href={waHref(fillWa(wt.testRide, { model: m.name }))} target="_blank" rel="noopener">{ct.myTestRide}</a>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ))}
+        <div class="wrap">
+          <p class="mt-6 max-w-2xl text-[0.9rem] text-ink-3">{t.range.note} {t.range.premium}</p>
+        </div>
+      </section>
+
+      <section id="costs" class="fade-top py-[var(--space-section)]" aria-labelledby="costs-title">
+        <div class="wrap">
+          <div class="reveal grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+            <h2 id="costs-title" class="display h-section">{x.budgetTitle}</h2>
+            <p class="lede md:max-w-sm">{x.budgetIntro}</p>
+          </div>
+          <form class="mt-10" data-budget onsubmit="return false">
+            <fieldset>
+              <legend class="label mb-3">{t.costs.model}</legend>
+              <div class="model-rail">
+                {models.map((m) => (
+                  <label class="opt opt-model">
+                    <input type="radio" name="model" value={m.id} data-from={m.from} checked={m.id === 'jupiter-110'} />
+                    <span class="grid h-12 place-items-center">{thumbs[m.id] ? <img src={thumbs[m.id]} alt="" width="76" height="48" loading="lazy" decoding="async" class="max-h-12 w-auto object-contain" /> : <span class="display text-[0.8rem] tracking-[0.1em] text-ink-3">TVS</span>}</span>
+                    <span class="mt-1.5 block text-[0.9rem] leading-tight font-semibold">{m.name}</span>
+                    <span class="num block text-[0.8rem] text-ink-3">{m.economy}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="mt-8 flex gap-1 overflow-x-auto border-b border-[var(--line)]" role="tablist" aria-label={x.budgetTitle}>
+              <button type="button" role="tab" id="tab-emi" aria-controls="panel-emi" aria-selected="true" class="tab">{t.costs.emi}</button>
+              <button type="button" role="tab" id="tab-run" aria-controls="panel-run" aria-selected="false" class="tab" tabindex="-1">{x.runTab}</button>
+            </div>
+
+            <div id="panel-emi" role="tabpanel" aria-labelledby="tab-emi" class="calc mt-8">
+              <div class="space-y-7">
+                <div class="grid gap-6 sm:grid-cols-[minmax(0,14rem)_1fr]">
+                  <div class="field"><label for="emi-price">{x.estPrice}</label><input id="emi-price" name="price" type="number" inputmode="numeric" min="20000" step="500" value="85000" /></div>
+                  <fieldset>
+                    <legend class="label mb-3">{t.costs.down}</legend>
+                    <div class="flex flex-wrap gap-2">
+                      {[10, 20, 30, 40].map((d) => <label class="opt opt-chip"><input type="radio" name="downPct" value={d} checked={d === 10} /><span class="num">{d}% · <span data-down-amt={d}></span></span></label>)}
+                    </div>
+                  </fieldset>
+                </div>
+                <fieldset>
+                  <legend class="label mb-3">{t.costs.months}</legend>
+                  <div class="flex flex-wrap gap-2">
+                    {[12, 24, 36, 48, 60].map((n) => <label class="opt opt-chip"><input type="radio" name="months" value={n} checked={n === 36} /><span class="num">{n}</span></label>)}
+                  </div>
+                </fieldset>
+                <details class="assume">
+                  <summary>{x.assume}</summary>
+                  <div class="field mt-4 max-w-xs"><label for="emi-rate">{t.costs.rate}</label><div class="stepper"><button type="button" data-step="-0.5" data-for="emi-rate" aria-label="−0.5">−</button><input id="emi-rate" name="rate" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="11" /><button type="button" data-step="0.5" data-for="emi-rate" aria-label="+0.5">+</button></div></div>
+                </details>
+              </div>
+              <div class="result night band">
+                <p class="text-lg font-semibold" data-model-name>Jupiter 110</p>
+                <p class="text-mist">{x.emiLead}</p>
+                <p class="num mt-1 text-[clamp(2.6rem,6vw,4rem)] leading-none font-semibold" data-out="emi">—</p>
+                <p class="mt-1 text-mist">{t.costs.perMonth}</p>
+                <dl class="rows mt-7 text-[0.95rem]">
+                  <div class="flex justify-between gap-4 py-2.5"><dt>{t.costs.loan}</dt><dd class="num font-semibold" data-out="loan">—</dd></div>
+                  <div class="flex justify-between gap-4 py-2.5"><dt>{t.costs.interest}</dt><dd class="num font-semibold" data-out="interest">—</dd></div>
+                  <div class="flex justify-between gap-4 py-2.5"><dt>{x.total}</dt><dd class="num font-semibold" data-out="total">—</dd></div>
+                </dl>
+                <span class="mt-3 block h-2.5 overflow-hidden rounded-full bg-accent/40" aria-hidden="true"><span data-bar="principal" class="bar block h-full bg-white"></span></span>
+                <a href={waHref(fillWa(wt.emiPlan, { model: 'Jupiter 110', price: '', down: '', months: '36' }))} data-wa-plan class="btn btn-primary mt-8 w-full" target="_blank" rel="noopener"><Icon name="chat" />{ct.sendPlan}</a>
+                <p class="mt-4 text-[0.82rem] text-mist">{t.costs.emiNote}</p>
+              </div>
+            </div>
+
+            <div id="panel-run" role="tabpanel" aria-labelledby="tab-run" class="calc mt-8" hidden>
+              <div class="space-y-7">
+                <fieldset>
+                  <legend class="label mb-3">{t.costs.km}</legend>
+                  <div class="flex flex-wrap gap-2">
+                    {[10, 20, 30, 40, 60, 80].map((k) => <label class="opt opt-chip"><input type="radio" name="km" value={k} checked={k === 30} /><span class="num">{k} km</span></label>)}
+                  </div>
+                </fieldset>
+                <div class="field max-w-sm"><label for="run-compare">{x.compare}</label>
+                  <select id="run-compare" name="compare"><option value="">{x.noCompare}</option>{models.map((m) => <option value={m.id}>TVS {m.name}</option>)}</select>
+                </div>
+                <details class="assume">
+                  <summary>{x.assume}</summary>
+                  <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                    <div class="field"><label for="run-petrol">{t.costs.petrolPrice}</label><div class="stepper"><button type="button" data-step="-1" data-for="run-petrol" aria-label="−1">−</button><input id="run-petrol" name="petrol" type="number" inputmode="decimal" min="50" max="200" step="0.5" value="103" /><button type="button" data-step="1" data-for="run-petrol" aria-label="+1">+</button></div></div>
+                    <div class="field"><label for="run-unit">{t.costs.power}</label><div class="stepper"><button type="button" data-step="-0.5" data-for="run-unit" aria-label="−0.5">−</button><input id="run-unit" name="unit" type="number" inputmode="decimal" min="1" max="30" step="0.5" value="7.5" /><button type="button" data-step="0.5" data-for="run-unit" aria-label="+0.5">+</button></div></div>
+                  </div>
+                </details>
+              </div>
+              <div class="result night band">
+                <p class="text-lg font-semibold" data-model-name>Jupiter 110</p>
+                <p class="text-mist">{x.runLead}</p>
+                <p class="num mt-1 text-[clamp(2.6rem,6vw,4rem)] leading-none font-semibold" data-out="run">—</p>
+                <p class="mt-1 text-mist">{t.costs.perMonth} · <span class="num" data-out="perkm">—</span> {x.perKm}</p>
+                <div class="mt-7 space-y-4" data-compare-block hidden>
+                  <div><p class="flex justify-between gap-4 text-[0.95rem]"><span data-model-name>Jupiter 110</span><span class="num font-semibold" data-out="runA">—</span></p><span class="mt-2 block h-2.5 overflow-hidden rounded-full bg-white/10"><span data-bar="a" class="bar block h-full bg-white"></span></span></div>
+                  <div><p class="flex justify-between gap-4 text-[0.95rem]"><span data-compare-name></span><span class="num font-semibold" data-out="runB">—</span></p><span class="mt-2 block h-2.5 overflow-hidden rounded-full bg-white/10"><span data-bar="b" class="bar block h-full bg-mist"></span></span></div>
+                  <p class="text-[0.92rem] text-mist" data-out="diff"></p>
+                </div>
+                <button type="button" class="link-arrow mt-6 text-[0.92rem] text-white" data-ev-nudge>{x.evNudge}<Icon name="arrow" /></button>
+                <a href={waHref(fillWa(wt.ev, { km: '30', model: 'Jupiter 110' }))} data-wa-ev class="btn btn-primary mt-8 w-full" target="_blank" rel="noopener"><Icon name="chat" />{ct.askEv}</a>
+                <p class="mt-4 text-[0.82rem] text-mist">{x.runNote}</p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="after" class="night py-[var(--space-section)]" aria-labelledby="after-title">
+        <div class="wrap">
+          <div class="reveal grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+            <h2 id="after-title" class="display h-section">{t.after.title}</h2>
+            <p class="lede md:max-w-sm">{t.after.intro}</p>
+          </div>
+          <ol class="lane mt-[var(--space-head)] grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
+            {t.after.steps.map((s, i) => (
+              <li class="reveal border-b border-white/15 py-8">
+                <span class="num block text-[2.75rem] leading-none font-light text-white/40">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="mt-5 text-xl font-semibold">{s.title}</h3>
+                <p class="mt-2 text-mist">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+          <div class="mt-10 grid gap-6 rounded-[4px] border border-white/15 p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
+            <div>
+              <p class="text-xl font-semibold">{gd.title}</p>
+              <p class="mt-1 text-mist">{gd.body}</p>
+              <ul class="mt-5 flex flex-wrap gap-2">
+                {gd.festivals.map((f, i) => <li class:list={['rounded-[4px] border px-3.5 py-2 text-[0.92rem] font-medium', i === 0 ? 'border-white bg-white text-ink' : 'border-white/30']}>{f}</li>)}
+              </ul>
+            </div>
+            <a href={waHref(wt.delivery)} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="chat" />{gd.cta}</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="service" class="fade-both py-[var(--space-section)]" aria-labelledby="service-title">
+        <div class="wrap grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div class="overflow-hidden rounded-[4px]">
+            <Image src={lounge} alt="Customer lounge and display floor inside the showroom" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 45vw, 100vw" class="aspect-[4/3] w-full object-cover" />
+          </div>
+          <div>
+            <h2 id="service-title" class="display h-section">{t.service.title}</h2>
+            <p class="lede mt-5">{t.service.body}</p>
+            <a href={waHref(wt.service)} class="btn btn-primary mt-8" target="_blank" rel="noopener"><Icon name="wrench" />{t.service.book}</a>
+            <div class="mt-10 border-t border-[var(--line)] pt-6">
+              <p class="label">{t.service.roadside}</p>
+              <a href={`tel:${site.roadsideTel}`} class="num mt-2 flex min-h-11 items-center text-3xl font-semibold text-ink no-underline">{site.roadside}</a>
+              <p class="mt-1 text-ink-2">{t.service.roadsideBody}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="visit" class="bg-white py-[var(--space-section)]" aria-labelledby="visit-title">
+        <div class="wrap grid gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+          <figure class="relative overflow-hidden rounded-[4px]">
+            <Image src={storefront} alt={t.visit.photo} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 45vw, 100vw" class="aspect-[4/3] h-full w-full object-cover lg:aspect-auto" />
+            <figcaption class="absolute bottom-4 left-4 flex items-center gap-2 rounded-[4px] bg-night/85 px-3 py-2 text-[0.9rem] text-white backdrop-blur-sm"><Icon name="pin" /><span lang="en">{site.street}</span></figcaption>
+          </figure>
+          <div class="flex flex-col">
+            <h2 id="visit-title" class="display h-section">{t.visit.title}</h2>
+            <p data-open class="mt-4 inline-flex items-center gap-2 self-start rounded-full bg-paper px-3.5 py-1.5 text-[0.95rem] font-medium" hidden></p>
+            <div class="mt-8 grid gap-6 border-t border-ink pt-6 sm:grid-cols-[1fr_auto] sm:items-start">
+              <address class="not-italic" lang="en">
+                <span class="label block">{t.visit.address}</span>
+                <span class="mt-2 block text-[1.08rem]">{site.names.en}<br />{site.street}<br />{site.locality}, {site.region} {site.postcode}</span>
+              </address>
+              <button type="button" class="btn btn-line !min-h-11 !px-3.5 !py-2 text-[0.9rem]" data-copy={`${site.names.en}, ${site.street}, ${site.locality}, ${site.region} ${site.postcode}`} data-copied={x.copied}>{x.copy}</button>
+            </div>
+            <div class="mt-8">
+              <p class="label">{t.visit.hours}</p>
+              <ol class="week mt-3" aria-label={t.visit.hours}>
+                {weekDays.map((d) => (
+                  <li data-day={d.n} class:list={['week-day', d.n === 0 && 'is-sun']}>
+                    <span class="block text-[0.8rem] font-semibold">{d.short}</span>
+                    <span class="num mt-1 block text-[0.78rem] text-ink-3">{d.n === 0 ? '9–5' : '9–7'}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div class="mt-auto flex flex-wrap gap-3 pt-8">
+              <a href={site.directionsUrl} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="pin" />{t.directions}</a>
+              <a href={telHref} class="btn btn-line"><Icon name="phone" /><span class="num">{site.phoneDisplay}</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="wrap reveal mt-[var(--space-head)]">
+          <AreaMap lang={lang} directions={site.directionsUrl} />
+        </div>
+      </section>
+
+      <section id="faq" class="fade-top py-[var(--space-section)]" aria-labelledby="faq-title">
+        <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
+          <div class="lg:sticky lg:top-24 lg:self-start">
+            <h2 id="faq-title" class="display h-section">{t.faq.title}</h2>
+            <div class="-mx-[var(--gutter)] mt-8 flex gap-2 overflow-x-auto px-[var(--gutter)] pb-1 lg:mx-0 lg:flex-wrap lg:px-0" role="group" aria-label={t.faq.title} data-faq-filter>
+              <button type="button" class="opt-chip opt-btn" data-cat="all" aria-pressed="true">{x.faqAll}</button>
+              {(['visit', 'buy', 'money', 'service'] as const).map((c) => <button type="button" class="opt-chip opt-btn" data-cat={c} aria-pressed="false">{x.cats[c]}</button>)}
+            </div>
+            <div class="night mt-10 hidden rounded-[4px] p-6 lg:block">
+              <p class="text-lg font-semibold">{x.stillTitle}</p>
+              <p class="mt-1 text-mist">{x.stillBody}</p>
+              <a href={waHref(wt.hello)} class="btn btn-primary mt-5 w-full" target="_blank" rel="noopener"><Icon name="chat" />{t.whatsapp}</a>
+            </div>
+          </div>
+          <div>
+            <ol class="faq-list">
+              {t.faq.items.map((f, i) => (
+                <li data-cat={faqCats[i]}>
+                  <details class="faq group" name="faq">
+                    <summary>
+                      <span class="num faq-n">{String(i + 1).padStart(2, '0')}</span>
+                      <span class="faq-q">{f.q}</span>
+                      <span class="faq-x" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-a"><p>{f.a}</p></div>
+                  </details>
+                </li>
+              ))}
+            </ol>
+            <div class="night mt-8 rounded-[4px] p-6 lg:hidden">
+              <p class="text-lg font-semibold">{x.stillTitle}</p>
+              <p class="mt-1 text-mist">{x.stillBody}</p>
+              <a href={waHref(wt.hello)} class="btn btn-primary mt-5 w-full" target="_blank" rel="noopener"><Icon name="chat" />{t.whatsapp}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="night" aria-labelledby="closing-title">
+        <div class="wrap py-16 md:py-20">
+          <h2 id="closing-title" class="display text-[clamp(1.9rem,4vw,3rem)]">{t.closing}</h2>
+          <ul class="mt-10 grid border-t border-white/15 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { href: telHref, icon: 'phone' as const, label: t.call, sub: site.phoneDisplay, ext: false },
+              { href: waHref(wt.hello), icon: 'chat' as const, label: t.whatsapp, sub: t.bookRide, ext: true },
+              { href: site.directionsUrl, icon: 'pin' as const, label: t.directions, sub: t.locale, ext: true },
+              { href: waHref(wt.service), icon: 'wrench' as const, label: t.service.book, sub: t.nav.service, ext: true }
+            ].map((x, i) => (
+              <li class:list={['border-b border-white/15', i > 0 && 'sm:border-l', i === 2 && 'sm:border-l-0 lg:border-l']}>
+                <a href={x.href} target={x.ext ? '_blank' : undefined} rel={x.ext ? 'noopener' : undefined} class="group flex h-full items-center justify-between gap-4 px-1 py-7 no-underline sm:px-6">
+                  <span>
+                    <span class="flex items-center gap-3 text-lg font-semibold"><Icon name={x.icon} />{x.label}</span>
+                    <span class="mt-1 block text-mist">{x.sub}</span>
+                  </span>
+                  <span class="text-mist transition-transform group-hover:translate-x-1 group-hover:text-white"><Icon name="arrow" /></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="night band border-t border-white/10 py-12 text-mist">
+      <div class="wrap grid gap-8 md:grid-cols-[1fr_auto]">
+        <div>
+          <p class="display text-lg text-white" lang="en">Sri Venkateshwara Motors</p>
+          <p class="mt-2">{site.street}, {site.locality}, {site.region} {site.postcode}</p>
+          <p class="mt-6 max-w-2xl text-[0.85rem]">{t.footer.trademark}</p>
+          <p class="mt-2 max-w-2xl text-[0.85rem]">{t.footer.preview} {priceNote}.</p>
+        </div>
+        <ul class="flex gap-5 self-start text-[0.9rem]">
+          {langs.map((l) => <li><a href={url(l.path)} lang={l.hreflang} class:list={['inline-flex min-h-11 items-center', l.code === lang ? 'text-white' : 'text-mist']}>{l.label}</a></li>)}
+        </ul>
+      </div>
+    </footer>
+
+    <nav class="night fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_1fr_auto] gap-2 border-t border-white/10 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] md:hidden" aria-label={t.closing}>
+      <a href={telHref} class="btn btn-line !min-h-12 !px-2"><Icon name="phone" />{t.call}</a>
+      <a href={waHref(wt.hello)} class="btn btn-primary !min-h-12 !px-2" target="_blank" rel="noopener"><Icon name="chat" />{t.whatsapp}</a>
+      <a href={site.directionsUrl} class="btn btn-line !min-h-12 !w-12 !px-0" target="_blank" rel="noopener" aria-label={t.directions}><Icon name="pin" /></a>
+    </nav>
+
+    <script type="application/json" id="page-data" set:html={JSON.stringify(data)} />
+    <script src="../scripts/app.ts"></script>
+  </body>
+</html>
