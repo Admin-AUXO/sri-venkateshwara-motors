@@ -1,0 +1,11 @@
+---
+import Branch from '../../components/Branch.astro';
+import { showrooms } from '../../data/site';
+
+export function getStaticPaths() {
+  return showrooms.filter((r) => r.status === 'open').map((r) => ({ params: { id: r.id } }));
+}
+
+const { id } = Astro.params;
+---
+<Branch lang="en" id={id!} />

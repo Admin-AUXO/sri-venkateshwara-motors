@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { copy, type Lang } from '../../data/i18n';
+import { site, waHref } from '../../data/site';
+import { waText } from '../../data/wa';
+import { serviceCopy } from '../../data/copy-after';
+import { photo } from '../../lib/photos';
+const lounge = photo('service-bay');
+import '../../styles/sections/after.css';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const wt = waText[lang];
+const sc = serviceCopy[lang];
+---
+<section id="service" class="fade-both py-[var(--space-section)]" aria-labelledby="service-title">
+  <div class="wrap service-grid">
+    <div class="service-photo">
+      <Image src={lounge} alt={sc.photo} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 42vw, 100vw" loading="lazy" quality={65} />
+    </div>
+    <div class="service-main">
+      <h2 id="service-title" class="display h-col">{t.service.title}</h2>
+      <p class="lede">{t.service.body}</p>
+      <div class="send">
+        <p class="send-t">{sc.sendTitle}</p>
+        <ul class="send-list">
+          {sc.sendItems.map((it) => (
+            <li>
+              <span class="send-tick" aria-hidden="true"></span>
+              <span class="send-i"><b>{it.t}</b><small>{it.d}</small></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="service-actions">
+        <a href={waHref(wt.service)} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="wrench" />{t.service.book}</a>
+        <a href={`tel:${site.roadsideTel}`} class="helpline">
+          <span class="helpline-ic"><Icon name="phone" /></span>
+          <span class="helpline-tx">
+            <span class="helpline-l">{sc.helpline}</span>
+            <span class="helpline-n num">{site.roadside}</span>
+            <span class="helpline-d">{sc.helplineNote}</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

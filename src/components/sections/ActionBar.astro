@@ -1,0 +1,21 @@
+---
+import '../../styles/sections/visit.css';
+import Icon from '../Icon.astro';
+import { copy, type Lang } from '../../data/i18n';
+import { site, telHref, waHref } from '../../data/site';
+import { waText } from '../../data/wa';
+
+interface Props {
+  lang: Lang;
+  directionsUrl?: string;
+}
+
+const { lang, directionsUrl = site.directionsUrl } = Astro.props;
+const t = copy[lang];
+const wt = waText[lang];
+---
+<nav class="night abar fixed inset-x-0 bottom-0 z-40 md:hidden" aria-label={t.closing}>
+  <a href={telHref} class="btn btn-line"><Icon name="phone" />{t.call}</a>
+  <a href={waHref(wt.hello)} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="chat" />{t.whatsapp}</a>
+  <a href={directionsUrl} class="btn btn-line btn-icon" target="_blank" rel="noopener" aria-label={t.directions}><Icon name="pin" /></a>
+</nav>

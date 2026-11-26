@@ -1,0 +1,36 @@
+---
+import Icon from '../Icon.astro';
+import Lockup from '../Lockup.astro';
+import { copy, langs, type Lang } from '../../data/i18n';
+import { site, telHref } from '../../data/site';
+import { url } from '../../lib/url';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const here = langs.find((l) => l.code === lang)!;
+const shortLang: Record<string, string> = { en: 'EN', kn: 'ಕ', ta: 'த' };
+const nav = (['visit', 'finder', 'costs', 'after', 'service', 'faq'] as const).map((k) => [url(here.path) + '#' + k, t.nav[k]]);
+---
+<header class="night sticky top-0 z-40 border-b border-white/10">
+  <div class="wrap flex h-16 items-center gap-2 min-[420px]:gap-4 lg:gap-6">
+    <a href={url(here.path)} class="mr-auto flex min-w-0 items-center gap-1.5 no-underline sm:gap-3">
+      <img src={url('/brand/mark-on-dark.svg')} alt="" width="41" height="30" class="h-[1.3rem] w-auto flex-none max-[339px]:hidden sm:h-[1.65rem]" />
+      <Lockup class="header-lockup" />
+    </a>
+    <nav class="lang-seg" aria-label="Language">
+      {langs.map((l) => (
+        <a href={url(l.path)} lang={l.hreflang} hreflang={l.hreflang} title={l.label} aria-current={l.code === lang ? 'page' : undefined}><span class="min-[420px]:hidden" aria-hidden="true">{shortLang[l.code]}</span><span class="max-[419px]:sr-only">{l.label}</span></a>
+      ))}
+    </nav>
+    <a href={telHref} class="btn btn-primary hidden whitespace-nowrap !min-h-11 !px-4 !py-2 text-[0.9rem] md:inline-flex"><Icon name="phone" />{site.phoneDisplay}</a>
+    <details class="menu relative">
+      <summary class="grid h-11 w-11 flex-none cursor-pointer list-none place-items-center rounded-[4px] border border-white/25 [&::-webkit-details-marker]:hidden" aria-label="Menu"><span class="menu-icon" aria-hidden="true"></span></summary>
+      <ul class="night fixed inset-x-3 top-[4.5rem] z-50 rounded-[4px] sm:absolute sm:inset-x-auto sm:top-12 sm:right-0 sm:w-64 border border-white/15 p-2 text-[0.98rem] shadow-[0_18px_40px_-12px_rgb(0_0_0/0.6)]">
+        {nav.map(([h, l]) => <li><a href={h} class="block rounded-[4px] px-3 py-2.5 no-underline hover:bg-white/10">{l}</a></li>)}
+      </ul>
+    </details>  </div>
+</header>

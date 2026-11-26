@@ -1,0 +1,31 @@
+---
+import { copy, type Lang } from '../../data/i18n';
+import { heroCopy } from '../../data/copy-hero';
+import '../../styles/sections/hero.css';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const h = heroCopy[lang];
+const split = (v: string) => {
+  const m = v.match(/^(\d+)(.*)$/);
+  return m ? { n: m[1], u: m[2].trim() } : { n: v, u: '' };
+};
+---
+<section class="facts band-stone" aria-label={h.factsLabel}>
+  <ul class="wrap facts-list">
+    {t.strip.map((s, i) => {
+      const f = split(s.v);
+      return (
+        <li class="fact-cell">
+          <p class="fact-fig num" lang="en"><span {...(Number(f.n) >= 10 ? { 'data-count': f.n, 'data-pre': '', 'data-post': '' } : {})}>{f.n}</span>{f.u && <span class="fact-unit" lang={lang === 'en' ? undefined : lang}>{f.u}</span>}</p>
+          <p class="fact-lab">{s.l}</p>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="wrap fact-note">{h.footnote}</p>
+</section>

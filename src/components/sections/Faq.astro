@@ -1,0 +1,47 @@
+---
+import '../../styles/sections/visit.css';
+import Icon from '../Icon.astro';
+import { copy, type Lang } from '../../data/i18n';
+import { waHref } from '../../data/site';
+import { waText } from '../../data/wa';
+import { extra } from '../../data/extra';
+import { faqCopy, faqJumps } from '../../data/copy-faq';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const x = extra[lang];
+const wt = waText[lang];
+const fc = faqCopy[lang];
+---
+<section id="faq" class="band-stone py-[var(--space-section)]" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="f-col">
+      <h2 id="faq-title" class="display h-section f-title">{t.faq.title}</h2>
+      <ol class="faq-list">
+        {t.faq.items.map((f, i) => (
+          <li>
+            <details class="faq group" name="faq">
+              <summary>
+                <span class="faq-n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span class="faq-q">{f.q}</span>
+                <span class="faq-x" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <p>{f.a}</p>
+                {faqJumps[i] && <a class="link-arrow f-jump" href={`#${faqJumps[i]}`}>{fc.jump[faqJumps[i]]}<Icon name="arrow" /></a>}
+              </div>
+            </details>
+          </li>
+        ))}
+      </ol>
+      <div class="f-still">
+        <p class="f-still-lead">{x.stillTitle}</p>
+        <a href={waHref(wt.hello)} class="btn btn-primary" target="_blank" rel="noopener">{x.stillBody}<Icon name="arrow" /></a>
+      </div>
+    </div>
+  </div>
+</section>

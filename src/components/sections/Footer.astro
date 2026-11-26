@@ -1,0 +1,50 @@
+---
+import Lockup from '../Lockup.astro';
+import '../../styles/sections/visit.css';
+import Icon from '../Icon.astro';
+import { copy, langs, type Lang } from '../../data/i18n';
+import { site, showrooms, showroomCopy } from '../../data/site';
+import { visitCopy } from '../../data/copy-visit';
+import { url } from '../../lib/url';
+import { faqCopy } from '../../data/copy-faq';
+
+interface Props {
+  lang: Lang;
+  paths?: Record<Lang, string>;
+}
+
+const { lang, paths } = Astro.props;
+const t = copy[lang];
+const v = visitCopy[lang];
+const shc = showroomCopy[lang];
+const fc = faqCopy[lang];
+---
+<footer class="night band-night band-top pt-12 pb-[calc(6.5rem+env(safe-area-inset-bottom,0px))] text-mist md:pb-12">
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <div class="f-logo">
+          <img src={url('/brand/mark-on-dark.svg')} alt="" width="60" height="44" />
+          <span class="f-lockup"><Lockup /></span>
+        </div>
+        <p class="f-kn" lang="kn">{fc.brandKn}</p>
+      </div>
+      <nav class="f-lang lang-seg" aria-label={v.langLabel}>
+        {langs.map((l) => <a href={url(paths ? paths[l.code] : l.path)} lang={l.hreflang} hreflang={l.hreflang} aria-current={l.code === lang ? 'page' : undefined}>{l.label}</a>)}
+      </nav>
+    </div>
+    <ul class="f-branches" aria-label={shc.title}>
+      {showrooms.map((r) => (
+        <li class="f-branch">
+          <p class="f-branch-name">{r.area[lang]}</p>
+          <p class="f-branch-addr" lang={r.status === 'open' ? 'en' : undefined}>{r.status === 'open' ? `${r.street}, ${site.locality} ${site.postcode}` : shc.soon}</p>
+          {r.status === 'open' && <a href={r.tel} class="f-branch-call"><Icon name="phone" /><span class="num">{r.phoneDisplay}</span></a>}
+        </li>
+      ))}
+    </ul>
+    <div class="f-legal">
+      <p>{t.footer.trademark}</p>
+      <p>{t.footer.preview}</p>
+    </div>
+  </div>
+</footer>

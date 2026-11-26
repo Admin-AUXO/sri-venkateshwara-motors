@@ -1,0 +1,226 @@
+---
+import fuel from '../../data/fuel.json';
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { copy, type Lang } from '../../data/i18n';
+import { models, economyOf, engineOf } from '../../data/models';
+import { stories } from '../../data/stories';
+import { waHref } from '../../data/site';
+import { waText, ctaText, fillWa } from '../../data/wa';
+import { extra } from '../../data/extra';
+import { chooseCopy } from '../../data/copy-choose';
+import { inr, buildPics, storyImages, storyModel, defaultModel } from '../../lib/page-helpers';
+import '../../styles/sections/choose.css';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const x = extra[lang];
+const c = chooseCopy[lang];
+const wt = waText[lang];
+const ct = ctaText[lang];
+const pics = await buildPics();
+const start = models.find((m) => m.id === defaultModel)!;
+const label = (pair: string, electric: boolean) => pair.split(' / ')[electric ? 1 : 0] ?? pair;
+const scenes: string[] = [];
+const downs = [10, 20, 30, 40];
+const monthsList = [12, 24, 36, 48, 60];
+const kmList = [10, 20, 30, 40, 60, 80];
+const startOnRoad = Math.round((start.from * 1.15) / 500) * 500;
+---
+<section id="choose" class="ch band-paper" aria-labelledby="choose-title" data-choose data-default={defaultModel}>
+  <div class="wrap">
+    <div class="reveal ch-head">
+      <h2 id="choose-title" class="display h-section">{c.title}</h2>
+      <p class="lede">{c.lede}</p>
+    </div>
+
+    <div id="finder" data-track-from="finder" class="ch-finder">
+      <h3 class="ch-q" id="ch-how">{c.howQ}</h3>
+      <ul class="ch-stories" role="group" aria-labelledby="ch-how" data-stories>
+        {stories.map((s) => {
+          const img = storyImages[s.image];
+          const photo = s.image === 'xl100' || s.image === 'apache-life';
+          return (
+            <li>
+              <button type="button" class="ch-story" aria-pressed="false" data-story={s.id} data-use={s.use} data-power={s.power ?? ''} data-pick={storyModel[s.id]}>
+                <span class:list={['ch-story-media', photo ? 'is-photo' : 'is-cut']}>
+                  {img && <Image src={img} alt="" widths={[320, 520]} sizes="(min-width: 64rem) 15rem, 70vw" loading="lazy" />}
+                  <span class="ch-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+                </span>
+                <span class="ch-story-body">
+                  <span class="ch-story-line display">{s.line[lang]}</span>
+                  <span class="ch-story-use"><Icon name={s.use} />{s.power ? c.electricUse : t.uses[s.use]}</span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <div class="ch-chips">
+        <div class="ch-chipgroup" data-group="body" role="group" aria-label={t.finder.bodyQ}>
+          <p class="label">{t.finder.bodyQ}</p>
+          <div class="ch-seg ch-seg-3">
+            {(['scooter', 'bike', 'any'] as const).map((b) => <button type="button" data-value={b} aria-pressed={b === 'any' ? 'true' : 'false'}>{t.finder.body[b]}</button>)}
+          </div>
+        </div>
+        <div class="ch-chipgroup" data-group="power" role="group" aria-label={t.finder.powerQ}>
+          <p class="label">{t.finder.powerQ}</p>
+          <div class="ch-seg ch-seg-3">
+            {(['petrol', 'electric', 'any'] as const).map((p) => <button type="button" data-value={p} aria-pressed={p === 'any' ? 'true' : 'false'}>{t.finder.power[p]}</button>)}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="range" data-track-from="range" class="ch-range">
+      <div class="ch-shelfhead">
+        <p class="ch-shelftitle" data-shelf-title aria-live="polite" data-all={c.shelfAll.replace('{n}', String(models.length))}>{c.shelfAll.replace('{n}', String(models.length))}</p>
+        <div class="rail-nav" data-rail=".ch-shelf"><button type="button" data-dir="-1" aria-label={c.previous}><Icon name="arrow" /></button><button type="button" data-dir="1" aria-label={c.next}><Icon name="arrow" /></button></div>
+      </div>
+      <p class="ch-shelfnote">{c.shelfNote}</p>
+    </div>
+  </div>
+
+  <ul class="ch-shelf" data-shelf aria-label={t.range.title}>
+    {models.map((m) => (
+      <li id={m.id} data-id={m.id} data-scene={scenes.includes(m.id) ? "" : undefined}>
+        <button type="button" class="ch-card" data-pick={m.id} aria-pressed={m.id === defaultModel ? 'true' : 'false'}>
+          <span class="ch-card-media">
+            {pics.card[m.id]
+              ? <img src={pics.card[m.id]} alt="" width="380" height="240" loading="lazy" decoding="async" />
+              : <span class="ch-ghost" aria-hidden="true">{m.name}</span>}
+            <span class="ch-badge" data-badge hidden>{c.bestFit}</span>
+            <span class="ch-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+          </span>
+          <span class="ch-card-name">TVS {m.name}</span>
+          <span class="ch-card-meta"><span class="num ch-card-price">{inr(m.from)}</span><span class="num">{economyOf(m, lang)}</span></span>
+        </button>
+      </li>
+    ))}
+  </ul>
+
+  <div class="wrap">
+    <article class="ch-detail" data-detail data-model={start.name} aria-label={c.detail}>
+      <div class="ch-stage">
+        <span class="ch-badge ch-badge-lg" data-d="fit" hidden>{c.bestFit}</span>
+        <img data-d="img" class="ch-pic" src={pics.big[start.id]} alt={`TVS ${start.name}`} width="900" height="600" decoding="async" hidden={!pics.big[start.id]} />
+        <span class="ch-ghost ch-ghost-lg" data-d="ghost" aria-hidden="true" hidden={!!pics.big[start.id]}>{start.name}</span>
+      </div>
+      <div class="ch-info">
+        <h3 class="display ch-name" data-d="name">TVS {start.name}</h3>
+        <p class="ch-pitch" data-d="pitch">{start.pitch[lang]}</p>
+        <div class="ch-pricebox">
+          <p class="label">{t.finder.from}</p>
+          <p class="num ch-price" data-d="price">{inr(start.from)}</p>
+        </div>
+        <dl class="ch-specs">
+          <div><dt class="label" data-d="economyLabel">{label(t.range.economy, start.power === 'electric')}</dt><dd class="num" data-d="economy">{economyOf(start, lang)}</dd></div>
+          <div><dt class="label" data-d="engineLabel">{label(t.range.engine, start.power === 'electric')}</dt><dd class="num" data-d="engine">{engineOf(start, lang)}</dd></div>
+        </dl>
+        <div class="ch-actions">
+          <a class="btn btn-primary" data-d="price-link" href={waHref(fillWa(wt.price, { model: start.name }))} target="_blank" rel="noopener"><Icon name="chat" />{ct.getPrice}</a>
+          <a class="link-arrow" data-d="ride-link" href={waHref(fillWa(wt.testRide, { model: start.name }))} target="_blank" rel="noopener">{ct.myTestRide}</a>
+          <a class="link-arrow ch-official" data-d="official" href={start.official} target="_blank" rel="noopener">{c.officialSpecs}<Icon name="link" /></a>
+          <a class="link-arrow" data-d="share" data-tpl={c.shareText} href="#" target="_blank" rel="noopener"><Icon name="chat" />{c.share}</a>
+        </div>
+        <a hidden href="#costs" class="ch-emiline" data-d="emiline" data-tpl={c.emiTeaser}><span data-d="emitext">{c.emiTeaser.replace('{emi}', '—')}</span><span class="ch-emiline-go">{c.adjust}<Icon name="arrow" /></span></a>
+        <div class="ch-similar" data-similar-wrap>
+          <p class="label">{c.similar}</p>
+          <div class="ch-similar-row" data-similar></div>
+        </div>
+      </div>
+    </article>
+    <details class="ch-note"><summary>{c.priceNotes}</summary><p>{t.range.note} {t.range.premium}</p></details>
+
+    <div id="costs" data-track-from="costs" class="ch-costs">
+      <h3 class="display h-col ch-costs-title">{c.calcTitle}</h3>
+      <form data-budget onsubmit="return false">
+        <div class="ch-tabs" role="tablist" aria-label={c.calcTitle}>
+          <button type="button" role="tab" id="tab-emi" aria-controls="panel-emi" aria-selected="true" class="tab">{t.costs.emi}</button>
+          <button type="button" role="tab" id="tab-run" aria-controls="panel-run" aria-selected="false" class="tab" tabindex="-1">{x.runTab}</button>
+        </div>
+
+        <div id="panel-emi" role="tabpanel" aria-labelledby="tab-emi" class="ch-calc">
+          <div class="result night band ch-result">
+            <div class="ch-who">
+              <span class="ch-who-pic"><img data-who-img src={pics.card[start.id]} alt="" width="76" height="48" hidden={!pics.card[start.id]} /></span>
+              <span class="ch-who-name" data-model-name>{start.name}</span>
+              <a href="#range" class="ch-who-change">{c.changeModel}</a>
+            </div>
+            <p class="ch-lead">{x.emiLead}</p>
+            <p class="num ch-big" data-out="emi">—</p>
+            <p class="ch-per">{t.costs.perMonth} · <span data-out="rateline" data-tpl={x.atRate}>{x.atRate.replace('{rate}', '11')}</span></p>
+            <dl class="ch-trio">
+              <div><dt>{t.costs.loan}</dt><dd class="num" data-out="loan">—</dd></div>
+              <div><dt>{t.costs.interest}</dt><dd class="num" data-out="interest">—</dd></div>
+              <div><dt>{x.total}</dt><dd class="num" data-out="total">—</dd></div>
+              <div class="ch-monthly"><dt>{c.monthly}</dt><dd class="num" data-out="monthly">—</dd></div>
+            </dl>
+            <span class="ch-bar" aria-hidden="true"><span data-bar="principal" class="bar"></span></span>
+            <a href={waHref(fillWa(wt.emiPlan, { model: start.name, price: '', down: '', months: '36' }))} data-wa-plan class="btn btn-primary" target="_blank" rel="noopener"><Icon name="chat" />{ct.sendPlan}</a>
+          </div>
+          <div class="ch-inputs">
+            <div class="ch-pair">
+              <div class="field"><label for="emi-price">{x.estPrice}</label><div class="money"><span aria-hidden="true">₹</span><input id="emi-price" name="price" type="number" inputmode="numeric" min="20000" step="500" value={startOnRoad} /></div></div>
+              <div class="field"><label for="emi-rate">{t.costs.rate}</label><div class="stepper"><button type="button" data-step="-0.5" data-for="emi-rate" aria-label={c.minus}>−</button><input id="emi-rate" name="rate" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="11" /><button type="button" data-step="0.5" data-for="emi-rate" aria-label={c.plus}>+</button></div></div>
+            </div>
+            <p class="ch-assume-line">{c.onroadHint}</p>
+            <fieldset>
+              <legend class="label">{t.costs.down}</legend>
+              <div class="ch-seg ch-seg-4">
+                {downs.map((d) => <label><input type="radio" name="downPct" value={d} checked={d === 10} /><span class="num">{d}%<small data-down-amt={d}></small></span></label>)}
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="label">{t.costs.months}</legend>
+              <div class="ch-seg ch-seg-5">
+                {monthsList.map((n) => <label><input type="radio" name="months" value={n} checked={n === 36} /><span class="num">{n}</span></label>)}
+              </div>
+            </fieldset>
+            <p class="ch-fine">{t.costs.emiNote} <a href="https://www.tvscredit.com/" target="_blank" rel="noopener" class="underline underline-offset-2">TVS Credit</a></p>
+          </div>
+        </div>
+
+        <div id="panel-run" role="tabpanel" aria-labelledby="tab-run" class="ch-calc" hidden>
+          <div class="result night band ch-result">
+            <div class="ch-who">
+              <span class="ch-who-pic"><img data-who-img src={pics.card[start.id]} alt="" width="76" height="48" hidden={!pics.card[start.id]} /></span>
+              <span class="ch-who-name" data-model-name>{start.name}</span>
+              <a href="#range" class="ch-who-change">{c.changeModel}</a>
+            </div>
+            <p class="ch-lead">{x.runLead}</p>
+            <p class="num ch-big" data-out="run">—</p>
+            <p class="ch-per">{t.costs.perMonth} · <span class="num" data-out="perkm">—</span> {x.perKm}</p>
+            <div class="ch-compare" data-compare-block hidden>
+              <div><p><span data-model-name>{start.name}</span><span class="num" data-out="runA">—</span></p><span class="ch-bar ch-bar-thin"><span data-bar="a" class="bar"></span></span></div>
+              <div><p><span data-compare-name></span><span class="num" data-out="runB">—</span></p><span class="ch-bar ch-bar-thin"><span data-bar="b" class="bar ch-bar-alt"></span></span></div>
+              <p class="ch-fine" data-out="diff"></p>
+            </div>
+            <button type="button" class="link-arrow ch-nudge" data-ev-nudge>{x.evNudge}<Icon name="arrow" /></button>
+            <a href={waHref(fillWa(wt.ev, { km: '30', model: start.name }))} data-wa-ev class="btn btn-line" target="_blank" rel="noopener"><Icon name="chat" />{ct.askEv}</a>
+          </div>
+          <div class="ch-inputs">
+            <fieldset>
+              <legend class="label">{t.costs.km}</legend>
+              <div class="ch-seg ch-seg-6">
+                {kmList.map((k) => <label><input type="radio" name="km" value={k} checked={k === 30} /><span class="num">{k}</span></label>)}
+              </div>
+            </fieldset>
+            <div class="field"><label for="run-compare">{x.compare}</label>
+              <select id="run-compare" name="compare"><option value="">{x.noCompare}</option>{models.map((m) => <option value={m.id}>TVS {m.name}</option>)}</select>
+            </div>
+            <div class="ch-pair">
+                <div class="field"><label for="run-petrol">{t.costs.petrolPrice} <span class="font-normal text-ink-3">· {fuel.city}, {new Intl.DateTimeFormat(lang === 'en' ? 'en-IN' : lang === 'kn' ? 'kn-IN' : 'ta-IN', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(fuel.date))}</span></label><div class="stepper"><button type="button" data-step="-1" data-for="run-petrol" aria-label={c.minus}>−</button><input id="run-petrol" name="petrol" type="number" inputmode="decimal" min="50" max="200" step="0.5" value={fuel.price} /><button type="button" data-step="1" data-for="run-petrol" aria-label={c.plus}>+</button></div></div>
+                <div class="field"><label for="run-unit">{t.costs.power}</label><div class="stepper"><button type="button" data-step="-0.5" data-for="run-unit" aria-label={c.minus}>−</button><input id="run-unit" name="unit" type="number" inputmode="decimal" min="1" max="30" step="0.5" value="7.5" /><button type="button" data-step="0.5" data-for="run-unit" aria-label={c.plus}>+</button></div></div>
+              </div>
+            <p class="ch-fine">{x.runNote}</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

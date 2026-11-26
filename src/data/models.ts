@@ -11,15 +11,19 @@ export interface Model {
   power: Power;
   engine: string;
   economy: string;
+  economyL?: { kn: string; ta: string };
+  engineL?: { kn: string; ta: string };
   kmpl?: number;
   kwhPer100?: number;
   from: number;
   uses: Use[];
   image?: string;
+  official: string;
   pitch: { en: string; kn: string; ta: string };
 }
 
-export const priceNote = 'Nov 2026';
+export const economyOf = (m: Model, lang: 'en' | 'kn' | 'ta') => (lang === 'en' ? m.economy : (m.economyL?.[lang] ?? m.economy));
+export const engineOf = (m: Model, lang: 'en' | 'kn' | 'ta') => (lang === 'en' ? m.engine : (m.engineL?.[lang] ?? m.engine));
 
 export const models: Model[] = [
   {
@@ -31,9 +35,10 @@ export const models: Model[] = [
     engine: '99.7 cc',
     economy: '55 km/l',
     kmpl: 55,
-    from: 48000,
+    from: 48100,
     uses: ['load', 'delivery', 'commute'],
     image: 'xl100',
+    official: 'https://www.tvsmotor.com/commuter/tvs-xl100',
     pitch: {
       en: 'Carries milk cans, sacks and a passenger. Low price, low running cost.',
       kn: 'ಹಾಲಿನ ಕ್ಯಾನ್, ಮೂಟೆ, ಜೊತೆಗೆ ಒಬ್ಬರನ್ನು ಹೊರುತ್ತದೆ. ಕಡಿಮೆ ಬೆಲೆ, ಕಡಿಮೆ ಖರ್ಚು.',
@@ -49,9 +54,10 @@ export const models: Model[] = [
     engine: '113.3 cc',
     economy: '49 km/l',
     kmpl: 49,
-    from: 74000,
+    from: 78440,
     uses: ['family', 'commute'],
     image: 'jupiter-110',
+    official: 'https://www.tvsmotor.com/tvs-jupiter',
     pitch: {
       en: 'The family scooter. Big under-seat space, easy for everyone at home to ride.',
       kn: 'ಕುಟುಂಬದ ಸ್ಕೂಟರ್. ಸೀಟಿನ ಕೆಳಗೆ ದೊಡ್ಡ ಜಾಗ, ಮನೆಯವರೆಲ್ಲರೂ ಸುಲಭವಾಗಿ ಓಡಿಸಬಹುದು.',
@@ -67,9 +73,10 @@ export const models: Model[] = [
     engine: '124.8 cc',
     economy: '48 km/l',
     kmpl: 48,
-    from: 81000,
+    from: 88940,
     uses: ['family', 'commute'],
     image: 'jupiter-125',
+    official: 'https://www.tvsmotor.com/tvs-jupiter-125/disc',
     pitch: {
       en: 'More pull for two up and the Hosur Road traffic, same comfort.',
       kn: 'ಇಬ್ಬರು ಕುಳಿತರೂ, ಹೊಸೂರು ರಸ್ತೆ ಟ್ರಾಫಿಕ್‌ನಲ್ಲೂ ಹೆಚ್ಚು ಶಕ್ತಿ. ಅದೇ ಆರಾಮ.',
@@ -85,9 +92,10 @@ export const models: Model[] = [
     engine: '124.8 cc',
     economy: '43 km/l',
     kmpl: 43,
-    from: 83000,
+    from: 90850,
     uses: ['college', 'commute'],
     image: 'ntorq-125',
+    official: 'https://www.tvsmotor.com/commuter/tvs-ntorq/ntorq-125',
     pitch: {
       en: 'The sporty scooter. Quick off the signal, connected display, bold colours.',
       kn: 'ಸ್ಪೋರ್ಟಿ ಸ್ಕೂಟರ್. ಸಿಗ್ನಲ್‌ನಿಂದ ಚುರುಕಾಗಿ ಹೊರಡುತ್ತದೆ, ಕನೆಕ್ಟೆಡ್ ಡಿಸ್‌ಪ್ಲೇ, ಎದ್ದು ಕಾಣುವ ಬಣ್ಣಗಳು.',
@@ -103,9 +111,10 @@ export const models: Model[] = [
     engine: '109.7 cc',
     economy: '45 km/l',
     kmpl: 45,
-    from: 71000,
+    from: 65450,
     uses: ['family', 'college'],
     image: 'zest-110',
+    official: 'https://www.tvsmotor.com/tvs-zest',
     pitch: {
       en: 'Light and low. A good first scooter for shorter riders.',
       kn: 'ಹಗುರ, ಕಡಿಮೆ ಸೀಟ್ ಎತ್ತರ. ಕಡಿಮೆ ಎತ್ತರದ ಸವಾರರಿಗೆ ಒಳ್ಳೆಯ ಮೊದಲ ಸ್ಕೂಟರ್.',
@@ -121,13 +130,14 @@ export const models: Model[] = [
     engine: '109.7 cc',
     economy: '70 km/l',
     kmpl: 70,
-    from: 66000,
+    from: 69100,
     uses: ['commute', 'delivery'],
     image: 'sport',
+    official: 'https://www.tvsmotor.com/commuter/tvs-sport',
     pitch: {
-      en: 'The mileage bike. For long daily shifts on the lowest fuel bill.',
-      kn: 'ಮೈಲೇಜ್ ಬೈಕ್. ದಿನಾ ದೂರ ಓಡಿಸುವ ಶಿಫ್ಟ್ ಕೆಲಸಕ್ಕೆ, ಪೆಟ್ರೋಲ್ ಖರ್ಚು ಅತಿ ಕಡಿಮೆ.',
-      ta: 'மைலேஜ் பைக். தினமும் நீண்ட தூர ஷிஃப்ட் ட்ராவல், பெட்ரோல் செலவு ரொம்பக் கம்மி.'
+      en: 'The mileage bike. For long daily shifts.',
+      kn: 'ಮೈಲೇಜ್ ಬೈಕ್. ದಿನಾ ದೂರ ಓಡಿಸುವ ಶಿಫ್ಟ್ ಕೆಲಸಕ್ಕೆ.',
+      ta: 'மைலேஜ் பைக். தினமும் நீண்ட தூர ஷிஃப்ட் ட்ராவலுக்கு.'
     }
   },
   {
@@ -137,15 +147,16 @@ export const models: Model[] = [
     body: 'bike',
     power: 'petrol',
     engine: '109.7 cc',
-    economy: '63 km/l',
-    kmpl: 63,
-    from: 67000,
+    economy: '69 km/l',
+    kmpl: 69,
+    from: 72950,
     uses: ['commute', 'load'],
     image: 'radeon',
+    official: 'https://www.tvsmotor.com/tvs_radeon',
     pitch: {
-      en: 'Sturdy commuter with a long seat. New LED lamps for the 2026 model.',
-      kn: 'ಉದ್ದ ಸೀಟಿನ ಗಟ್ಟಿ ಕಮ್ಯೂಟರ್. 2026 ಮಾಡೆಲ್‌ಗೆ ಹೊಸ LED ದೀಪಗಳು.',
-      ta: 'நீளமான சீட், ஸ்ட்ராங்கான கம்யூட்டர். 2026 மாடலில் புதிய LED லைட்ஸ்.'
+      en: 'Sturdy commuter with a long seat.',
+      kn: 'ಉದ್ದ ಸೀಟಿನ ಗಟ್ಟಿ ಕಮ್ಯೂಟರ್.',
+      ta: 'நீளமான சீட், ஸ்ட்ராங்கான கம்யூட்டர்.'
     }
   },
   {
@@ -157,9 +168,10 @@ export const models: Model[] = [
     engine: '124.8 cc',
     economy: '56 km/l',
     kmpl: 56,
-    from: 83000,
+    from: 88550,
     uses: ['college', 'commute', 'delivery'],
     image: 'raider-125',
+    official: 'https://www.tvsmotor.com/tvs-raider',
     pitch: {
       en: 'Sharp looks with commuter mileage, for younger riders.',
       kn: 'ಸ್ಟೈಲಿಶ್ ಲುಕ್, ಕಮ್ಯೂಟರ್ ಮೈಲೇಜ್. ಯುವ ಸವಾರರಿಗೆ ಹೊಂದುತ್ತದೆ.',
@@ -175,9 +187,10 @@ export const models: Model[] = [
     engine: '159.7 cc',
     economy: '45 km/l',
     kmpl: 45,
-    from: 111000,
+    from: 102840,
     uses: ['college'],
     image: 'apache-rtr-160',
+    official: 'https://www.tvsmotor.com/tvs-apache/apache-rtr-160-2v',
     pitch: {
       en: 'Racing-bred street bike for riders who want more than a commuter.',
       kn: 'ರೇಸಿಂಗ್ ಹಿನ್ನೆಲೆಯ ಸ್ಟ್ರೀಟ್ ಬೈಕ್, ಕಮ್ಯೂಟರ್‌ಗಿಂತ ಹೆಚ್ಚು ಬೇಕಾದವರಿಗೆ.',
@@ -193,9 +206,10 @@ export const models: Model[] = [
     engine: '159.7 cc',
     economy: '45 km/l',
     kmpl: 45,
-    from: 116000,
+    from: 114690,
     uses: ['college'],
     image: 'apache-rtr-160-4v',
+    official: 'https://www.tvsmotor.com/tvs-apache/apache-rtr-160-4v',
     pitch: {
       en: 'Four-valve engine and riding modes for a livelier ride.',
       kn: 'ನಾಲ್ಕು ವಾಲ್ವ್ ಎಂಜಿನ್, ರೈಡಿಂಗ್ ಮೋಡ್‌ಗಳು. ಹೆಚ್ಚು ಉತ್ಸಾಹದ ಸವಾರಿ.',
@@ -209,11 +223,12 @@ export const models: Model[] = [
     body: 'bike',
     power: 'petrol',
     engine: '197.75 cc',
-    economy: '38 km/l',
-    kmpl: 38,
-    from: 138000,
+    economy: '42 km/l',
+    kmpl: 42,
+    from: 150190,
     uses: ['college'],
     image: 'apache-rtr-200-4v',
+    official: 'https://www.tvsmotor.com/tvs-apache/apache-rtr-200-4v',
     pitch: {
       en: 'More power for highway weekends.',
       kn: 'ಹೆಚ್ಚು ಶಕ್ತಿ. ವೀಕೆಂಡ್ ಹೈವೇ ರೈಡ್‌ಗೆ.',
@@ -229,9 +244,10 @@ export const models: Model[] = [
     engine: '225.9 cc',
     economy: '41 km/l',
     kmpl: 41,
-    from: 131000,
+    from: 131540,
     uses: ['college', 'commute'],
     image: 'ronin',
+    official: 'https://www.tvsmotor.com/tvs-ronin',
     pitch: {
       en: 'Relaxed modern-classic. Upright seat for town and long rides.',
       kn: 'ಆರಾಮದ ಮಾಡರ್ನ್ ಕ್ಲಾಸಿಕ್. ಸಿಟಿಯಲ್ಲೂ ಲಾಂಗ್ ರೈಡ್‌ಗೂ ನೇರವಾಗಿ ಕೂರುವ ಸೀಟ್.',
@@ -244,12 +260,15 @@ export const models: Model[] = [
     segment: 'electric',
     body: 'scooter',
     power: 'electric',
-    engine: '2.2 to 5.3 kWh',
+    engine: '2.3 to 5.3 kWh',
+    engineL: { kn: '2.3 ರಿಂದ 5.3 kWh', ta: '2.3 முதல் 5.3 kWh' },
     economy: 'up to 212 km',
+    economyL: { kn: '212 km ವರೆಗೆ', ta: '212 km வரை' },
     kwhPer100: 3,
-    from: 117000,
+    from: 118060,
     uses: ['family', 'commute', 'delivery'],
     image: 'iqube',
+    official: 'https://www.tvsmotor.com/electric-scooters/tvs-iqube',
     pitch: {
       en: 'Charge at home overnight. Pick the battery size that fits your daily distance.',
       kn: 'ರಾತ್ರಿ ಮನೆಯಲ್ಲೇ ಚಾರ್ಜ್ ಮಾಡಿ. ನಿಮ್ಮ ದಿನದ ದೂರಕ್ಕೆ ತಕ್ಕ ಬ್ಯಾಟರಿ ಆಯ್ಕೆ ಮಾಡಿ.',
@@ -262,12 +281,14 @@ export const models: Model[] = [
     segment: 'electric',
     body: 'scooter',
     power: 'electric',
-    engine: '3.1 kWh',
+    engine: '1.8 to 3.1 kWh',
     economy: 'up to 158 km',
+    economyL: { kn: '158 km ವರೆಗೆ', ta: '158 km வரை' },
     kwhPer100: 2.8,
-    from: 95000,
+    from: 105150,
     uses: ['family', 'commute'],
     image: 'orbiter',
+    official: 'https://www.tvsmotor.com/electric-scooters/tvs-orbiter',
     pitch: {
       en: 'TVS’s lower-priced electric scooter.',
       kn: 'ಟಿವಿಎಸ್‌ನ ಕಡಿಮೆ ಬೆಲೆಯ ಎಲೆಕ್ಟ್ರಿಕ್ ಸ್ಕೂಟರ್.',

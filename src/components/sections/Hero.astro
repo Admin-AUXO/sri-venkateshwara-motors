@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import Lockup from '../Lockup.astro';
+import { copy, type Lang } from '../../data/i18n';
+import { heroCopy } from '../../data/copy-hero';
+import { site, waHref } from '../../data/site';
+import { waText } from '../../data/wa';
+import { url } from '../../lib/url';
+import { photo } from '../../lib/photos';
+const storefront = photo('storefront-day');
+import '../../styles/sections/hero.css';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const h = heroCopy[lang];
+const wt = waText[lang];
+---
+<section class="hero band-night" aria-labelledby="hero-title">
+  <div class="hero-photo hero-settle">
+    <Image src={storefront} alt={h.alt} widths={[480, 800, 1200, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" quality={70} />
+  </div>
+  <div class="wrap hero-body">
+    <div class="hero-chips">
+      <span data-open class="hero-chip" hidden></span>
+      <a href="#visit" class="hero-chip hero-chip-link"><Icon name="pin" />{h.showrooms}<Icon name="arrow" /></a>
+    </div>
+    <div class="hero-in hero-copy">
+      <div class="hero-logo">
+        <img src={url('/brand/mark-on-dark.svg')} alt="" width="60" height="44" />
+        <h1 id="hero-title" class="text-white"><Lockup class="hero-name" /></h1>
+      </div>
+      <p class="hero-kn" lang="kn">{site.names.kn}{lang === 'ta' && <> · <span lang="ta">{site.names.ta}</span></>}</p>
+      <p class="hero-tag">{t.tagline}</p>
+      <div class="hero-actions">
+        <a href={waHref(wt.testRideAny)} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="chat" />{t.bookRide}</a>
+        <a href="#finder" class="btn btn-line">{t.finder.title}<Icon name="arrow" /></a>
+      </div>
+    </div>
+  </div>
+</section>

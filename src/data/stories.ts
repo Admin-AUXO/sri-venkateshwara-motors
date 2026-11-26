@@ -11,12 +11,6 @@ export interface Story {
   body: Record<Lang, string>;
 }
 
-export const storiesCopy: Record<Lang, { title: string; intro: string; cta: string }> = {
-  en: { title: 'Made for the way Anekal rides', intro: 'Five ways people ride around Anekal.', cta: 'See my matches' },
-  kn: { title: 'ಆನೇಕಲ್ ಜನ ಓಡಿಸುವ ರೀತಿಗೆ ತಕ್ಕಂತೆ', intro: 'ಆನೇಕಲ್ ಸುತ್ತ ಜನ ಓಡಿಸುವ ಐದು ರೀತಿ.', cta: 'ನನಗೆ ಹೊಂದುವವು' },
-  ta: { title: 'ஆனேக்கல் மக்கள் ஓட்டுற விதத்துக்கு ஏத்தது', intro: 'ஆனேக்கல் சுத்தி மக்கள் ஓட்டுற அஞ்சு விதம்.', cta: 'எனக்குப் பொருத்தமானவை' }
-};
-
 export const stories: Story[] = [
   {
     id: 'commute',
@@ -84,7 +78,7 @@ export const stories: Story[] = [
 export const goodDay: Record<Lang, { title: string; body: string; festivals: string[]; cta: string; wa: string; photo: string }> = {
   en: {
     title: 'Bring it home on your day',
-    body: 'Today, this weekend or on a festival. Tell us the day and time that feels right to your family and we will confirm if we can. We will have your new TVS ready for the vehicle pooja, with your family there.',
+    body: 'This weekend or on a festival day. Ask us if your day is possible. Tell us the day and time that feels right to your family, and ask whether the vehicle pooja can be done with your family there.',
     festivals: ['As soon as possible', 'This weekend', 'A festival day', 'Your family’s muhurta'],
     cta: 'Plan my delivery day',
     wa: 'Hello, I want to take delivery of my new TVS on a good day. Date: , Time: , Model: ',
@@ -92,7 +86,7 @@ export const goodDay: Record<Lang, { title: string; body: string; festivals: str
   },
   kn: {
     title: 'ನಿಮ್ಮ ದಿನದಂದೇ ಮನೆಗೆ ತಗೊಂಡು ಹೋಗಿ',
-    body: 'ಇವತ್ತು, ಈ ವೀಕೆಂಡ್ ಅಥವಾ ಹಬ್ಬದ ದಿನ. ಮನೆಯವರಿಗೆ ಯಾವ ದಿನ, ಯಾವ ಟೈಮ್ ಸರಿ ಅನಿಸುತ್ತದೋ ಅದನ್ನು ಹೇಳಿ, ಆಗುತ್ತದಾ ಅಂತ ಕನ್ಫರ್ಮ್ ಮಾಡುತ್ತೇವೆ. ವಾಹನ ಪೂಜೆಗೆ ನಿಮ್ಮ ಹೊಸ ಟಿವಿಎಸ್ ರೆಡಿ ಇರುತ್ತದೆ, ಮನೆಯವರೂ ಜೊತೆಗಿರಲಿ.',
+    body: 'ಈ ವಾರಾಂತ್ಯ ಅಥವಾ ಹಬ್ಬದ ದಿನ. ನಿಮ್ಮ ದಿನ ಸಾಧ್ಯವೇ ಅಂತ ಕೇಳಿ. ಮನೆಯವರಿಗೆ ಯಾವ ದಿನ, ಯಾವ ಟೈಮ್ ಸರಿ ಅನಿಸುತ್ತದೋ ಅದನ್ನು ಹೇಳಿ, ಮನೆಯವರ ಜೊತೆ ವಾಹನ ಪೂಜೆ ಮಾಡಬಹುದಾ ಅಂತಲೂ ಕೇಳಿ.',
     festivals: ['ಆದಷ್ಟು ಬೇಗ', 'ಈ ವೀಕೆಂಡ್', 'ಹಬ್ಬದ ದಿನ', 'ನಿಮ್ಮ ಮುಹೂರ್ತ'],
     cta: 'ಡೆಲಿವರಿ ದಿನ ಪ್ಲಾನ್ ಮಾಡಿ',
     wa: 'ನಮಸ್ಕಾರ, ನನ್ನ ಹೊಸ ಟಿವಿಎಸ್ ಅನ್ನು ಶುಭ ದಿನದಂದು ಡೆಲಿವರಿ ತಗೊಳ್ಳಬೇಕು. ದಿನಾಂಕ: , ಸಮಯ: , ಮಾಡೆಲ್: ',
@@ -100,7 +94,7 @@ export const goodDay: Record<Lang, { title: string; body: string; festivals: str
   },
   ta: {
     title: 'உங்க நாள்லயே வீட்டுக்குக் கொண்டு போங்க',
-    body: 'இன்னைக்கு, இந்த வீக்எண்ட் இல்லன்னா பண்டிகை நாள். உங்க குடும்பத்துக்கு எந்த நாள், எந்த நேரம் சரின்னு தோணுதோ அதைச் சொல்லுங்க, முடியுமான்னு கன்ஃபர்ம் பண்றோம். வண்டி பூஜைக்கு உங்க புது டிவிஎஸ் ரெடியா இருக்கும், குடும்பத்தோட வாங்க.',
+    body: 'இந்த வாரக்கடைசி அல்லது பண்டிகை நாள். உங்க நாள் முடியுமான்னு கேளுங்க. உங்க குடும்பத்துக்கு எந்த நாள், எந்த நேரம் சரின்னு தோணுதோ அதைச் சொல்லுங்க, குடும்பத்தோட வண்டி பூஜை பண்ண முடியுமான்னும் கேளுங்க.',
     festivals: ['சீக்கிரமா', 'இந்த வீக்எண்ட்', 'பண்டிகை நாள்', 'உங்க முகூர்த்தம்'],
     cta: 'டெலிவரி நாளை ப்ளான் பண்ணுங்க',
     wa: 'வணக்கம், என் புதிய டிவிஎஸ்-ஐ நல்ல நாளில் டெலிவரி எடுக்கணும். தேதி: , நேரம்: , மாடல்: ',

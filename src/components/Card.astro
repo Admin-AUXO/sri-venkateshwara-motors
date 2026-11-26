@@ -1,0 +1,118 @@
+---
+import '../styles/global.css';
+import Icon from './Icon.astro';
+import Lockup from './Lockup.astro';
+import { langs, copy, type Lang } from '../data/i18n';
+import { cardCopy } from '../data/card';
+import { site, telHref, waHref, showrooms } from '../data/site';
+import { waText } from '../data/wa';
+import { url, abs, noindex } from '../lib/url';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = cardCopy[lang];
+const t = copy[lang];
+const wt = waText[lang];
+const here = langs.find((l) => l.code === lang)!;
+const cardPath = (code: Lang) => (code === 'en' ? '/card/' : `/${code}/card/`);
+const self = abs(cardPath(lang));
+const quick = [
+  { label: c.testRide, href: waHref(wt.testRideAny), icon: 'chat' as const },
+  { label: c.price, href: waHref(wt.cardPrice), icon: 'chat' as const },
+  { label: c.service, href: waHref(wt.service), icon: 'wrench' as const }
+];
+---
+<!doctype html>
+<html lang={here.hreflang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{c.title}</title>
+    <meta name="description" content={t.description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={self} />
+    {langs.map((l) => <link rel="alternate" hreflang={l.hreflang} href={abs(cardPath(l.code))} />)}
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#0b0c10" />
+    <meta property="og:title" content={c.title} />
+    <meta property="og:description" content={t.tagline} />
+    <meta property="og:url" content={self} />
+  </head>
+  <body class="card-page night">
+    <main class="card-wrap">
+      <nav class="card-langs" aria-label="Language">
+        {langs.map((l) => <a href={url(cardPath(l.code))} lang={l.hreflang} hreflang={l.hreflang} aria-current={l.code === lang ? 'page' : undefined}>{l.label}</a>)}
+      </nav>
+
+      <header class="mt-8">
+        <img src={url('/brand/mark-on-dark.svg')} alt="" width="76" height="56" class="h-14 w-auto" />
+        <h1 class="mt-6 text-[clamp(1.6rem,7.4vw,2.1rem)]"><Lockup /></h1>
+        {lang !== 'en' && <p class="mt-1 text-lg font-semibold">{site.names[lang]}</p>}
+        <p class="mt-2 text-mist">{t.tagline}</p>
+        <p data-open class="mt-4 inline-flex items-center gap-2 text-[0.95rem] font-medium" hidden></p>
+      </header>
+
+      <a href={url('/contact.vcf')} class="btn btn-primary mt-8 w-full" download="sri-venkateshwara-motors.vcf"><Icon name="phone" />{c.save}</a>
+      <div class="mt-3 grid grid-cols-3 gap-2">
+        <a href={telHref} class="card-tile"><Icon name="phone" /><span>{c.call}</span></a>
+        <a href={waHref(wt.hello)} class="card-tile" target="_blank" rel="noopener"><Icon name="chat" /><span>{c.whatsapp}</span></a>
+        <a href={site.directionsUrl} class="card-tile" target="_blank" rel="noopener"><Icon name="pin" /><span>{c.directions}</span></a>
+      </div>
+
+      <section class="mt-10" aria-labelledby="card-quick">
+        <h2 id="card-quick" class="card-h">{c.quick}</h2>
+        <ul class="card-rows mt-3">
+          {quick.map((q) => <li><a href={q.href} target="_blank" rel="noopener"><Icon name={q.icon} /><span>{q.label}</span><Icon name="arrow" /></a></li>)}
+        </ul>
+      </section>
+
+      <section class="mt-10" aria-labelledby="card-rooms">
+        <h2 id="card-rooms" class="card-h">{c.showrooms}</h2>
+        <ul class="card-rows mt-3">
+          {showrooms.map((r) => (
+            <li>
+              {r.status === 'open' ? (
+                <a href={r.directionsUrl} target="_blank" rel="noopener"><Icon name="pin" /><span><strong class="block">{r.area[lang]}</strong><span class="block text-[0.9rem] text-mist" lang="en">{r.street}</span></span><Icon name="arrow" /></a>
+              ) : (
+                <div class="card-row-soon"><Icon name="pin" /><span><strong class="block">{r.area[lang]}</strong><span class="block text-[0.9rem] text-mist">{c.soon}</span></span></div>
+              )}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 text-[0.95rem] text-mist"><span class="font-semibold text-white">{c.hours}</span> · <span class="num">{c.hoursText}</span></p>
+      </section>
+
+      <div class="mt-10 grid gap-2">
+        <button type="button" class="btn btn-line w-full" data-share data-text={c.shareText} data-url={self} data-done={c.shared}>{c.share}</button>
+        <a href={url(here.path)} class="btn btn-line w-full">{c.website}<Icon name="arrow" /></a>
+        <a href={site.mapsUrl} class="link-arrow mx-auto mt-3 text-mist" target="_blank" rel="noopener">{c.review}<Icon name="arrow" /></a>
+      </div>
+
+      <p class="mt-12 text-center text-[0.8rem] text-mist">{t.footer.trademark}</p>
+      <p class="mt-3 text-center text-[0.8rem] text-mist">{t.footer.preview}</p>
+    </main>
+
+    <script is:inline set:html={`
+      document.querySelectorAll('[data-share]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var text = b.dataset.text, link = b.dataset.url;
+          if (navigator.share) { navigator.share({ title: document.title, text: text, url: link }).catch(function () {}); return; }
+          window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + link), '_blank', 'noopener');
+        });
+      });
+      (function () {
+        var el = document.querySelector('[data-open]'); if (!el) return;
+        var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+        var g = function (k) { var x = p.find(function (q) { return q.type === k; }); return x ? x.value : ''; };
+        var d = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));
+        var now = g('hour') + ':' + g('minute'), close = d === 0 ? '17:00' : '19:00';
+        var open = now >= '09:00' && now < close;
+        el.innerHTML = '<span style="width:.6rem;height:.6rem;border-radius:50%;background:' + (open ? '#34c26b' : '#e8a317') + '"></span>' + (open ? ${JSON.stringify(t.open)} + ' · ' + ${JSON.stringify(t.closesAt)} + ' ' + close : ${JSON.stringify(t.closed)} + ' · ' + ${JSON.stringify(t.opensAt)} + ' 09:00');
+        el.hidden = false;
+      })();
+    `} />
+  </body>
+</html>

@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import type { Lang } from '../../data/i18n';
+import { site, waHref } from '../../data/site';
+import { models } from '../../data/models';
+import { customers } from '../../data/customers';
+import { customersCopy } from '../../data/copy-customers';
+import { noindex } from '../../lib/url';
+import '../../styles/sections/customers.css';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = customersCopy[lang];
+
+const files = import.meta.glob<ImageMetadata>('../../assets/customers/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
+const photos: Record<string, ImageMetadata> = {};
+for (const [path, img] of Object.entries(files)) photos[path.split('/').pop()!] = img;
+
+const locale = { en: 'en-IN', kn: 'kn-IN', ta: 'ta-IN' }[lang];
+const monthOf = (m: string) => {
+  const [y, mo] = m.split('-').map(Number);
+  return new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' }).format(new Date(y, mo - 1, 1));
+};
+const nameOf = (id: string) => models.find((m) => m.id === id)?.name ?? id;
+const storyOf = (s: { en?: string; kn?: string; ta?: string } | undefined) => {
+  if (!s) return null;
+  if (s[lang]) return { text: s[lang]!, other: undefined };
+  const k = (['en', 'kn', 'ta'] as const).find((x) => s[x]);
+  return k ? { text: s[k]!, other: k } : null;
+};
+
+const real = customers
+  .map((x) => ({ ...x, img: photos[x.photo], modelName: nameOf(x.model), story: storyOf(x.story) }))
+  .filter((x) => x.consent === true && (x.img || noindex));
+const samples = Array.from({ length: 6 }, (_, i) => i);
+const showSamples = real.length === 0 && noindex;
+const visible = real.length > 0 || showSamples;
+const LIMIT = 4;
+const canExpand = !showSamples && real.length > LIMIT;
+const href = waHref(c.wa);
+---
+{visible && (
+  <section id="customers" class="band-white cu py-[var(--space-section)]" aria-labelledby="cu-title">
+    <div class="wrap">
+      <div class="cu-head">
+        <h2 id="cu-title" class="display h-col">{c.title}</h2>
+        <p class="cu-lede">{c.lede}</p>
+      </div>
+
+      <ul class="cu-rail" data-cu-list>
+        {showSamples
+          ? samples.map((i) => (
+              <li class={`cu-card cu-sample${i >= LIMIT ? ' cu-extra' : ''}`}>
+                <div class="cu-frame">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3l1.5-2.5h7L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z" /><circle cx="12" cy="13.5" r="3.5" /></svg>
+                  <span class="cu-tag">{c.sample}</span>
+                </div>
+                <div class="cu-cap">
+                  <p class="cu-who">{c.photoLabel}</p>
+                </div>
+              </li>
+            ))
+          : real.map((x, i) => (
+              <li class={`cu-card${i >= LIMIT ? ' cu-extra' : ''}`}>
+                <div class="cu-frame">
+                  {x.img ? (
+                    <Image src={x.img} alt={c.photoAlt.replace('{name}', x.firstName).replace('{town}', x.town).replace('{model}', x.modelName)} widths={[360, 560, 800]} sizes="(min-width: 768px) 25vw, 72vw" loading="lazy" />
+                  ) : (
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5" /></svg>
+                  )}
+                </div>
+                <div class="cu-cap">
+                  <p class="cu-who">{x.firstName}, {x.town}</p>
+                  <p class="cu-meta"><span>TVS {x.modelName}</span><span class="num">{monthOf(x.month)}</span></p>
+                  {x.story && <blockquote class="cu-story" lang={x.story.other}>{x.story.text}</blockquote>}
+                </div>
+              </li>
+            ))}
+      </ul>
+
+      {canExpand && (
+        <button type="button" class="btn btn-line cu-more" data-cu-more aria-expanded="false" data-more={c.more} data-less={c.less}>{c.more}</button>
+      )}
+
+      <div class="cu-links">
+        <a class="link-arrow" href={site.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" />{c.reviews}</a>
+        <a class="link-arrow" href={href} target="_blank" rel="noopener"><Icon name="chat" />{c.send}</a>
+      </div>
+    </div>
+  </section>
+)}
+<script src="../../scripts/customers.ts"></script>

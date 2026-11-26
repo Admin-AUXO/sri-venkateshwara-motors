@@ -1,0 +1,147 @@
+---
+import '../styles/global.css';
+import '../styles/sections/visit.css';
+import { Image, getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import AreaMap from './AreaMap.astro';
+import Header from './sections/Header.astro';
+import Footer from './sections/Footer.astro';
+import ActionBar from './sections/ActionBar.astro';
+import { copy, langs, type Lang } from '../data/i18n';
+import { site, waHref, showrooms } from '../data/site';
+import { extra } from '../data/extra';
+import { mapCopy } from '../data/places';
+import { visitCopy, branchPath } from '../data/copy-visit';
+import { weekDays } from '../lib/page-helpers';
+import { abs, url, noindex } from '../lib/url';
+import { photo } from '../lib/photos';
+const storefront = photo('storefront-day');
+
+interface Props {
+  lang: Lang;
+  id: string;
+}
+
+const { lang, id } = Astro.props;
+const r = showrooms.find((s) => s.id === id)!;
+const t = copy[lang];
+const x = extra[lang];
+const v = visitCopy[lang];
+const mc = mapCopy[lang];
+const here = langs.find((l) => l.code === lang)!;
+const days = weekDays(lang);
+const area = r.area[lang];
+const title = v.branchTitle.replace('{area}', area);
+const description = v.branchDesc.replace('{area}', area);
+const canonical = abs(branchPath(lang, id));
+const home = (hash: string) => `${url(here.path)}${hash}`;
+const paths = { en: branchPath('en', id), kn: branchPath('kn', id), ta: branchPath('ta', id) };
+const ogImage = await getImage({ src: storefront, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const jpg = await getImage({ src: storefront, width: 1200, format: 'jpg' });
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'MotorcycleDealer',
+  '@id': `${canonical}#dealer`,
+  name: `${site.name}, ${r.area.en}`,
+  url: canonical,
+  telephone: site.phoneE164,
+  image: new URL(jpg.src, Astro.site).href,
+  address: { '@type': 'PostalAddress', streetAddress: r.street, addressLocality: site.locality, addressRegion: site.region, postalCode: site.postcode, addressCountry: site.country },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  hasMap: site.mapsUrl,
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '19:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '09:00', closes: '17:00' }
+  ],
+  brand: { '@type': 'Brand', name: 'TVS Motor Company' },
+  inLanguage: here.hreflang,
+  parentOrganization: { '@type': 'Organization', name: 'Sri Venkateshwara Motors' }
+};
+const visitData = { hours: site.hours, t: { open: t.open, closed: t.closed, opensAt: t.opensAt, closesAt: t.closesAt } };
+const analyticsDomain = import.meta.env.PUBLIC_ANALYTICS_DOMAIN;
+const analyticsSrc = import.meta.env.PUBLIC_ANALYTICS_SRC ?? 'https://plausible.io/js/script.js';
+const more = [
+  { label: t.nav.finder, href: home('#finder') },
+  { label: t.nav.costs, href: home('#costs') },
+  { label: t.nav.service, href: home('#service') }
+];
+---
+<!doctype html>
+<html lang={here.hreflang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    {langs.map((l) => <link rel="alternate" hreflang={l.hreflang} href={abs(branchPath(l.code, id))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(branchPath('en', id))} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#0b0c10" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage.src, Astro.site).href} />
+    <meta property="og:locale" content={here.hreflang.replace('-', '_')} />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    {analyticsDomain && <script is:inline defer data-domain={analyticsDomain} src={analyticsSrc}></script>}
+  </head>
+  <body class="pb-20 md:pb-0">
+    <Header lang={lang} />
+    <main>
+      <section id="visit" class="bg-white py-[var(--space-section)]" aria-labelledby="branch-title">
+        <div class="wrap">
+          <a href={home('#visit')} class="link-arrow mb-6">{v.all}</a>
+          <div class="b-hero">
+            <figure>
+              <Image src={storefront} alt={t.visit.photo} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 55vw, 100vw" loading="eager" quality={70} />
+            </figure>
+            <div class="v-info !p-0">
+              <h1 id="branch-title" class="display h-col">{v.branchLead.replace('{area}', area)}</h1>
+              <p data-open class="v-status" hidden></p>
+              <address class="v-address" lang="en">
+                <span>{site.names.en}<br />{r.street}<br />{site.locality}, {site.region} {site.postcode}</span>
+                <button type="button" class="v-copy" data-copy={`${site.names.en}, ${r.street}, ${site.locality}, ${site.region} ${site.postcode}`} data-copied={x.copied}>{x.copy}</button>
+              </address>
+              <div class="v-hours">
+                <ol class="week" aria-label={t.visit.hours}>
+                  {days.map((d) => (
+                    <li data-day={d.n} class:list={['week-day', d.n === 0 && 'is-sun']}>
+                      <span class="block text-[0.875rem] font-semibold">{d.short}</span>
+                      <span class="num mt-1 block text-[0.85rem] text-ink-3">{d.n === 0 ? '9–5' : '9–7'}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div class="v-actions !grid-cols-1 sm:!grid-cols-3">
+                <a href={r.directionsUrl} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="pin" />{t.directions}</a>
+                <a href={r.tel} class="btn btn-line"><Icon name="phone" />{t.call}</a>
+                <a href={waHref(v.askBranch.replace('{area}', area))} class="btn btn-line" target="_blank" rel="noopener"><Icon name="chat" />{t.whatsapp}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="bg-paper py-[var(--space-section)]" aria-labelledby="route-title">
+        <div class="wrap">
+          <div class="v-head">
+            <h2 id="route-title" class="display h-col">{mc.title}</h2>
+            <p class="lede">{mc.body}</p>
+          </div>
+          <AreaMap lang={lang} />
+          <h2 class="display mt-[var(--space-head)] text-[clamp(1.5rem,2.6vw,2rem)]">{v.moreTitle}</h2>
+          <ul class="b-more">
+            {more.map((m) => <li><a href={m.href}>{m.label}<Icon name="arrow" /></a></li>)}
+          </ul>
+        </div>
+      </section>
+    </main>
+    <Footer lang={lang} paths={paths} />
+    <ActionBar lang={lang} />
+    <script type="application/json" id="visit-data" set:html={JSON.stringify(visitData)} />
+    <script src="../scripts/visit.ts"></script>
+    <script src="../scripts/rails.ts"></script>
+  </body>
+</html>

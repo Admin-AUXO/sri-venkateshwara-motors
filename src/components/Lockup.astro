@@ -1,0 +1,8 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: cls } = Astro.props;
+---
+<span class:list={['lockup', cls]} lang="en"><span class="lk-name">Sri Venkateshwara</span><span class="lk-bar" aria-hidden="true">{[...'MOTORS'].map((c) => <span>{c}</span>)}</span><span class="sr-only"> Motors</span></span>
