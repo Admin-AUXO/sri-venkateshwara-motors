@@ -175,20 +175,13 @@
 
 .ch-actions {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 0.5rem;
-}
-
-@media (min-width: 23.75rem) {
-  .ch-actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .ch-actions .btn {
   min-width: 0;
   padding-inline: 0.75rem;
-  text-wrap: balance;
 }
 
 .ch-links {

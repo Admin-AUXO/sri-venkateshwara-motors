@@ -108,7 +108,7 @@ const choices = gd.festivals.map((label) => ({ label, href: waHref(withChoice(la
                 <ul class="papers-list">
                   {p.items.map((it) => <li>{it}</li>)}
                 </ul>
-                <a class="link-arrow" href={papersHref(p.who)} target="_blank" rel="noopener"><Icon name="chat" />{ac.papers.send}</a>
+                <a class="link-arrow" data-lead href={papersHref(p.who)} target="_blank" rel="noopener"><Icon name="chat" />{ac.papers.send}</a>
               </div>
             ))}
           </div>

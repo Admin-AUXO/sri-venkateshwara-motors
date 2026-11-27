@@ -106,9 +106,9 @@ const href = waHref(c.wa);
       )}
 
       <div class="cu-links">
-        <a class="link-arrow" href={readReviewsUrl} target="_blank" rel="noopener"><Icon name="pin" />{c.reviews}</a>
-        <a class="link-arrow" href={writeReviewUrl} target="_blank" rel="noopener"><Icon name="arrow" />{c.write}</a>
-        <a class="link-arrow" href={href} target="_blank" rel="noopener"><Icon name="chat" />{c.send}</a>
+        <a class="link-arrow" data-lead href={readReviewsUrl} target="_blank" rel="noopener"><Icon name="pin" />{c.reviews}</a>
+        <a class="link-arrow" href={writeReviewUrl} target="_blank" rel="noopener">{c.write}<Icon name="arrow" /></a>
+        <a class="link-arrow" data-lead href={href} target="_blank" rel="noopener"><Icon name="chat" />{c.send}</a>
       </div>
     </div>
   </section>

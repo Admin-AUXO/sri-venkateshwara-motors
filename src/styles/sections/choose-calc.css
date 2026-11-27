@@ -276,8 +276,6 @@ form[data-budget] > .ch-calc {
 .ch-result .btn {
   width: 100%;
   margin-top: 1.1rem;
-  text-wrap: balance;
-  line-height: 1.25;
 }
 
 @media (max-width: 30rem) {

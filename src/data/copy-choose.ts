@@ -129,7 +129,7 @@ export const chooseCopy: Record<Lang, ChooseCopy> = {
     howQ: 'நீங்க எப்படி ஓட்டுவீங்க?',
     electricUse: 'தினசரி பயணம், எலக்ட்ரிக்கில்',
     shelfAll: 'எல்லா {n} மாடல்கள்',
-    officialSpecs: 'tvsmotor.com-ல முழு விவரம்',
+    officialSpecs: 'tvsmotor.com-⁠ல முழு விவரம்',
     similar: 'இதே மாதிரி மாடல்கள்',
     onroadHint: 'பெட்ரோல் மாடல்களுக்கு ஆன்-ரோடு விலை = எக்ஸ்-ஷோரூம் + சுமார் 15% (தோராயம்). வட்டி விகிதம் உதாரணம் மட்டும்; லோன் தர்றவங்க முடிவு பண்ணுவாங்க.',
     priceNotes: 'இந்த விலை மற்றும் எண்கள் பற்றி',

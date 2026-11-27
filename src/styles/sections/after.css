@@ -467,10 +467,21 @@
     color: var(--color-mist);
     font-size: 1rem;
     text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
     transition: color 250ms var(--ease);
   }
 
-  .stage-btn:hover,
+  :lang(ta) .stage-btn {
+    font-size: 0.9rem;
+  }
+
+  @media (hover: hover) {
+    .stage-btn:hover {
+      color: var(--color-white);
+    }
+  }
+
   .stage.is-open .stage-btn {
     color: var(--color-white);
   }
@@ -481,8 +492,10 @@
     font-size: 1.05rem;
   }
 
-  .stage-btn:hover .stage-node {
-    border-color: var(--color-white);
+  @media (hover: hover) {
+    .stage-btn:hover .stage-node {
+      border-color: var(--color-white);
+    }
   }
 
   .stage-chev {
@@ -721,14 +734,16 @@
   transition: background-color 200ms var(--ease), color 200ms var(--ease);
 }
 
-.helpline:hover {
-  background: var(--color-ink);
-  color: var(--color-white);
-}
+@media (hover: hover) {
+  .helpline:hover {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
 
-.helpline:hover .helpline-d,
-.helpline:hover .helpline-l {
-  color: var(--color-mist);
+  .helpline:hover .helpline-d,
+  .helpline:hover .helpline-l {
+    color: var(--color-mist);
+  }
 }
 
 .helpline-ic {
@@ -741,9 +756,11 @@
   color: var(--color-white);
 }
 
-.helpline:hover .helpline-ic {
-  background: var(--color-white);
-  color: var(--color-ink);
+@media (hover: hover) {
+  .helpline:hover .helpline-ic {
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
 }
 
 .helpline-tx {

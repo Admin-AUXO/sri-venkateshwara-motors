@@ -45,7 +45,7 @@ export const waText: Record<Lang, Record<WaKey, string>> = {
 };
 
 export const ctaText: Record<Lang, { getPrice: string; myTestRide: string; sendPlan: string; askEv: string }> = {
-  en: { getPrice: 'Get my on-road price', myTestRide: 'Book my test ride', sendPlan: 'Send this plan on WhatsApp', askEv: 'Book a test ride for this model' },
-  kn: { getPrice: 'ನನ್ನ ಆನ್-ರೋಡ್ ಬೆಲೆ ಕೇಳಿ', myTestRide: 'ನನ್ನ ಟೆಸ್ಟ್ ರೈಡ್ ಬುಕ್ ಮಾಡಿ', sendPlan: 'ಈ ಪ್ಲಾನ್ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳಿಸಿ', askEv: 'ಈ ಮಾಡೆಲ್‌ಗೆ ಟೆಸ್ಟ್ ರೈಡ್ ಬುಕ್ ಮಾಡಿ' },
-  ta: { getPrice: 'என் ஆன்-ரோடு விலை கேளுங்க', myTestRide: 'என் டெஸ்ட் ரைடு புக் பண்ணுங்க', sendPlan: 'இந்த பிளானை வாட்ஸ்அப்பில் அனுப்புங்க', askEv: 'இந்த மாடலுக்கு டெஸ்ட் ரைடு புக் பண்ணுங்க' }
+  en: { getPrice: 'Get my on-⁠road price', myTestRide: 'Book my test ride', sendPlan: 'Send this plan on WhatsApp', askEv: 'Book a test ride for this model' },
+  kn: { getPrice: 'ನನ್ನ ಆನ್-⁠ರೋಡ್ ಬೆಲೆ ಕೇಳಿ', myTestRide: 'ನನ್ನ ಟೆಸ್ಟ್ ರೈಡ್ ಬುಕ್ ಮಾಡಿ', sendPlan: 'ಈ ಪ್ಲಾನ್ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳಿಸಿ', askEv: 'ಈ ಮಾಡೆಲ್‌ಗೆ ಟೆಸ್ಟ್ ರೈಡ್ ಬುಕ್ ಮಾಡಿ' },
+  ta: { getPrice: 'என் ஆன்-⁠ரோடு விலை கேளுங்க', myTestRide: 'என் டெஸ்ட் ரைடு புக் பண்ணுங்க', sendPlan: 'இந்த பிளானை வாட்ஸ்அப்பில் அனுப்புங்க', askEv: 'இந்த மாடலுக்கு டெஸ்ட் ரைடு புக் பண்ணுங்க' }
 };

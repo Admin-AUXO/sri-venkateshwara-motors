@@ -151,7 +151,7 @@ const startOnRoad = Math.round((start.from * 1.15) / 500) * 500;
         </div>
         <div class="ch-links">
           <a class="link-arrow ch-official" data-d="official" href={start.official} target="_blank" rel="noopener">{c.officialSpecs}<Icon name="link" /></a>
-          <a class="link-arrow" data-d="share" data-tpl={c.shareText} href="#" target="_blank" rel="noopener"><Icon name="chat" />{c.share}</a>
+          <a class="link-arrow" data-lead data-d="share" data-tpl={c.shareText} href="#" target="_blank" rel="noopener"><Icon name="chat" />{c.share}</a>
         </div>
         <a hidden href="#costs" class="ch-emiline" data-d="emiline" data-tpl={c.emiTeaser}><span data-d="emitext">{c.emiTeaser.replace('{emi}', '—')}</span><span class="ch-emiline-go">{c.adjust}<Icon name="arrow" /></span></a>
       </div>

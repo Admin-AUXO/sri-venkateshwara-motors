@@ -27,7 +27,7 @@ const nav = (['visit', 'finder', 'costs', 'after', 'service', 'faq'] as const).m
         <a href={url(l.path)} lang={l.hreflang} hreflang={l.hreflang} title={l.label} aria-current={l.code === lang ? 'page' : undefined}><span class="lang-short min-[420px]:hidden" aria-hidden="true">{shortLang[l.code]}</span><span class="max-[419px]:sr-only">{l.label}</span></a>
       ))}
     </nav>
-    <a href={telHref} class="btn btn-primary hidden whitespace-nowrap !min-h-11 !px-4 !py-2 text-[0.9rem] md:inline-flex"><Icon name="phone" />{site.phoneDisplay}</a>
+    <a href={telHref} class="btn btn-primary btn-sm hidden whitespace-nowrap md:inline-flex"><Icon name="phone" />{site.phoneDisplay}</a>
     <details class="menu relative">
       <summary class="grid h-11 w-11 flex-none cursor-pointer list-none place-items-center rounded-[4px] border border-white/25 [&::-webkit-details-marker]:hidden" aria-label={labels[0]}><span class="menu-icon" aria-hidden="true"></span></summary>
       <ul class="menu-panel fixed inset-x-3 top-[calc(var(--header-h)+0.5rem)] z-50 rounded-[4px] sm:absolute sm:inset-x-auto sm:top-12 sm:right-0 sm:w-64 border border-white/20 p-2 text-[0.98rem]">

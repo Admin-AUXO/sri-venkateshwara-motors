@@ -123,29 +123,17 @@
   margin-top: 1.5rem;
 }
 
-.hero-actions .btn-line {
-  min-height: 3rem;
-  border: 1px solid rgb(255 255 255 / 0.4);
-  color: var(--color-white);
-}
-
-@media (hover: hover) {
-  .hero-actions .btn-line:hover {
-    border-color: var(--color-white);
-    background: rgb(255 255 255 / 0.08);
-  }
-}
-
 @media (min-width: 30rem) {
   .hero-chip > svg:first-child:not(:only-child) {
     display: inline-block;
   }
 
   .hero-actions {
-    grid-template-columns: auto auto;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     justify-content: start;
-    max-width: none;
-    width: auto;
+    max-width: 100%;
+    width: fit-content;
   }
 }
 
@@ -534,8 +522,4 @@
     transition: opacity 200ms linear;
     will-change: auto;
   }
-}
-
-.hero-actions .btn {
-  text-wrap: balance;
 }
