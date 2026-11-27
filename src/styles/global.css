@@ -142,11 +142,11 @@ a {
     --btn-h: 3.25rem;
     --btn-ic: 1.15rem;
     display: inline-flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
     gap: 0.6rem;
     min-height: var(--btn-h);
-    padding: max(0.5rem, calc((var(--btn-h) - 1lh) / 2 - 1px)) clamp(0.875rem, 4vw, 1.5rem);
+    padding: 0.625rem clamp(0.875rem, 4vw, 1.5rem);
     border: 1px solid transparent;
     border-radius: 4px;
     font-weight: 600;
@@ -170,7 +170,6 @@ a {
     flex: none;
     width: var(--btn-ic);
     height: var(--btn-ic);
-    margin-block: calc((1lh - var(--btn-ic)) / 2);
   }
 
   .btn-primary {

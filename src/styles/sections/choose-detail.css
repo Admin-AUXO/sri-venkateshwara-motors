@@ -424,7 +424,7 @@
 }
 
 .ch-swatch:has(input:focus-visible) {
-  outline: 2px solid var(--color-ink);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
@@ -502,9 +502,18 @@
 }
 
 .ch-full {
-  max-height: 26rem;
-  overflow-y: auto;
+  max-height: 32rem;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
   font-size: 0.875rem;
+}
+
+.ch-full dt,
+.ch-full dd,
+.ch-full dd * {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .ch-full h4 {
