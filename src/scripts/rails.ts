@@ -1,10 +1,11 @@
+import { calm } from './motion';
+
 const label: Record<string, string> = { kn: 'ಮುಂದೆ ನೋಡಿ', ta: 'மேலும் பாருங்க' };
 const more = label[document.documentElement.lang.slice(0, 2)] ?? 'See more';
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function scrollable(el: HTMLElement) {
   const o = getComputedStyle(el).overflowX;
-  return (o === 'auto' || o === 'scroll') && !el.closest('[data-no-hint], header, nav, .lang-seg');
+  return (o === 'auto' || o === 'scroll') && !el.closest('header, nav, .lang-seg');
 }
 
 function attach(rail: HTMLElement) {

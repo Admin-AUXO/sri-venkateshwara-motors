@@ -105,7 +105,7 @@ const quick = [
         var d = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));
         var now = g('hour') + ':' + g('minute'), close = d === 0 ? '17:00' : '19:00';
         var open = now >= '09:00' && now < close;
-        el.innerHTML = '<span style="width:.6rem;height:.6rem;border-radius:50%;background:' + (open ? '#34c26b' : '#e8a317') + '"></span>' + (open ? ${JSON.stringify(t.open)} + ' · ' + ${JSON.stringify(t.closesAt)} + ' ' + close : ${JSON.stringify(t.closed)} + ' · ' + ${JSON.stringify(t.opensAt)} + ' 09:00');
+        el.innerHTML = '<span style="width:.6rem;height:.6rem;border-radius:50%;background:' + (open ? '#34c26b' : 'var(--color-mist)') + '"></span>' + (open ? ${JSON.stringify(t.open)} + ' · ' + ${JSON.stringify(t.closesAt)} + ' ' + close : ${JSON.stringify(t.closed)} + ' · ' + ${JSON.stringify(t.opensAt)} + ' 09:00');
         el.hidden = false;
       })();
     `} />

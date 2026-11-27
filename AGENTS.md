@@ -18,7 +18,7 @@ A spec website built by AUXO Data Labs for **Sri Venkateshwara Motors**, a TVS t
 | Anekal address | Anekal–Hosur Road, Weaver Colony, Anekal, Karnataka 562106 | to confirm (directories disagree) |
 | Phone / WhatsApp | 082173 06680 / 918217306680 | to confirm |
 | Hours | Mon–Sat 9:00–19:00, Sun 9:00–17:00 | to confirm |
-| Prices | TVS Karnataka starting ex-showroom, tvsmotor.com, 27 Nov 2026 | indicative |
+| Prices | Bengaluru starting ex-showroom, bikedekho/bikewale, 27 Nov 2026 (`docs/tvs-data.md`) | indicative |
 | Petrol | ₹111/l Bengaluru, 27 Nov 2026 (`src/data/fuel.json`) | update by hand |
 
 Everything else (staff names, offers, ratings, timings, service menu, which showrooms do service) is unknown. **Never invent facts.** Hedge with "usually" or "ask us"; the open questions are in `docs/dealer-checklist.md`.
@@ -46,13 +46,15 @@ node tools/logo.mjs              # regenerate public/brand/ after logo changes
 | `src/components/Branch.astro` | Showroom page (one `MotorcycleDealer` JSON-LD each) |
 | `src/components/Card.astro`, `Lockup.astro`, `Analytics.astro` | Visiting card, logo lockup, analytics loader |
 | `src/data/site.ts` | Name, address, phone, hours, `showrooms` (single source) |
-| `src/data/models.ts` | 14 models: price, specs, official tvsmotor.com page, image |
+| `src/data/models.ts` | 21 models: price, mileage, uses, pitch, official tvsmotor.com page, image |
+| `src/data/tvs.ts`, `src/data/tvs/*.json` | Full TVS data per model: variants, prices, specs, colours (`docs/tvs-data.md`); colour images in `src/assets/tvs/colours/` |
 | `src/data/i18n.ts`, `copy-*.ts`, `wa.ts`, `extra.ts` | All copy in en/kn/ta; WhatsApp message templates |
 | `src/data/customers.ts` | Customer delivery stories (empty until real ones arrive) |
-| `src/lib/photos.ts` | Named photo slots with fallbacks (see `docs/photos.md`) |
-| `src/scripts/` | `app.ts` (Choose flow, calculators), `track.ts` (analytics), `after.ts`, `visit.ts`, `customers.ts`, `rails.ts` |
-| `src/styles/global.css`, `sections/*.css` | Tokens, bands, shared components; per-section styles |
-| `docs/` | Dealer checklist, photos, local SEO, analytics, TVS image sources |
+| `src/lib/` | `photos.ts` (named photo slots, see `docs/photos.md`), `images.ts` (TVS images and colour pipeline), `model-extras.ts` (specs and variants view-model), `format.ts` (`inr`, `weekDays`), `wa.ts` (`fillWa`, `waUrl`) |
+| `src/scripts/` | `app.ts` (entry), `choose/` (`state`, `finder`, `detail`, `calculators`, `anim`), `data.ts` (page data), `ui.ts` (steppers, tabs, rails, count-up, menu), `status.ts` (open now), `copy.ts`, `motion.ts` (reduced-motion flag), `track.ts` (analytics), `after.ts`, `visit.ts`, `hero.ts`, `customers.ts`, `rails.ts` |
+| `src/styles/global.css`, `sections/*.css` | Tokens, bands, shared components; per-section styles (`choose-finder.css`, `choose-detail.css`, `choose-calc.css` for the Choose section) |
+| `docs/` | Dealer checklist, photos, local SEO, Google runbook, analytics, TVS image sources |
+| `ops/` | Separate Cloudflare Worker: WhatsApp assistant, staff leads app and lead stats. Own `package.json`, rules in `ops/README.md`. Reads `src/data/site.ts` and `models.ts`, so redeploy it after price or contact changes |
 
 ## Rules
 

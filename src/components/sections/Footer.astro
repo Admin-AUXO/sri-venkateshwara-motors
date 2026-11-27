@@ -19,13 +19,13 @@ const v = visitCopy[lang];
 const shc = showroomCopy[lang];
 const fc = faqCopy[lang];
 ---
-<footer class="night band-night band-top pt-12 pb-[calc(6.5rem+env(safe-area-inset-bottom,0px))] text-mist md:pb-12">
+<footer class="night band-night band-top pt-12 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] text-mist md:pb-12">
   <div class="wrap">
     <div class="f-top">
       <div class="f-brand">
         <div class="f-logo">
           <img src={url('/brand/mark-on-dark.svg')} alt="" width="60" height="44" />
-          <span class="f-lockup"><Lockup /></span>
+          <span class="f-lockup"><Lockup tag={fc.brandTag} tagLang={lang === 'en' ? 'en' : lang} /></span>
         </div>
         <p class="f-kn" lang="kn">{fc.brandKn}</p>
       </div>
@@ -34,11 +34,11 @@ const fc = faqCopy[lang];
       </nav>
     </div>
     <ul class="f-branches" aria-label={shc.title}>
-      {showrooms.map((r) => (
+      {showrooms.filter((r) => r.status === 'open').map((r) => (
         <li class="f-branch">
           <p class="f-branch-name">{r.area[lang]}</p>
-          <p class="f-branch-addr" lang={r.status === 'open' ? 'en' : undefined}>{r.status === 'open' ? `${r.street}, ${site.locality} ${site.postcode}` : shc.soon}</p>
-          {r.status === 'open' && <a href={r.tel} class="f-branch-call"><Icon name="phone" /><span class="num">{r.phoneDisplay}</span></a>}
+          <p class="f-branch-addr" lang="en">{`${r.street}, ${site.locality} ${site.postcode}`}</p>
+          <a href={r.tel} class="f-branch-call"><Icon name="phone" /><span class="num">{r.phoneDisplay}</span></a>
         </li>
       ))}
     </ul>

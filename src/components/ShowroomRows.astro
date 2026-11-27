@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import { copy, type Lang } from '../data/i18n';
+import { site, type Showroom } from '../data/site';
+import { extra } from '../data/extra';
+import { cardCopy } from '../data/card';
+import { weekDays } from '../lib/format';
+
+interface Props {
+  lang: Lang;
+  r: Showroom;
+  withName?: boolean;
+  hoursText?: boolean;
+}
+
+const { lang, r, withName = false, hoursText = false } = Astro.props;
+const t = copy[lang];
+const x = extra[lang];
+const days = weekDays(lang);
+const full = `${site.names.en}, ${r.street}, ${site.locality}, ${site.region} ${site.postcode}`;
+---
+<ul class="v-rows">
+  <li class="v-row">
+    <span class="v-ico"><Icon name="pin" /></span>
+    <address class="v-address" lang="en">{withName && <><b>{site.names.en}</b><br /></>}{r.street}<br />{site.locality}, {site.region} {site.postcode}</address>
+    <button type="button" class="v-copy" data-copy={full} data-copied={x.copied}>{x.copy}</button>
+  </li>
+  <li class="v-row">
+    <span class="v-ico"><Icon name="phone" /></span>
+    <a href={r.tel} class="v-phone num" aria-label={`${t.call} ${r.phoneDisplay}`}>{r.phoneDisplay}</a>
+  </li>
+  <li class="v-row">
+    <span class="v-ico"><Icon name="clock" /></span>
+    <div class="v-hours">
+      {hoursText && <p class="num v-hours-text sm:hidden">{cardCopy[lang].hoursText}</p>}
+      <ol class:list={['week', hoursText && 'max-sm:hidden']} aria-label={t.visit.hours}>
+        {days.map((d) => (
+          <li data-day={d.n} class:list={['week-day', d.n === 0 && 'is-sun']}>
+            <span class="block text-[0.875rem] font-semibold">{d.short}</span>
+            <span class="num mt-1 block text-[0.875rem] text-ink-3">{d.n === 0 ? '9–5' : '9–7'}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </li>
+</ul>

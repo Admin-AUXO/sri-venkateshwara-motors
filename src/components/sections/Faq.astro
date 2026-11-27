@@ -23,7 +23,7 @@ const fc = faqCopy[lang];
       <h2 id="faq-title" class="display h-section f-title">{t.faq.title}</h2>
       <ol class="faq-list">
         {t.faq.items.map((f, i) => (
-          <li>
+          <li data-more={i >= 5 ? '' : undefined}>
             <details class="faq group" name="faq">
               <summary>
                 <span class="faq-n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
@@ -38,6 +38,7 @@ const fc = faqCopy[lang];
           </li>
         ))}
       </ol>
+      <button type="button" class="btn btn-line faq-more" data-faq-more hidden>{fc.showAll}</button>
       <div class="f-still">
         <p class="f-still-lead">{x.stillTitle}</p>
         <a href={waHref(wt.hello)} class="btn btn-primary" target="_blank" rel="noopener">{x.stillBody}<Icon name="arrow" /></a>

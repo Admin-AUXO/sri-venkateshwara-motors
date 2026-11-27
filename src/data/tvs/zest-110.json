@@ -1,0 +1,287 @@
+{
+  "id": "zest-110",
+  "name": "TVS Zest 110",
+  "segment": "scooter",
+  "official": "https://www.tvsmotor.com/tvs-zest",
+  "tagline": null,
+  "highlights": {
+    "Displacement": "109.7 cc",
+    "Power": "5.75kW@7500 rpm",
+    "Torque": "8.8Nm@5500 rpm",
+    "Kerb Weight": "102 kgs*"
+  },
+  "variants": [
+    {
+      "name": "Gloss Series",
+      "priceBengaluru": 65450,
+      "priceDelhi": 67450
+    },
+    {
+      "name": "Matte Series",
+      "priceBengaluru": 69900,
+      "priceDelhi": 71350
+    },
+    {
+      "name": "SXC",
+      "priceBengaluru": 73200,
+      "priceDelhi": 74650
+    }
+  ],
+  "colours": [
+    {
+      "name": "Titanium Grey",
+      "image": "matte-series-titanium-grey.webp",
+      "variants": [
+        "Matte Series"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Matte Black",
+      "image": "matte-series-matte-black.webp",
+      "variants": [
+        "Matte Series"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Matte Blue",
+      "image": "matte-series-matte-blue.webp",
+      "variants": [
+        "Matte Series"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Purple",
+      "image": "matte-series-purple.webp",
+      "variants": [
+        "Matte Series"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Graphite Grey",
+      "image": "sxc-graphite-grey.webp",
+      "variants": [
+        "SXC"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Bold Black",
+      "image": "sxc-bold-black.webp",
+      "variants": [
+        "SXC"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Pearl White",
+      "image": "gloss-series-pearl-white.webp",
+      "variants": [
+        "Gloss Series"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Turquoise Blue",
+      "image": "gloss-series-turquoise-blue.webp",
+      "variants": [
+        "Gloss Series"
+      ],
+      "kind": "bike"
+    }
+  ],
+  "specs": {
+    "Engine": {
+      "Engine Type": "SINGLE CYLINDER, 4 STROKE, AIR COOLED SPARK IGNITION SYSTEM",
+      "Displacement": "109.7 cc",
+      "Torque (Nm @ rpm)": "8.8Nm@5500 rpm",
+      "Power (kW @ rpm)": "5.75kW@7500 rpm"
+    },
+    "Fuel": {
+      "Fuel Tank Capacity": "5 LITRES"
+    },
+    "Suspension": {
+      "Front": "TELESCOPIC",
+      "Rear": "COIL SPRING WITH HYDRAULIC DAMPERS"
+    },
+    "Dimensions & weight": {
+      "Kerb Weight (90% fuel)": "102 kgs*",
+      "Dimensions (L x W x H, mm)": "1770 X 660 X 1139",
+      "Seat Height": "760 mm",
+      "Wheelbase": "1250 mm"
+    },
+    "Electricals": {
+      "Ignition System": "DIGITAL IDI IGNITION",
+      "Battery": "12 V, 5 AH LEAD ACID TYPE",
+      "Headlamp": "12 V, 35/35 W",
+      "Tail Lamp / Brake Lamp": "12V (LED)",
+      "Turn Signal Lamp": "12V, 10W X4"
+    },
+    "Brakes": {
+      "Brake Drum Front": "110 mm",
+      "Brake Drum Rear": "130 mm"
+    },
+    "Tyres": {
+      "Tyre Size Front": "90 / 100 – 10, TUBELESS",
+      "Tyre Size Rear": "90 / 90 – 10, TUBELESS"
+    }
+  },
+  "features": [
+    {
+      "title": "Zest 110 Silveroak Interior Panels",
+      "description": "The exclusive silveroak interior panel makes the TVS Zest look regal and classy",
+      "group": "Style"
+    },
+    {
+      "title": "Zest 110 Textured Floor Board",
+      "description": "The textured Floor board of TVS Zest provides a skid free rough surface floor board",
+      "group": "Style"
+    },
+    {
+      "title": "Stylish New Decals",
+      "description": "Stylish decals with vibrant yellow strips that match your aesthetics and give TVS Zest a fresh, dynamic, and sporty presence on the road",
+      "group": "Style"
+    },
+    {
+      "title": "New Dual-tone Seats",
+      "description": "Now longer and wider than before, the dual-tone seat adds style while delivering all-day riding comfort",
+      "group": "Style"
+    },
+    {
+      "title": "Zest 110 LED Tail Lamp",
+      "description": "TVS Zest comes with exclusive brighter, steadier LED Tail lamp, making it more stylish and visible for the vehicles on road, thus making the ride safer",
+      "group": "Style"
+    },
+    {
+      "title": "Zest 110 3D Premium Logo",
+      "description": "TVS Zest comes with finese Premium 3D Logo giving enhanced style quotient",
+      "group": "Style"
+    },
+    {
+      "title": "Zest 110 Eco Thrust Engine",
+      "description": "The Advanced Ecothrust Engine with multicurve ignition system and improved pick-up gives TVS Zest a long lasting, trouble free and comfortable rides delivering the best mileage and performance.",
+      "group": "Performance"
+    },
+    {
+      "title": "15% More Mileage for Zest 110",
+      "description": "With ETFi Technology and Eco Thrust Engine TVS Zest gives 15% More Mileage which makes it 'Best Mileage Scooter' in it's class",
+      "group": "Performance"
+    },
+    {
+      "title": "Zest 110 ETFI Technology",
+      "description": "Equipped with ETFi technology, the new TVS Zest delivers enhanced overall performance across startability, rideability, power & mileage",
+      "group": "Performance"
+    },
+    {
+      "title": "Front Glove Box",
+      "description": "Well designed first in class Glove Box to keep your stuff handy on the go, providing additional space other than underseat storage",
+      "group": "Comfort"
+    },
+    {
+      "title": "EaZy* Centre Stand",
+      "description": "TVS Zest comes with patented technology which gives easiest center stand with effort reduced by 30%",
+      "group": "Comfort"
+    },
+    {
+      "title": "Easy Ground Reach",
+      "description": "Optimal ground clearance offers easy foot reach for riders of all heights, ensuring confident and comfortable rides",
+      "group": "Comfort"
+    },
+    {
+      "title": "Lightweight with 102 Kg",
+      "description": "Weighing just 102kg, the TVS Zest is lighter than other vehicles, delivering efficient and easy driving.",
+      "group": "Comfort"
+    },
+    {
+      "title": "Big on Storage",
+      "description": "Spacious 19L underseat storage - perfect for bags, groceries, and all your daily essentials",
+      "group": "Comfort"
+    },
+    {
+      "title": "Antiskid tubeless Wider Tyres",
+      "description": "TVS Zest comes with wider tyres and Antiskid Tubeless surface which keeps the breaking safer even on the frictionless surface",
+      "group": "Safety"
+    },
+    {
+      "title": "SBT Braking",
+      "description": "Sync Breaking Technology in TVS Zest ensures safe and efficient stability",
+      "group": "Safety"
+    },
+    {
+      "title": "Engine Kill Switch",
+      "description": "Now shut off the engine instantly during long idling, no need to lift your hand from the handlebar",
+      "group": "Safety"
+    },
+    {
+      "title": "Parking Brake",
+      "description": "TVS Zest parking breaks helps in easy stoppage of the vehicle making it handy and safe for the rider",
+      "group": "Safety"
+    },
+    {
+      "title": "5 Years Warranty",
+      "description": "TVS provides 5 Years Warranty on your TVS Zest at no additional cost",
+      "group": "Other"
+    },
+    {
+      "title": "Navigation Assist",
+      "description": "Now get Turn-by-Turn navigation with voice assist for a stress-free riding experience",
+      "group": "Technology"
+    },
+    {
+      "title": "Call & SMS Alert",
+      "description": "Stay connected on the move with all your SMS & call alerts right on the display",
+      "group": "Technology"
+    }
+  ],
+  "thirdParty": [
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "45.5 kmpl",
+      "basis": "owner-reported",
+      "source": "https://www.bikewale.com/tvs-bikes/zest-110/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "48 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikedekho.com/tvs/scooty-zest",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Top speed",
+      "value": "80 kmph",
+      "basis": "claimed",
+      "source": "https://www.bikedekho.com/tvs/scooty-zest",
+      "confirmedBy": "https://www.bikewale.com/tvs-bikes/zest-110/"
+    },
+    {
+      "variant": null,
+      "label": "Ground clearance",
+      "value": "150 mm",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/zest-110/",
+      "confirmedBy": null
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/scooty-zest/price-in-bangalore"
+  ],
+  "notes": [
+    "Page lists no feature or colour differences by variant beyond the colour swatches",
+    "Mileage figure, top speed",
+    "Power and torque are printed as 5.75kW@7500 rpm and 8.8Nm@5500 rpm",
+    "Page FAQ names Matte Red and other colours that the swatches do not show; only swatch colours are recorded",
+    "Zest page is an older BS6 product page; specs page lists no Seat Length or Ground Clearance"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/tvs-zest",
+    "https://www.tvsmotor.com/tvs-zest/technical-specification"
+  ]
+}

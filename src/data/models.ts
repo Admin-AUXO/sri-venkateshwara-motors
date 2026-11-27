@@ -35,7 +35,7 @@ export const models: Model[] = [
     engine: '99.7 cc',
     economy: '55 km/l',
     kmpl: 55,
-    from: 48100,
+    from: 47750,
     uses: ['load', 'delivery', 'commute'],
     image: 'xl100',
     official: 'https://www.tvsmotor.com/commuter/tvs-xl100',
@@ -103,6 +103,24 @@ export const models: Model[] = [
     }
   },
   {
+    id: 'ntorq-150',
+    name: 'Ntorq 150',
+    segment: 'scooter',
+    body: 'scooter',
+    power: 'petrol',
+    engine: '149.7 cc',
+    economy: '41 km/l',
+    kmpl: 41,
+    from: 113400,
+    uses: ['college', 'commute'],
+    official: 'https://www.tvsmotor.com/commuter/tvs-ntorq/ntorq-150',
+    pitch: {
+      en: 'The quickest Ntorq: 150 cc, with a boost mode for overtakes.',
+      kn: 'ಅತ್ಯಂತ ವೇಗದ ಎನ್‌ಟಾರ್ಕ್: 150 cc, ಓವರ್‌ಟೇಕ್‌ಗೆ ಬೂಸ್ಟ್ ಮೋಡ್.',
+      ta: 'ரொம்ப வேகமான என்டார்க்: 150 cc, ஓவர்டேக்குக்கு பூஸ்ட் மோட்.'
+    }
+  },
+  {
     id: 'zest-110',
     name: 'Zest 110',
     segment: 'scooter',
@@ -157,6 +175,24 @@ export const models: Model[] = [
       en: 'Sturdy commuter with a long seat.',
       kn: 'ಉದ್ದ ಸೀಟಿನ ಗಟ್ಟಿ ಕಮ್ಯೂಟರ್.',
       ta: 'நீளமான சீட், ஸ்ட்ராங்கான கம்யூட்டர்.'
+    }
+  },
+  {
+    id: 'new-radeon',
+    name: 'New Radeon',
+    segment: 'commuter',
+    body: 'bike',
+    power: 'petrol',
+    engine: '109.7 cc',
+    economy: '63 km/l',
+    kmpl: 63,
+    from: 79950,
+    uses: ['commute', 'load'],
+    official: 'https://www.tvsmotor.com/commuter/tvs-radeon/digi',
+    pitch: {
+      en: 'The Radeon with a digital meter and fresh colours.',
+      kn: 'ಡಿಜಿಟಲ್ ಮೀಟರ್, ಹೊಸ ಬಣ್ಣಗಳ ರೇಡಿಯನ್.',
+      ta: 'டிஜிட்டல் மீட்டர், புது கலர்களோட ரேடியான்.'
     }
   },
   {
@@ -217,6 +253,24 @@ export const models: Model[] = [
     }
   },
   {
+    id: 'apache-rtr-180',
+    name: 'Apache RTR 180',
+    segment: 'sport',
+    body: 'bike',
+    power: 'petrol',
+    engine: '177.4 cc',
+    economy: '42 km/l',
+    kmpl: 42,
+    from: 127940,
+    uses: ['college', 'commute'],
+    official: 'https://www.tvsmotor.com/tvs-apache/apache-rtr-180',
+    pitch: {
+      en: 'More pull than the 160 for highway runs, with ABS.',
+      kn: 'ಹೈವೇ ಓಟಕ್ಕೆ 160ಗಿಂತ ಹೆಚ್ಚು ಪವರ್, ABS ಜೊತೆ.',
+      ta: 'ஹைவே ஓட்டத்துக்கு 160-ஐ விட அதிக பவர், ABS-ஓட.'
+    }
+  },
+  {
     id: 'apache-rtr-200-4v',
     name: 'Apache RTR 200 4V',
     segment: 'sport',
@@ -225,7 +279,7 @@ export const models: Model[] = [
     engine: '197.75 cc',
     economy: '42 km/l',
     kmpl: 42,
-    from: 150190,
+    from: 149990,
     uses: ['college'],
     image: 'apache-rtr-200-4v',
     official: 'https://www.tvsmotor.com/tvs-apache/apache-rtr-200-4v',
@@ -233,6 +287,60 @@ export const models: Model[] = [
       en: 'More power for highway weekends.',
       kn: 'ಹೆಚ್ಚು ಶಕ್ತಿ. ವೀಕೆಂಡ್ ಹೈವೇ ರೈಡ್‌ಗೆ.',
       ta: 'அதிக பவர். வீக்எண்ட் ஹைவே ரைடுக்கு.'
+    }
+  },
+  {
+    id: 'apache-rtr-310',
+    name: 'Apache RTR 310',
+    segment: 'sport',
+    body: 'bike',
+    power: 'petrol',
+    engine: '312.2 cc',
+    economy: '32 km/l',
+    kmpl: 32,
+    from: 229990,
+    uses: ['college'],
+    official: 'https://www.tvsmotor.com/tvs-apache/apache-rtr-310',
+    pitch: {
+      en: 'TVS’s 312 cc naked street bike, with ride modes.',
+      kn: 'ರೈಡ್ ಮೋಡ್‌ಗಳಿರುವ ಟಿವಿಎಸ್‌ನ 312 cc ಸ್ಟ್ರೀಟ್ ಬೈಕ್.',
+      ta: 'ரைடு மோட்கள் உள்ள டிவிஎஸ்-இன் 312 cc ஸ்ட்ரீட் பைக்.'
+    }
+  },
+  {
+    id: 'apache-rr-310',
+    name: 'Apache RR 310',
+    segment: 'sport',
+    body: 'bike',
+    power: 'petrol',
+    engine: '312.2 cc',
+    economy: '32 km/l',
+    kmpl: 32,
+    from: 267190,
+    uses: ['college'],
+    official: 'https://www.tvsmotor.com/tvs-apache/rr-310',
+    pitch: {
+      en: 'Fully faired 312 cc sports bike, developed with TVS Racing.',
+      kn: 'ಟಿವಿಎಸ್ ರೇಸಿಂಗ್ ಜೊತೆ ರೂಪಿಸಿದ 312 cc ಸ್ಪೋರ್ಟ್ಸ್ ಬೈಕ್.',
+      ta: 'டிவிஎஸ் ரேசிங் கூட சேர்ந்து உருவாக்கின 312 cc ஸ்போர்ட்ஸ் பைக்.'
+    }
+  },
+  {
+    id: 'apache-rtx',
+    name: 'Apache RTX',
+    segment: 'sport',
+    body: 'bike',
+    power: 'petrol',
+    engine: '299.1 cc',
+    economy: '32 km/l',
+    kmpl: 32,
+    from: 199500,
+    uses: ['college'],
+    official: 'https://www.tvsmotor.com/premium/tvs-apache/apache-rtx',
+    pitch: {
+      en: '299 cc adventure tourer for long trips and rough roads.',
+      kn: 'ದೂರದ ಪ್ರಯಾಣ, ಕಚ್ಚಾ ರಸ್ತೆಗೆ 299 cc ಅಡ್ವೆಂಚರ್ ಬೈಕ್.',
+      ta: 'நீண்ட பயணத்துக்கும் கரடுமுரடான ரோட்டுக்கும் 299 cc அட்வென்சர் பைக்.'
     }
   },
   {
@@ -294,7 +402,26 @@ export const models: Model[] = [
       kn: 'ಟಿವಿಎಸ್‌ನ ಕಡಿಮೆ ಬೆಲೆಯ ಎಲೆಕ್ಟ್ರಿಕ್ ಸ್ಕೂಟರ್.',
       ta: 'டிவிஎஸ்-இன் கம்மி விலை எலக்ட்ரிக் ஸ்கூட்டர்.'
     }
+  },
+  {
+    id: 'x',
+    name: 'X',
+    segment: 'electric',
+    body: 'scooter',
+    power: 'electric',
+    engine: '4.43 kWh',
+    economy: 'up to 159 km',
+    economyL: { kn: '159 km ವರೆಗೆ', ta: '159 km வரை' },
+    kwhPer100: 3.8,
+    from: 266141,
+    uses: ['commute'],
+    official: 'https://www.tvsmotor.com/electric-scooters/tvs-x',
+    pitch: {
+      en: 'TVS’s premium electric scooter, with Android Auto on its infotainment screen.',
+      kn: 'ಆಂಡ್ರಾಯ್ಡ್ ಆಟೋ ಇರುವ ಸ್ಕ್ರೀನ್‌ ಜೊತೆ ಟಿವಿಎಸ್‌ನ ಪ್ರೀಮಿಯಂ ಎಲೆಕ್ಟ್ರಿಕ್ ಸ್ಕೂಟರ್.',
+      ta: 'ஆண்ட்ராய்டு ஆட்டோ ஸ்கிரீனோட டிவிஎஸ்-இன் பிரீமியம் எலக்ட்ரிக் ஸ்கூட்டர்.'
+    }
   }
 ];
 
-export const premium = ['Apache RTR 310', 'Apache RR 310', 'Apache RTX 300', 'Ntorq 150', 'TVS X'];
+export const premium = ['Apache RTR 310', 'Apache RR 310', 'Apache RTX', 'Ntorq 150', 'TVS X'];

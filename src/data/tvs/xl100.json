@@ -1,0 +1,329 @@
+{
+  "id": "xl100",
+  "name": "TVS XL100",
+  "segment": "moped",
+  "official": "https://www.tvsmotor.com/commuter/tvs-xl100",
+  "tagline": null,
+  "highlights": {
+    "Displacement": "99.7 cc",
+    "Max. Torque": "6.5 Nm @ 3500 rpm",
+    "Mileage claim on page": "15% More Mileage (ETFi)"
+  },
+  "variants": [
+    {
+      "name": "TVS XL100 Heavy Duty",
+      "priceBengaluru": 47750,
+      "priceDelhi": 48600,
+      "specs": {
+        "Engine": {
+          "Type": "4 Stroke Single Cylinder",
+          "Displacement": "99.7 cm2 (99.7 cc)",
+          "Max power": "3.20 kW (4.3 bhp) @ 6000 rpm"
+        },
+        "Drive": {
+          "Secondary drive": "Roller Chain Drive"
+        },
+        "Electricals": {
+          "Head lamp": "12V-35/35W, AC",
+          "Battery": "2.5 AH",
+          "Brake lamp": "12V-21W, AC",
+          "Indicator lamp": "12V-10W X 4 no., AC",
+          "Speedo lamp": "12V-3.4W, AC",
+          "Tail lamp": "12V-5W, AC"
+        },
+        "Chassis & suspension": {
+          "Front suspension": "Telescopic Hydraulic spring type",
+          "Rear suspension": "Swing arm with Hydraulic Shocks"
+        },
+        "Dimensions & weight": {
+          "Fuel tank capacity": "4L (including 1.25L reserve)",
+          "Payload": "150",
+          "Kerb weight": "88"
+        },
+        "Wheels, tyres & brakes": {
+          "Brake drum (front & rear)": "110 mm & 110 mm",
+          "Tyre size (front & rear)": "2.5 x 16 41L 6PR"
+        }
+      }
+    },
+    {
+      "name": "TVS XL100 Heavy Duty i-Touchstart",
+      "priceBengaluru": 49700,
+      "priceDelhi": 57460,
+      "specs": {
+        "Engine": {
+          "Type": "4 Stroke Single Cylinder",
+          "Displacement": "99.7 cc",
+          "Max power": "3.20 kw(4.4 PS) @ 6000 rpm"
+        },
+        "Drive": {
+          "Secondary drive": "Roller Chain Drive"
+        },
+        "Electricals": {
+          "Head lamp": "12V-35/35W",
+          "Brake lamp": "12V-21W",
+          "Indicator lamp": "12V-DC Type 2A",
+          "Speedo lamp": "12V-3.4W",
+          "Tail lamp": "12V-5W",
+          "Ignition system": "Fly wheel magneto 12V, 200W @ 5000 rpm",
+          "Horn": "12V-DC Type 2A"
+        },
+        "Chassis & suspension": {
+          "Front suspension": "Telescopic Hydraulic spring type",
+          "Rear suspension": "Swing arm with hydraulic shocks"
+        },
+        "Dimensions & weight": {
+          "Fuel tank capacity": "4 ltr. (including 1.3ltr reserve)",
+          "Payload": "150",
+          "Kerb weight": "89"
+        },
+        "Wheels, tyres & brakes": {
+          "Brake drum (front & rear)": "110 mm Dia & 110 mm Dia",
+          "Tyre size (front & rear)": "2.5 X 16"
+        }
+      }
+    },
+    {
+      "name": "TVS XL100 Win Edition",
+      "priceBengaluru": 59180,
+      "priceDelhi": 60680,
+      "specs": {
+        "Engine": {
+          "Type": "4 Stroke Single Cylinder",
+          "Displacement": "99.7 cc",
+          "Max power": "3.20 kW (4.3 bhp) @ 6000 rpm"
+        },
+        "Drive": {
+          "Secondary drive": "Roller Chain Drive"
+        },
+        "Electricals": {
+          "Head lamp": "12V-35/35W DC",
+          "Battery": "Maintenace Free 3 Ah",
+          "Brake lamp": "12V-21W DC",
+          "Indicator lamp": "12V-10W X 2 no., DC",
+          "Speedo lamp": "12V-3.4W DC",
+          "Tail lamp": "12V-5W DC",
+          "Ignition system": "Fly wheel magneto 12V, 200W @ 5000 rpm"
+        },
+        "Chassis & suspension": {
+          "Front suspension": "Telescopic Hydraulic spring type",
+          "Rear suspension": "Swing arm with hydraulic shocks"
+        },
+        "Dimensions & weight": {
+          "Fuel tank capacity": "4L (including 1.25L reserve)",
+          "Payload": "150",
+          "Kerb weight": "89"
+        },
+        "Wheels, tyres & brakes": {
+          "Brake drum (front & rear)": "110 mm Dia & 110 mm Dia",
+          "Tyre size (front & rear)": "2.5 x 16 41L 6PR"
+        }
+      }
+    },
+    {
+      "name": "TVS XL100 Comfort i-Touchstart",
+      "priceBengaluru": 59080,
+      "priceDelhi": 60980,
+      "specs": {
+        "Engine": {
+          "Type": "4 Stroke Single Cylinder",
+          "Displacement": "99.7 cc",
+          "Max power": "3.20 kw(4.4 PS) @ 6000 rpm"
+        },
+        "Drive": {
+          "Secondary drive": "Roller Chain Drive"
+        },
+        "Electricals": {
+          "Head lamp": "12V-35/35W",
+          "Brake lamp": "12V-21W",
+          "Indicator lamp": "12V-DC Type 2A",
+          "Speedo lamp": "12V-3.4W",
+          "Tail lamp": "12V-5W",
+          "Ignition system": "Fly wheel magneto 12V, 200W @ 5000 rpm",
+          "Horn": "12V-DC Type 2A"
+        },
+        "Chassis & suspension": {
+          "Front suspension": "Telescopic Hydraulic spring type with damping",
+          "Rear suspension": "Swing arm with hydraulic shocks"
+        },
+        "Dimensions & weight": {
+          "Fuel tank capacity": "4 ltr. (including 1.3ltr reserve)",
+          "Payload": "150",
+          "Kerb weight": "89"
+        },
+        "Wheels, tyres & brakes": {
+          "Brake drum (front & rear)": "110 mm Dia & 110 mm Dia",
+          "Tyre size (front & rear)": "2.5 X 16"
+        }
+      }
+    },
+    {
+      "name": "TVS XL100 HD Alloy",
+      "priceBengaluru": 60760,
+      "priceDelhi": 62160,
+      "specs": {
+        "Engine": {
+          "Type": "Single cylinder, 4 stroke, fuel injection, air cooled, spark ignition engine",
+          "Displacement": "99.7 cc",
+          "Max power": "3.20 kW (4.35 PS) @ 6000 rpm",
+          "Max speed": "58 km/h"
+        },
+        "Drive": {
+          "Secondary drive": "Chain and sprockets"
+        },
+        "Electricals": {
+          "Head lamp": "12V, LED / AHO",
+          "Battery": "12V, 3Ah MF battery",
+          "Brake lamp": "12V, 21W x 1",
+          "Indicator lamp": "12V, 10W x 4",
+          "Speedo lamp": "12V, 3.4W x 1",
+          "Tail lamp": "12V, 5W x 1"
+        },
+        "Chassis & suspension": {
+          "Front suspension": "Telescopic spring type",
+          "Rear suspension": "Swing arm with hydraulic shock absorbers"
+        },
+        "Dimensions & weight": {
+          "Fuel tank capacity": "4 litres",
+          "Payload": "150 kg",
+          "Kerb weight": "89 kg",
+          "Ground clearance": "150 mm"
+        },
+        "Wheels, tyres & brakes": {
+          "Brake drum (front & rear)": "110 mm & 110 mm",
+          "Tyre size (front)": "2.5-16 6 PR 41 L Tube less",
+          "Tyre size (rear)": "2.5-16 6 PR 46 L Tube less"
+        }
+      }
+    }
+  ],
+  "colours": [
+    {
+      "name": "Blue",
+      "image": "heavy-duty-blue.webp",
+      "variants": [
+        "TVS XL100 Heavy Duty",
+        "TVS XL100 Heavy Duty i-Touchstart",
+        "TVS XL100 HD Alloy"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Green",
+      "image": "heavy-duty-green.webp",
+      "variants": [
+        "TVS XL100 Heavy Duty",
+        "TVS XL100 Heavy Duty i-Touchstart"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Black",
+      "image": "heavy-duty-black.webp",
+      "variants": [
+        "TVS XL100 Heavy Duty",
+        "TVS XL100 Heavy Duty i-Touchstart"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Mineral Purple",
+      "image": "heavy-duty-i-touchstart-mineral-purple.webp",
+      "variants": [
+        "TVS XL100 Heavy Duty i-Touchstart"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Red",
+      "image": "heavy-duty-i-touchstart-red.webp",
+      "variants": [
+        "TVS XL100 Heavy Duty i-Touchstart",
+        "TVS XL100 HD Alloy"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Delight Blue",
+      "image": "win-edition-delight-blue.webp",
+      "variants": [
+        "TVS XL100 Win Edition"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Mint Blue",
+      "image": "comfort-i-touchstart-mint-blue.webp",
+      "variants": [
+        "TVS XL100 Comfort i-Touchstart"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Grey",
+      "image": "hd-alloy-grey.webp",
+      "variants": [
+        "TVS XL100 HD Alloy"
+      ],
+      "kind": "bike"
+    }
+  ],
+  "specs": {
+    "Engine": {
+      "Bore x stroke": "51.0 mm X 48.8 mm",
+      "Max torque": "6.5 Nm @ 3500 rpm"
+    },
+    "Drive": {
+      "Clutch": "Centrifugal Wet Type",
+      "Primary drive": "Single Speed Gear Box"
+    },
+    "Dimensions & weight": {
+      "Wheelbase": "1228 mm"
+    }
+  },
+  "features": [],
+  "thirdParty": [
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "65 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikedekho.com/tvs/xl-100",
+      "confirmedBy": null
+    },
+    {
+      "variant": "TVS XL100 Heavy Duty",
+      "label": "Mileage",
+      "value": "57 kmpl",
+      "basis": "owner-reported",
+      "source": "https://www.bikewale.com/tvs-bikes/xl-100-heavy-duty/",
+      "confirmedBy": null
+    },
+    {
+      "variant": "TVS XL100 Heavy Duty",
+      "label": "Mileage",
+      "value": "49 kmpl",
+      "basis": "real-world",
+      "source": "https://www.bikewale.com/tvs-bikes/xl-100-heavy-duty/",
+      "confirmedBy": null
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/xl-100/price-in-bangalore"
+  ],
+  "notes": [
+    "Mileage (kmpl) is not printed as a figure on the pages, only as \"15% More Mileage\"",
+    "Variant-specific headline taglines are not recorded",
+    "Prices for cities other than Delhi are not recorded",
+    "Mileage: pages print only \"15% More Mileage\" (ETFi); a 55 kmpl figure appears only in hidden structured data labelled owner reported (Mileage - Owner Reported), so it was not recorded"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/commuter/tvs-xl100",
+    "https://www.tvsmotor.com/tvs-xl100/price-in-delhi",
+    "https://www.tvsmotor.com/tvs-xl100/tvs-xl100-heavy-duty",
+    "https://www.tvsmotor.com/tvs-xl100/tvs-xl100-heavy-duty-i-touch-start",
+    "https://www.tvsmotor.com/tvs-xl100/tvs-xl100-win-edition",
+    "https://www.tvsmotor.com/tvs-xl100/tvs-xl100-comfort-i-touch-start",
+    "https://www.tvsmotor.com/tvs-xl100/tvs-xl100-heavy-duty-alloy"
+  ]
+}

@@ -1,13 +1,15 @@
 export const heroCopy: Record<'en' | 'kn' | 'ta', {
-  alt: string;
+  title: [string, string];
   showrooms: string;
+  lineup: string;
   footnote: string;
   factsLabel: string;
   you: { jupiter: string; mileage: string; warranty: string; finance: string };
 }> = {
   en: {
-    alt: 'The Sri Venkateshwara TVS showroom front on Anekal–Hosur Road, with scooters and motorcycles lined up outside',
+    title: ['Your next ', ', from Anekal'],
     showrooms: '3 showrooms',
+    lineup: 'Featured TVS models',
     footnote: '*TVS Motor Company figures as reported by Autocar Professional (FY2026); warranty per tvsmotor.com.',
     factsLabel: 'Key facts',
     you: {
@@ -18,8 +20,9 @@ export const heroCopy: Record<'en' | 'kn' | 'ta', {
     }
   },
   kn: {
-    alt: 'ಆನೇಕಲ್–ಹೊಸೂರು ರಸ್ತೆಯ ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಟಿವಿಎಸ್ ಶೋರೂಂ ಮುಂಭಾಗ, ಹೊರಗೆ ಸ್ಕೂಟರ್ ಮತ್ತು ಬೈಕ್‌ಗಳ ಸಾಲು',
+    title: ['ನಿಮ್ಮ ಮುಂದಿನ ', ', ಆನೇಕಲ್‌ನಿಂದ'],
     showrooms: '3 ಶೋರೂಂಗಳು',
+    lineup: 'ಆಯ್ದ TVS ಮಾಡೆಲ್‌ಗಳು',
     footnote: '*TVS Motor Company ಅಂಕಿಅಂಶಗಳು, Autocar Professional ವರದಿ ಪ್ರಕಾರ (FY2026); ವಾರಂಟಿ tvsmotor.com ಪ್ರಕಾರ.',
     factsLabel: 'ಮುಖ್ಯ ಅಂಕಿಅಂಶಗಳು',
     you: {
@@ -30,8 +33,9 @@ export const heroCopy: Record<'en' | 'kn' | 'ta', {
     }
   },
   ta: {
-    alt: 'ஆனேக்கல்–ஓசூர் சாலையில் ஸ்ரீ வெங்கடேஸ்வரா டிவிஎஸ் ஷோரூம் முகப்பு, வெளியே ஸ்கூட்டர், பைக் வரிசை',
+    title: ['உங்க அடுத்த ', ', ஆனேக்கல்லில்'],
     showrooms: '3 ஷோரூம்கள்',
+    lineup: 'தேர்ந்தெடுத்த TVS மாடல்கள்',
     footnote: '*TVS Motor Company கணக்குகள், Autocar Professional அறிக்கைப்படி (FY2026); வாரண்டி tvsmotor.com படி.',
     factsLabel: 'முக்கிய கணக்குகள்',
     you: {

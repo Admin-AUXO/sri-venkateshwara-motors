@@ -1,0 +1,378 @@
+{
+  "id": "ntorq-150",
+  "name": "TVS NTORQ 150",
+  "segment": "scooter",
+  "official": "https://www.tvsmotor.com/commuter/tvs-ntorq/ntorq-150",
+  "tagline": "Built To Thrill",
+  "highlights": {
+    "0-60 km/h": "6.3 Sec",
+    "Power": "13.2 PS",
+    "Displacement": "149.7 cc",
+    "Torque": "14.2 Nm"
+  },
+  "variants": [
+    {
+      "name": "NTORQ 150",
+      "priceBengaluru": 113400,
+      "priceDelhi": 113400
+    },
+    {
+      "name": "NTORQ 150 TFT",
+      "priceBengaluru": 122600,
+      "priceDelhi": 122600
+    }
+  ],
+  "colours": [
+    {
+      "name": "Spectral Green",
+      "image": "spectral-green.webp",
+      "variants": [
+        "NTORQ 150"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Nitro Green",
+      "image": "nitro-green.webp",
+      "variants": [
+        "NTORQ 150"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Racing Red",
+      "image": "racing-red.webp",
+      "variants": [
+        "NTORQ 150"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Turbo Blue",
+      "image": "turbo-blue.webp",
+      "variants": [
+        "NTORQ 150"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Stealth Silver",
+      "image": "stealth-silver.webp",
+      "variants": [
+        "NTORQ 150"
+      ],
+      "kind": "bike"
+    }
+  ],
+  "specs": {
+    "Engine": {
+      "Engine Type": "3V, Single Cylinder, O3C Tech",
+      "Displacement": "149.7 cc",
+      "Max Power": "9.7 kW (13.2 PS) @ 7000 rpm",
+      "Max Torque": "14.2 Nm @ 5500 rpm",
+      "Fuel System": "Fuel Injection",
+      "Starting Method": "Self - ISG"
+    },
+    "Performance": {
+      "Acceleration (0-60 Km/h)": "6.3 sec",
+      "Top Speed": "104 km/h",
+      "Dual Ride Modes": "2 Modes - Street, Race"
+    },
+    "Chassis": {
+      "Dimensions: Lxbxh": "1861x740x1120 mm",
+      "Wheelbase": "1285 mm",
+      "Ground Clearance": "155 mm",
+      "Seat Length": "765 mm",
+      "Seat Height": "770 mm",
+      "Kerb Weight": "115 kg",
+      "Fuel Tank Capacity": "5.8 L",
+      "Underseat Storage Capacity": "22L",
+      "Front Glove box": "2L"
+    },
+    "Suspension": {
+      "Front Suspension": "Telescopic Suspension with Hydraulic Dampers",
+      "Rear Suspension": "Coil spring with Hydraulic Dampers"
+    },
+    "Brakes": {
+      "Front Brake Type": "220mm Disc",
+      "Rear Brake Type": "130mm Drum",
+      "ABS": "Single channel ABS"
+    },
+    "Tyre": {
+      "Front Tyre": "Tubeless 100 / 80-12",
+      "Rear Tyre": "Tubeless 110 / 80-12"
+    },
+    "Electrical": {
+      "Battery Capacity": "12V - 5Ah MF",
+      "Headlamp": "Projector LED",
+      "Tail Lamp": "LED",
+      "Turn Signal Lamp": "LED",
+      "Bluetooth Connectivity": "Yes",
+      "Digital Cluster": "Hybrid TFT + LCD (NTORQ 150); Full High Resolution TFT (NTORQ 150 TFT)",
+      "Underseat USB Charging Port": "USB Type"
+    }
+  },
+  "features": [
+    {
+      "title": "Multipoint Projector headlamps",
+      "description": "Bold looks, fierce stance, and lights that rule the night",
+      "group": "Style",
+      "badge": "1st in Segment"
+    },
+    {
+      "title": "Stealth Aircraft Inspired Design",
+      "description": "Turn heads with design that looks fast even when parked",
+      "group": "Style"
+    },
+    {
+      "title": "Sporty Tail Lamps",
+      "description": "Make a statement with T-shaped rear lamps",
+      "group": "Style"
+    },
+    {
+      "title": "Naked Handle Bar",
+      "description": "Command with better control, quicker moves, bold stance",
+      "group": "Style",
+      "badge": "1st in Segment"
+    },
+    {
+      "title": "Stylish Front Combination Lamp",
+      "description": "Own the road with a bold new look",
+      "group": "Style",
+      "badge": "1st in Segment"
+    },
+    {
+      "title": "Aerodynamic Winglets",
+      "description": "Aircraft-inspired winglets designed for high-speed stability",
+      "group": "Style",
+      "badge": "1st in Segment"
+    },
+    {
+      "title": "Sporty Muffler",
+      "description": "Roars before you arrive, Echoes after you’re gone",
+      "group": "Style"
+    },
+    {
+      "title": "Sporty Coloured Alloy Wheels",
+      "description": "Turn heads with sporty alloy wheels in 4 colors",
+      "group": "Style"
+    },
+    {
+      "title": "Powerful 3V 150cc Engine",
+      "description": "Packs a powerful 150cc, 3-valve Engine with unique O3C tech",
+      "group": "Performance"
+    },
+    {
+      "title": "Quickest Acceleration",
+      "description": "Segment-best 0–60 km/h sprint in 6.3 seconds",
+      "badge": "1st in Segment",
+      "group": "Performance"
+    },
+    {
+      "title": "Top Speed 104 km/h",
+      "description": "Break all limits with segment best 104 km/h",
+      "group": "Performance"
+    },
+    {
+      "title": "iGO Assist - Boost Mode",
+      "description": "On demand power just when you need it",
+      "badge": "1st in Segment",
+      "group": "Performance"
+    },
+    {
+      "title": "Integrated Start Stop",
+      "description": "ISG ensures quiet starts and ISS enables smooth smart stops",
+      "group": "Performance"
+    },
+    {
+      "title": "Dual Ride Modes Race & Street",
+      "description": "Glides through traffic, flies on open roads",
+      "badge": "1st in Segment",
+      "group": "Performance"
+    },
+    {
+      "title": "Fully Digital TFT Cluster",
+      "description": "Stay connected with 50+ features on an easy-to-read cluster",
+      "badge": "1st in Segment",
+      "group": "Technology"
+    },
+    {
+      "title": "Navigation Assist",
+      "description": "Ride past the traffic with ease and confidence",
+      "group": "Technology"
+    },
+    {
+      "title": "Alexa Integration",
+      "description": "Hook your ride into your smart home setup",
+      "badge": "1st in Segment",
+      "group": "Technology"
+    },
+    {
+      "title": "Smart Watch Integration",
+      "description": "Track, control, and get alerts",
+      "badge": "1st in Segment",
+      "group": "Technology"
+    },
+    {
+      "title": "Music Control",
+      "description": "Ride to your rhythm with music control right from dash",
+      "badge": "Best in Segment",
+      "group": "Technology"
+    },
+    {
+      "title": "Last Parked Location",
+      "description": "Find your ride instantly no matter where you left it last",
+      "group": "Technology"
+    },
+    {
+      "title": "Accept/Reject Call",
+      "description": "Control calls on the dash with a Premium 4 Way Navigation Switches",
+      "badge": "Best in Segment",
+      "group": "Technology"
+    },
+    {
+      "title": "Vehicle Live Tracking",
+      "description": "Live tracking keeps your scooter safe and ahead of trouble",
+      "badge": "1st in Segment",
+      "group": "Technology"
+    },
+    {
+      "title": "Over The Air - Service Updates",
+      "description": "Every update makes your ride smarter, sharper, and smoother",
+      "badge": "1st in Segment",
+      "group": "Technology"
+    },
+    {
+      "title": "ABS",
+      "description": "Enhanced safety during sudden braking and better control",
+      "group": "Safety"
+    },
+    {
+      "title": "Traction Control System",
+      "description": "Handles rain, wet areas with confidence and control",
+      "badge": "Best in Segment",
+      "group": "Safety"
+    },
+    {
+      "title": "Hazard Lamps",
+      "description": "Enhanced safety steps up in rain, fog, and emergencies",
+      "group": "Safety"
+    },
+    {
+      "title": "Follow Me Headlamps",
+      "description": "Lights guide you safely out of dark parking areas",
+      "badge": "1st in Segment",
+      "group": "Safety"
+    },
+    {
+      "title": "Crash Alert",
+      "description": "Built-in backup when things go south",
+      "badge": "1st in Segment",
+      "group": "Safety"
+    },
+    {
+      "title": "High Speed Alert",
+      "description": "Built to keep you safe on every ride",
+      "group": "Safety"
+    },
+    {
+      "title": "Emergency Brake Warning",
+      "description": "Signal the streets when you stop",
+      "badge": "1st in Segment",
+      "group": "Safety"
+    },
+    {
+      "title": "220mm Disc Brakes",
+      "description": "Precision braking at your command",
+      "badge": "1st in Segment",
+      "group": "Safety"
+    },
+    {
+      "title": "Premium 4 Way Navigation Switches",
+      "description": "Your command hub for every twist, turn, and ride",
+      "badge": "1st in Segment",
+      "group": "Convenience"
+    },
+    {
+      "title": "Brake Lever Adjuster",
+      "description": "Ride easy with adjustable brakes that match your grip",
+      "badge": "1st in Segment",
+      "group": "Convenience"
+    },
+    {
+      "title": "Type C Charging Port",
+      "description": "Keeps your devices charged while you rule the streets",
+      "group": "Convenience"
+    },
+    {
+      "title": "All in One Lock",
+      "description": "One twist locks ignition, fuel, handle, and storage",
+      "group": "Convenience"
+    },
+    {
+      "title": "Integrated Engine Kill Switch",
+      "description": "Instantly stops scooter without affecting the engine",
+      "group": "Convenience"
+    },
+    {
+      "title": "Front Telescopic Suspension",
+      "description": "Tame every terrain without breaking a sweat",
+      "group": "Comfort"
+    },
+    {
+      "title": "Rear Suspension with Hydraulic Dampers",
+      "description": "Rear shocks tuned to keep your co-pilot's flight smooth",
+      "group": "Comfort"
+    },
+    {
+      "title": "Race Tuned Seat",
+      "description": "Long rides with zero strain, just smooth sailing",
+      "group": "Comfort"
+    },
+    {
+      "title": "Front 2L Glove Box",
+      "description": "Your go-to storage for all things essential to your hustle",
+      "group": "Comfort"
+    }
+  ],
+  "thirdParty": [
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "40 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikedekho.com/tvs/ntorq-150",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "41 kmpl",
+      "basis": "owner-reported",
+      "source": "https://www.bikewale.com/tvs-bikes/ntorq-150/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "45.84 kmpl",
+      "basis": "real-world",
+      "source": "https://www.bikewale.com/tvs-bikes/ntorq-150/",
+      "confirmedBy": null
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/ntorq-150/price-in-bangalore"
+  ],
+  "notes": [
+    "Product page does not state which variant its spec tabs describe; the compare page shows both variants identical except the digital cluster",
+    "Per-variant feature ticks (compare page marks them with icons, no text)",
+    "Mileage claim",
+    "Page lists Stealth Silver in its FAQ colour list and Turbo Blue/Racing Red on both variants"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/commuter/tvs-ntorq/ntorq-150",
+    "https://www.tvsmotor.com/commuter/tvs-ntorq/ntorq-150/ntorq-150-tft",
+    "https://www.tvsmotor.com/commuter/tvs-ntorq/ntorq-150/compare-tvs-ntorq-150-variants"
+  ]
+}

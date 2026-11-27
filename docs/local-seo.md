@@ -26,7 +26,7 @@ Google ranks local results on relevance, distance and prominence (reviews, links
 6. **Products:** add the top models with photos and prices.
 7. **Photos:** the dealer's own, weekly: storefront, floor, service bay, deliveries (see `photos.md`).
 8. **Posts:** one a week (a delivery, a new model, a service tip).
-9. **Q&A:** add five common questions and answer them, in English, Kannada and Tamil.
+9. **Q&A:** Google is retiring profile Q&A in favour of AI answers built from the profile, website, reviews and posts. Put the common questions in the description and keep the site FAQ current instead.
 10. **New showrooms:** one profile each, only once it has a real address and signage, each linking to its own showroom page.
 
 ## Reviews (the biggest lever after the category)

@@ -1,0 +1,27 @@
+name = "svm-ops"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+[triggers]
+crons = ["30 4 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "svm-ops"
+database_id = "REPLACE_AFTER_wrangler_d1_create"
+
+[vars]
+GRAPH_VERSION = "v27.0"
+MODEL = "claude-haiku-5-5"
+PLAUSIBLE_URL = ""
+REVIEW_URL = ""
+
+[dev]
+ip = "127.0.0.1"
+port = 8790

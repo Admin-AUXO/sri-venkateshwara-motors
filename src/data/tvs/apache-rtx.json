@@ -1,0 +1,244 @@
+{
+  "id": "apache-rtx",
+  "name": "TVS Apache RTX",
+  "segment": "motorcycle",
+  "official": "https://www.tvsmotor.com/premium/tvs-apache/apache-rtx",
+  "tagline": "The Ultimate Adventure Rally Tourer",
+  "highlights": {
+    "Engine Capacity": "299.1 cc",
+    "Torque": "28.5 NM",
+    "Power": "36 PS",
+    "Engine Type": "Liquid Cooled"
+  },
+  "variants": [
+    {
+      "name": "Base Variant",
+      "priceBengaluru": 199500,
+      "priceDelhi": 199500
+    },
+    {
+      "name": "Top Variant",
+      "priceBengaluru": 219000,
+      "priceDelhi": null
+    },
+    {
+      "name": "Built To Order",
+      "priceBengaluru": 239000,
+      "priceDelhi": null
+    }
+  ],
+  "colours": [
+    {
+      "name": "Lightning Black",
+      "image": "lightning-black.webp",
+      "variants": [
+        "Base, Top, BTO"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Metallic Blue",
+      "image": "metallic-blue.webp",
+      "variants": [
+        "Top, BTO"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Pearl White",
+      "image": "pearl-white.webp",
+      "variants": [
+        "Base"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Tarn Bronze",
+      "image": "tarn-bronze.webp",
+      "variants": [
+        "Top, BTO"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Viper Green",
+      "image": "viper-green.webp",
+      "variants": [
+        "BTO only"
+      ],
+      "kind": "bike"
+    }
+  ],
+  "specs": {
+    "Engine": {
+      "Capacity": "299.1 cc",
+      "Type": "Single Cylinder, Liquid Cooled, DOHC, 4 Valve",
+      "Max Power": "36 PS @ 9,000 rpm",
+      "Max Torque": "28.5 Nm @ 7,000 rpm",
+      "Transmission": "6-Speed Manual Transmission",
+      "Bore x Stroke": "78 mm x 62.6 mm",
+      "Clutch": "Wet Multi-Plate Lean Segment Assist and Slipper Clutch",
+      "Starting System": "Electric Start",
+      "Throttle": "Electronic Throttle Body (Ride-By-Wire)"
+    },
+    "Chassis and suspension": {
+      "Frame": "Steel Trellis Frame Hinged With Aluminium Cast Swingarm",
+      "Front Suspension": "USD Forks, Ø 41mm",
+      "Rear Suspension": "Monoshock with Floating Piston",
+      "Front Suspension Travel": "180 mm",
+      "Rear Suspension Travel": "180 mm"
+    },
+    "Brakes and tyres": {
+      "Front Brake": "320 mm, Radial Caliper",
+      "Rear Brake": "240 mm, Floating Caliper",
+      "ABS": "Dual Channel, Switchable Rear",
+      "Front Tyre": "110/80 - 19, Tubeless",
+      "Rear Tyre": "150/70 - 17, Tubeless"
+    },
+    "Dimensions": {
+      "Length x Breadth x Height": "2176 mm x 885 mm x 1400 mm",
+      "Wheelbase": "1430 mm",
+      "Kerb Weight": "180 kg",
+      "Seat Height": "835 mm",
+      "Ground Clearance": "200 mm",
+      "Fuel Tank Capacity": "12.5 litres"
+    },
+    "Electricals": {
+      "Headlight": "Twin Class D Symmetric LED Headlight with Signature DRL",
+      "Tail Light": "LED, Dynamic Braking Light",
+      "Turn Signal Lamp": "LED",
+      "Speedometer": "5’’ TFT Cluster with TVS SmartXonnect",
+      "Battery Type": "12V, 8Ah, VRLA"
+    },
+    "Electronic rider aids": {
+      "Ride Mode": "4 Mode (Urban, Rain, Tour, Rally)",
+      "Connectivity": "TVS SmartXonnect with Map Mirroring*",
+      "Automatic Headlamp Control": "Yes*",
+      "Dynamic Headlamp": "Yes*",
+      "Switchable ABS": "Yes*",
+      "Bi-Directional Quickshifter": "Yes*",
+      "Multi Level Traction Control System": "Yes*",
+      "Cruise Control": "Yes*",
+      "Note": "* Only available in Top & BTO variant"
+    }
+  },
+  "features": [
+    {
+      "title": "Engine",
+      "description": "The 4-Valve Liquid Cooled 299.1 cc engine mated to a 6-speed gearbox produces 36 PS power and 28.5 Nm torque. Tuned to deliver torque across the rev range, 4 Dual Tech technology ensures maximum performance through challenging situations.",
+      "group": "Performance"
+    },
+    {
+      "title": "Rally-inspired Design",
+      "description": "The distinct rally-tourer design is at once both practical and striking. The styling is evolved from decades of rally-racing legacy, resulting in a dominating stance that instills confidence within, and a commanding presence on the outside.",
+      "group": "Style"
+    },
+    {
+      "title": "Optimised Ergonomics",
+      "description": "The balanced design and precise steering geometry ensure effortless handling. Whether riding standing up or on the saddle, the ergonomics perfectly sets the rider up to tackle obstacles on the trails.",
+      "group": "Comfort"
+    },
+    {
+      "title": "Class D LED Headlamp",
+      "description": "See clearer and further with brightest-in-segment Class D LED Headlamps with Dynamic & Automatic Headlamp Control. The Welcome & Goodbye animation on DRLs adds sophistication, while the Take Me Home feature keeps headlamps on briefly after shutdown.",
+      "group": "Technology"
+    },
+    {
+      "title": "Bi-Directional Quickshifter",
+      "description": "Shift gears effortlessly without clutch or throttle input, keeping your focus on the road. It enables smooth, rapid gear changes, helping to reduce fatigue even when the situation demands frequent gear changes.",
+      "group": "Performance"
+    },
+    {
+      "title": "Cruise Control",
+      "description": "Tour relaxed and fatigue-free with cruise control, maintaining steady speeds for enhanced fuel efficiency. Seamlessly change gears while cruising and override instantly for complete control on every journey.",
+      "group": "Convenience"
+    },
+    {
+      "title": "5\" TFT Cluster",
+      "description": "The new 5” TFT cluster with its advanced navigation system allows you to project maps through map mirroring via the SmartXonnect app, offering seamless real-time navigation.",
+      "group": "Technology"
+    },
+    {
+      "title": "4 Ride Modes",
+      "description": "Choose between 4 ride modes: Urban mode delivers smooth, responsive power for city streets. Rain mode ensures linear acceleration on wet roads. Tour mode balances power and efficiency for all-day cruising. And when the trail gets wild, Rally mode unleashes raw performance for total control.",
+      "group": "Performance"
+    },
+    {
+      "title": "Tall Visor",
+      "description": "Stay comfortable and controlled with the optimised wind deflection of the tall visor reducing the airflow hitting your helmet, minimalising wind buffeting and fatigue.",
+      "group": "Comfort"
+    },
+    {
+      "title": "Contoured Seat",
+      "description": "The touring-optimised contoured seats are well-padded for lasting comfort. The ample dimensions also enables you to move freely along the length and breadth to optimise positioning as various situations demand.",
+      "group": "Comfort"
+    },
+    {
+      "title": "Upside Down Front Suspension",
+      "description": "Smooth out even the harshest terrains with the 41 mm dia upside down front suspension. With 180 mm of travel, the front suspension offers superior ride and handling, tuned to absorb high-energy impacts with ease.",
+      "group": "Comfort"
+    },
+    {
+      "title": "Monotube Rear Suspension",
+      "description": "Experience superior ride over tarmac and have the confidence to tackle rugged off-road trails with the 180 mm travel monoshock floating piston rear suspension which offers precise damping and smooth dynamic response.",
+      "group": "Comfort"
+    },
+    {
+      "title": "High Ground Clearance",
+      "description": "With an impressive 200mm ground clearance, this machine is designed to conquer the toughest off-road trails with utmost confidence. Whether navigating rocky paths or uneven terrain, the elevated clearance ensures optimal stability, protection, and confidence.",
+      "group": "Performance"
+    },
+    {
+      "title": "Switchable Rear ABS",
+      "description": "Switchable Rear ABS gives you the freedom to conquer tough trails. Turn it off for better control on loose, uneven surfaces, allowing precise braking and confident handling during off-road adventures. Perfect for riders who demand full control in the wild.",
+      "group": "Safety"
+    },
+    {
+      "title": "Traction Control",
+      "description": "From rain-slicked highways to twisting mountain passes, ride with perfect control. The advanced Traction Control system dynamically adjusts torque based on surface conditions to prevent wheel spin, ensuring optimal grip and smooth acceleration.",
+      "group": "Safety"
+    },
+    {
+      "title": "Adventure-Oriented Tyres",
+      "description": "Ride comfortably in all weather conditions with the wide tread block tyres. The rounded and extended shoulder profile enhances cornering stability, while the high-grip Tri-Polymer compound ensures excellent grip providing unmatched control on any terrain.",
+      "group": "Safety"
+    }
+  ],
+  "thirdParty": [
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "32-35 km/l",
+      "basis": "claimed",
+      "source": "https://www.bikewale.com/tvs-bikes/apache-rtx/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "32.5 kmpl",
+      "basis": "owner-reported",
+      "source": "https://www.bikewale.com/tvs-bikes/apache-rtx/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "up to 50kmpl in the city and about 32kmpl at higher speeds",
+      "basis": "real-world",
+      "source": "https://www.bikedekho.com/tvs/apache-rtx-300",
+      "confirmedBy": null
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/apache-rtx-300/price-in-bangalore"
+  ],
+  "notes": [
+    "Top Variant and Built To Order ex-showroom prices",
+    "Mileage figure",
+    "Variant-wise feature split other than the asterisked rider aids"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/premium/tvs-apache/apache-rtx"
+  ]
+}

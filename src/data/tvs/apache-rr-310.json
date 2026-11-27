@@ -1,0 +1,334 @@
+{
+  "id": "apache-rr-310",
+  "name": "TVS Apache RR 310",
+  "segment": "motorcycle",
+  "official": "https://www.tvsmotor.com/tvs-apache/rr-310",
+  "tagline": "Crafted by champions. Crafted to conquer.",
+  "highlights": {
+    "Displacement": "312.2 cc",
+    "Max Power": "38 PS @ 9800 rpm",
+    "0-60 km/h": "2.82 s"
+  },
+  "variants": [
+    {
+      "name": "Apache RR 310 Racing Red Base without QuickShifter",
+      "priceBengaluru": 267190,
+      "priceDelhi": 267190
+    },
+    {
+      "name": "Apache RR 310 Racing Red Base",
+      "priceBengaluru": 284190,
+      "priceDelhi": 284190
+    },
+    {
+      "name": "Apache RR 310 Bomber Grey Base",
+      "priceBengaluru": 287790,
+      "priceDelhi": 287790
+    },
+    {
+      "name": "RR 310 Black Diamond Edition Base",
+      "priceBengaluru": 287790,
+      "priceDelhi": 288790
+    }
+  ],
+  "colours": [
+    {
+      "name": "Racing Red",
+      "image": "racing-red.webp",
+      "variants": [],
+      "kind": "bike"
+    },
+    {
+      "name": "Bomber Grey",
+      "image": "bomber-grey.webp",
+      "variants": [],
+      "kind": "bike"
+    },
+    {
+      "name": "Black Diamond Edition",
+      "image": "black-diamond-edition.webp",
+      "variants": [],
+      "kind": "bike"
+    }
+  ],
+  "specs": {
+    "Engine & performance": {
+      "Type": "SI, 4 stroke, 4 valve, Single cylinder, Liquid cooled, Reverse inclined",
+      "Engine capacity": "312.2cc",
+      "Maximum power": "Sport and Track mode - 28 kW@9800 engine rpm (38 PS@9800 engine rpm) ; Urban and rain mode - 22 kW@7600 engine rpm (30 PS@7600 engine rpm)",
+      "Maximum torque": "Sport and Track mode - 29 Nm@7900 engine rpm ; Urban and rain mode - 26.5 Nm@6700 engine rpm",
+      "Bore": "80 mm",
+      "Stroke": "62.1 mm",
+      "Fuel injection": "Bosch - Closed loop RT-FI",
+      "Throttle control": "Electronic throttle control with multiple ride modes",
+      "Bore to stroke ratio": "1.29",
+      "Starting": "Electric start",
+      "Idle speed": "1700 ± 200rpm",
+      "Ignition": "Dynamically controlled integrated high energy ignition system",
+      "Power to weight Ratio": "0.144 kW/kg",
+      "Compression ratio": "12.17 :1",
+      "Air filter": "Dry Paper filter",
+      "Cooling system": "Liquid cooled",
+      "Muffler": "Single pipe and single body design",
+      "Clutch": "Wet multi plate - 7 plate design, RT slipper clutch",
+      "Gear box": "6 speed",
+      "Max speed": "164 km/h - Sport and Track mode",
+      "0-60km/h (time in sec)": "2.82 s",
+      "0-100km/h (time in sec)": "6.74 s"
+    },
+    "Chassis, suspension & electrical": {
+      "Frame": "Trellis frame, split chassis",
+      "Front Suspension": "Inverted cartridge telescopic Fork",
+      "Rear Suspension": "Two arm Aluminium die-cast swingarm ; Mono tube floating piston gas assisted shock absorber",
+      "Battery": "12V, 8Ah",
+      "Headlamp": "Bi-LED projector, 30W@13 V",
+      "Tail Lamp": "LED 4 W",
+      "Instrument cluster": "5\" TFT screen connected cluster"
+    },
+    "Wheel, tyre & brake": {
+      "Rim Size (Front)": "MT 3.0x17",
+      "Rim Size (Rear)": "MT 4.0x17",
+      "Tyre Size (Front)": "110/70-ZR17 M/C 54W Tubeless",
+      "Tyre Size (Rear)": "150/60-ZR17 M/C 66W Tubeless",
+      "Front (brake)": "Disc 300mm Petal type with ABS",
+      "Rear (brake)": "Disc 240mm Petal type with ABS",
+      "ABS": "With 3 ride modes",
+      "Brake Fluid": "DOT 4"
+    },
+    "Dimensions, weight & fuel tank capacity": {
+      "Height": "1135 mm",
+      "Length": "2001 mm",
+      "Width": "786 mm",
+      "Wheelbase": "1365 mm",
+      "Ground Clearance": "180 mm",
+      "Saddle Height": "810 mm",
+      "Kerb Weight": "174 kg",
+      "Max payload": "130 kg",
+      "Fuel tank capacity (Full)": "11 l"
+    }
+  },
+  "features": [
+    {
+      "title": "Multi Information Race Computer",
+      "description": "The TVS Apache RR310 stays ahead in the race to the finish line− not just on the track, but in the race to the future as well. The race machine is equipped with a SmartXonnect enabled Multi Information Race Computer.",
+      "group": "Technology"
+    },
+    {
+      "title": "Development",
+      "description": "Honed by rigorous testing and unlimited laps on the race track with key inputs and feedback by the TVS Racing Team to ensure ultimate control on the track and street. Racing heritage based expertise established since 1982, come standard with every TVS Apache RR310.",
+      "group": "Performance"
+    },
+    {
+      "title": "Concept",
+      "description": "Inspired by the deadliest predator − the Shark. The Apache RR310 is conceptualized to have an aggressive and ready-to-attack silhouette which is aided by a raked-high tail and ‘Mass- Forward and Minimalist- Tail‚ design. The Apache RR310, most powerful Apache till now, is based on the Akula Concept which won the ‘Best Concept Bike of Auto Expo 2016‚ at New Delhi.",
+      "group": "Style"
+    },
+    {
+      "title": "Bi-Led Twin Projector Headlamps",
+      "description": "With aggressive brow lines, the first in its class Bi-LED Twin Projector headlamps offer higher intensity at day or night enabling you to ride with confidence at higher speeds.",
+      "group": "Style"
+    },
+    {
+      "title": "Tail Light",
+      "description": "Snake Fangs inspired LED tail lights complete the high sporty rake tail by giving the Apache RR310 a unique visual signature in its class.",
+      "group": "Style"
+    },
+    {
+      "title": "All new 38PS Engine",
+      "description": "A flick of the wrist now delivers precise performance on the track than ever before. The 2024 Apache RR310 is equipped with state-of-the-art Electronic throttle control (ETC) consisting of electronic throttle grip, electronic throttle body (ETB) and electronic control unit (ECU).",
+      "group": "Performance"
+    },
+    {
+      "title": "Racier Exhaust",
+      "description": "The new race muffler with revised geometry has been engineered for higher lean angles, and will always sound like music to your ears. The muffler chamber has been optimised to deliver a high fidelity, racier sound that will echo across track and terrain alike.",
+      "group": "Performance"
+    },
+    {
+      "title": "Dual Channel ABS",
+      "description": "The Dual-channel ABS is the perfect synthesis of performance and functionality. The ABS prevents wheel lock, and rear wheel liftoff protection keeps the racer's wheels on the ground, even when braking late into corners.",
+      "group": "Safety"
+    },
+    {
+      "title": "Race Tuned Slipper Clutch",
+      "description": "The all new RT slipper clutch allows for rapid downshifts that prevent rear wheel hopping, allowing for later braking and more precise cornering. The assist function tightly binds the clutch plates during acceleration, to provide enhanced torque carrying capacity with reduced clutch operating force.",
+      "group": "Performance"
+    },
+    {
+      "title": "Reverse Inclined DOHC Engine with More Power",
+      "description": "More powerful, more dominating, all-conquering. With a multitude of upgrades like an updated air intake system and a lighter forged piston, the race-derived reverse inclined 310cc DOHC engine now makes an unprecedented 38 PS of power at 9,800 RPM.",
+      "group": "Performance"
+    },
+    {
+      "title": "Double Over Head Cams (DOHC) with Finger Follower",
+      "description": "Twin Over Head Cam shaft with hollow cam shaft carries 30% lower valve train mass. Finger follower with Diamond Like Carbon (DLC) coating gives more wear resistance and durability providing the high rev engine, an ultimate power delivery at top speeds.",
+      "group": "Performance"
+    },
+    {
+      "title": "Down Draft Port with Button Tappet arrangement",
+      "description": "26 varieties of buttons each with 20-micron steps provide 8% increase in volumetric efficiency due to gravity assistance, enabling the engine to offer racing performance and engine durability for consistency in performance.",
+      "group": "Performance"
+    },
+    {
+      "title": "Liquid-Cooled Oil-Coolant Technology",
+      "description": "In high performance Apache RR310 engine, the engine oil heats up and loses its lubricating properties. Apache RR310 has 23 rows of tubes for optimized cooling efficiency keeping the high revving engine at optimum temperature delivering maximum performance.",
+      "group": "Performance"
+    },
+    {
+      "title": "Hydraulic Cam Chain Tensioner",
+      "description": "The Hydraulic Cam Chain Tensioner along with the drive is taken from a counter gear and has a Bleed Valve and Check Valve offering lesser maintenance and durable engine quality.",
+      "group": "Performance"
+    },
+    {
+      "title": "Horizontal Split Crank Case",
+      "description": "4 axis single plane split line provides optimal weight of crankcase with adequate stiffness. Inclined split crankcase design makes a compact engine layout reducing the engine weight by 10%. This race responsive design of the engine gives more Power-to-Weight ratio and a durable engine with less maintenance.",
+      "group": "Performance"
+    },
+    {
+      "title": "6-speed Gearbox with Bi-directional Quickshifter",
+      "description": "The track tuned 6-speed gearbox is now mated to a bi-directional quickshifter, crafted for precise, lightning-fast shifts up and down the gears without having to engage the clutch-saving milliseconds with every gearshift.",
+      "group": "Performance"
+    },
+    {
+      "title": "Advanced Aerodynamics with First-in-segment Winglets",
+      "description": "Extensive testing in a state-of-the-art wind tunnel has yielded best-in-class coefficient of drag. Harnessing the power of aerodynamics to the fullest, the RR310 now comes with first-in-segment race tuned winglets, delivering superior control in high speeds by generating up to 3 kgs of downforce.",
+      "group": "Performance"
+    },
+    {
+      "title": "Ram-air Intake",
+      "description": "Reverse inclined engine makes upstream air being used effectively to pass through the air filter with ram effect, thereby giving a compact engine layout and optimum engine temperature at all conditions.",
+      "group": "Performance"
+    },
+    {
+      "title": "Gill Vents",
+      "description": "Patented Deflector Cowl along with gill vents channel hot air away from the engine giving higher ride comfort for the racer at any time on the track.",
+      "group": "Performance"
+    },
+    {
+      "title": "Engine Coolant Jacket Optimization",
+      "description": "The cylinder head is designed and crafted to have best-in-class heat management by reducing the engine temperature by 40 o C. This again allows for better performance and higher revving.",
+      "group": "Performance"
+    },
+    {
+      "title": "Sporty Ergonomics",
+      "description": "The rider triangle is optimized for better load distribution on the shoulder to give excellent steering control and good low-back comfort. The seat profile is sculpted for ease of sliding around to achieve precise racing line while hitting the apex.",
+      "group": "Comfort"
+    },
+    {
+      "title": "Racing Origin Trellis Frame",
+      "description": "Light weight trellis frame offers higher stiffness with best structural efficiency for total control, excellent dynamic response at higher speeds and ease of manoeuvrability to cut through city traffic.",
+      "group": "Performance"
+    },
+    {
+      "title": "Race tuned KYB suspension",
+      "description": "Honed and tuned by the experts from KYB. The Monoshock with monotube floating piston technology has hydraulic stopper with check valves providing precise damping and smooth dynamic response to achieve best-in-class lateral acceleration and cornering speeds.",
+      "group": "Performance"
+    },
+    {
+      "title": "Mass centralised layout",
+      "description": "The vehicle engine layout fits compactly on the frame providing a low centre of gravity for uncompromised handling and unmatched control.",
+      "group": "Performance"
+    },
+    {
+      "title": "Ride Mode − Urban",
+      "description": "Tame the city streets with ease, with urban mode. This mode allows for linear acceleration and deceleration during city riding, for a smooth and controlled ride. The Multi Information Race Computer displays essential information for your daily commute, including navigation and cellular notifications. The ABS is optimised for a quick response with mild lever pulsation.",
+      "group": "Performance"
+    },
+    {
+      "title": "Ride Mode − Rain",
+      "description": "Even the elements of nature stand no chance against the race machine. The rain mode primes the ABS to deliver the maximum response with a strong lever pulsation feel, to safely power through any storm. Enhanced rear-wheel lift protection improves the safety and stability on wet roads, keeping the racer always in control of the race machine.",
+      "group": "Performance"
+    },
+    {
+      "title": "Ride Mode − Sport",
+      "description": "Answer the call of the highway with sport mode. The sport mode allows for maximum acceleration and an optimized deceleration, engine braking and ABS response. The Multi Information Race Computer displays relevant touring data including navigation, distance and estimate time of arrival.",
+      "group": "Performance"
+    },
+    {
+      "title": "Ride Mode − Track",
+      "description": "The track mode unleashes the full power of the motorcycle, and optimises the ABS response for the racer to brake late into corners with confidence and ease. The display clears up to only show a vertical tachometer, relevant racing telemetry such as lap times and top speed, and suspends other notifications. The SmartXonnect app displays a detailed post race analysis, directly on your smartphone.",
+      "group": "Performance"
+    },
+    {
+      "title": "Digi Docs",
+      "description": "An intelligent feature on the Apache RR310 to store/transfer images and documents from the TVS Connect App to Cluster. You can now store and view up to 3 documents like RC card, Driving license etc on your cluster",
+      "group": "Technology"
+    },
+    {
+      "title": "Intelligent Cluster Features",
+      "description": "The Apache RR310 now comes with intelligent and advanced cluster features like Dynamic rev limit indicator to alert the rider depending on the engine temperature and rev limit for enhancing the safety and durability of the engine Overspeed indication to warn the rider as per set speed limit (rider defined) Day trip meter to track and display daily ride statistics like distance covered, time traveled, average speed, top speed, fuel consumed and a lot more.",
+      "group": "Technology"
+    },
+    {
+      "title": "Dedicated Control Cubes",
+      "description": "The control cubes on the handlebar, allows you to instinctively switch between ride modes with the touch of a button while you are on the go. Control cubes also helps the racer to navigate through the Multi Information Race Computer giving access to a host of essential information and personalization widgets",
+      "group": "Technology"
+    },
+    {
+      "title": "TVS SmartXonnect",
+      "description": "The SmartXonnect app links your smartphone and to your race machine. The cutting-edge Bluetooth connected app offers up a range of race analytics and data that allows any racer to review their racing style and constantly improve it on the track. The app displays a detailed post-ride/race analysis which includes statistics like distance covered, gear shifting points, best lap record, G-Force, interactive tour map plot, ride pattern analysis, and much more.",
+      "group": "Technology"
+    },
+    {
+      "title": "Glide Through Technology Plus",
+      "description": "Tuned feature for urban and rain mode riding, GTT+ enables an extremely smooth and controlled ride. With this feature, one can put the vehicle in motion with a slow release of the clutch lever, without the throttle operation. This eliminates the synchronization of the clutch lever and throttle lever, further eliminating engine stalling. The maximum speed with GTT+ without throttle in Urban and rain mode: Maximum speed with GTT+ without throttle in Urban and rain mode (km/h): gear 1: 11, gear 2: 17, gear 3: 25, gear 4: 29, gear 5: 33, gear 6: 37.",
+      "group": "Performance"
+    },
+    {
+      "title": "Race Telemetry",
+      "description": "Ride pattern analysis with interactive plots on Ride Modes, Gear usage distribution and other statistics",
+      "group": "Technology"
+    },
+    {
+      "title": "Ride Planning",
+      "description": "Set trip for your next ride and have analysis on distance, time to destination, ETA",
+      "group": "Technology"
+    },
+    {
+      "title": "Telephony",
+      "description": "Accept or reject calls on the go with the control cubes, set DND for incoming calls, SMS notification and auto-reply SMS",
+      "group": "Technology"
+    },
+    {
+      "title": "Auxiliary Dashboard",
+      "description": "Information on parameters like max acceleration/deceleration, fastest lap, top speed, Best 0-60 and 0-100 and a lot more",
+      "group": "Technology"
+    }
+  ],
+  "thirdParty": [
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "34.7 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikewale.com/tvs-bikes/apache-rr-310/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "34 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikedekho.com/tvs/apache-rr-310",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "32 kmpl",
+      "basis": "owner-reported",
+      "source": "https://www.bikewale.com/tvs-bikes/apache-rr-310/",
+      "confirmedBy": null
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/apache-rr-310/price-in-bangalore"
+  ],
+  "notes": [
+    "Mileage / fuel economy figure (not printed on the page)",
+    "On-road price depends on city and is not recorded",
+    "Colour list is taken from the page variant list and the online booking selector (Racing Red, Bomber Grey, Black Diamond Edition); the page JSON-LD entry \"Titanium Black\" is not offered as a colour or variant and was not used"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/tvs-apache/rr-310"
+  ]
+}

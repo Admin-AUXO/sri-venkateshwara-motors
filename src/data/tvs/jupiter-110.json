@@ -1,0 +1,599 @@
+{
+  "id": "jupiter-110",
+  "name": "TVS Jupiter 110",
+  "segment": "scooter",
+  "official": "https://www.tvsmotor.com/tvs-jupiter/jupiter-drum",
+  "tagline": null,
+  "highlights": {
+    "Displacement": "113.3 cc",
+    "Max Power": "5.9kW @ 6500 rpm",
+    "Under Seat Storage": "33 Ltrs",
+    "Fuel Tank Capacity": "5.1 Ltrs"
+  },
+  "variants": [
+    {
+      "name": "Drum",
+      "priceBengaluru": 78440,
+      "priceDelhi": 74700
+    },
+    {
+      "name": "Drum Alloy",
+      "priceBengaluru": 82950,
+      "priceDelhi": 79725
+    },
+    {
+      "name": "SmartXonnect Drum",
+      "priceBengaluru": 87450,
+      "priceDelhi": 84925
+    },
+    {
+      "name": "SmartXonnect Disc",
+      "priceBengaluru": 91100,
+      "priceDelhi": 87525
+    },
+    {
+      "name": "Dual Tone",
+      "priceBengaluru": 94200,
+      "priceDelhi": 90525
+    }
+  ],
+  "colours": [
+    {
+      "name": "Starlight Blue Gloss",
+      "image": "drum-starlight-blue-gloss.webp",
+      "variants": [
+        "Drum",
+        "Drum Alloy",
+        "SmartXonnect Drum",
+        "SmartXonnect Disc"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Stardust Black Matte",
+      "image": "drum-stardust-black-matte.webp",
+      "variants": [
+        "Drum",
+        "SmartXonnect Disc"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Titanium Grey Matte",
+      "image": "drum-titanium-grey-matte.webp",
+      "variants": [
+        "Drum",
+        "Drum Alloy"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Lunar White Gloss",
+      "image": "drum-lunar-white-gloss.webp",
+      "variants": [
+        "Drum",
+        "Drum Alloy"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Meteor Red Gloss",
+      "image": "drum-alloy-meteor-red-gloss.webp",
+      "variants": [
+        "Drum Alloy"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Dawn Blue Matte",
+      "image": "smartxonnect-drum-dawn-blue-matte.webp",
+      "variants": [
+        "SmartXonnect Drum",
+        "SmartXonnect Disc"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Galactic Copper Matte",
+      "image": "smartxonnect-drum-galactic-copper-matte.webp",
+      "variants": [
+        "SmartXonnect Drum",
+        "SmartXonnect Disc"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Spectral Blue",
+      "image": "dual-tone-spectral-blue.webp",
+      "variants": [
+        "Dual Tone"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Spectral Copper",
+      "image": "dual-tone-spectral-copper.webp",
+      "variants": [
+        "Dual Tone"
+      ],
+      "kind": "bike"
+    }
+  ],
+  "specs": {
+    "Engine": {
+      "Air Filter Type": "Paper Filter",
+      "Displacement": "113.3 cc",
+      "Engine Type": "Single cylinder, 4 stroke",
+      "Max Power": "5.9kW @ 6500 rpm",
+      "Max Torque": "9.2 Nm @ 5000 rpm (Drum, Drum Alloy); 9.8Nm @ 4500rpm (with Assist) / 9.2Nm @ 5000rpm (without Assist) (SmartXonnect Drum); 9.8Nm @ 5000rpm (with Assist) / 9.2Nm @ 5000rpm (without Assist) (SmartXonnect Disc, Dual Tone)",
+      "No. of Valves": "2",
+      "Transmission Type": "CVT Automatic"
+    },
+    "Dimensions & weight": {
+      "Front Leg Space": "380 mm",
+      "Ground Clearance": "163 mm",
+      "Ground Reach": "770 mm",
+      "Kerb Weight": "106 Kg (Drum); 105 Kg (Drum Alloy, SmartXonnect Drum, SmartXonnect Disc, Dual Tone)",
+      "Seat Length": "756 mm",
+      "Vehicle Size": "1848 x 665 x 1158 mm",
+      "Wheel Base": "1275 mm"
+    },
+    "Chassis & suspension": {
+      "Suspension Front": "Telescopic Hydraulic",
+      "Suspension Rear": "Twin tube emulsion type shock absorber with 3 step adjustment"
+    },
+    "Wheels, tyres & brakes": {
+      "Front Braking": "130 mm drum (Drum, Drum Alloy, SmartXonnect Drum); 220 mm disc (SmartXonnect Disc, Dual Tone)",
+      "Rear Braking": "130 mm drum",
+      "Tyre Size (Tubeless tyres)": "90/90 -12 - 54 J (Front & Rear)"
+    },
+    "Electricals": {
+      "Battery": "MF 12 V , 4 AH (Drum, Drum Alloy); MF 12 V , 5 AH (SmartXonnect Drum, SmartXonnect Disc, Dual Tone)",
+      "Headlamp": "LED",
+      "Taillamp": "LED",
+      "Starting System": "Electric Silent Start"
+    },
+    "Capacities": {
+      "Under Seat Storage": "33 Ltrs",
+      "Glove Box in Front (open type)": "2 Ltrs",
+      "Fuel Tank Capacity": "5.1 Ltrs"
+    }
+  },
+  "features": [
+    {
+      "title": "Side Stand Indicator & Engine Inhibitor",
+      "description": "The visual and sound alert reminds you to check the stand, while the engine inhibitor prevents accidental starts with the stand down",
+      "group": "Safety",
+      "variants": [
+        "Drum",
+        "Drum Alloy",
+        "SmartXonnect Drum",
+        "SmartXonnect Disc"
+      ]
+    },
+    {
+      "title": "Parking Brake",
+      "description": "Uphill or downhill, parking is no more a worry as the parking brake holds your TVS Jupiter steady",
+      "group": "Safety"
+    },
+    {
+      "title": "MetalMAXX",
+      "description": "Metal Body: Crafted for durability, ensuring a secure and resilient ride",
+      "group": "Safety"
+    },
+    {
+      "title": "Pass By Switch",
+      "description": "A layer of safety for those quick overtakes. Easily indicate other passersby while overtaking and ensure everyones safety",
+      "group": "Safety"
+    },
+    {
+      "title": "First in segment - Largest underseat storage",
+      "description": "More storage & more safety. Built to accommodate all your family's essentials and also room for two helmets",
+      "group": "Convenience"
+    },
+    {
+      "title": "Large front leg space",
+      "description": "Spacious leg room gives you room to stretch and enjoy comfortable ride",
+      "group": "Convenience"
+    },
+    {
+      "title": "Front 2 L glove box",
+      "description": "Your go-to spot for your water bottle, mobile phone and all the essentials",
+      "group": "Convenience",
+      "variants": [
+        "Drum",
+        "Drum Alloy",
+        "SmartXonnect Drum",
+        "SmartXonnect Disc"
+      ]
+    },
+    {
+      "title": "First in segment - Infinity Tail Light Bar",
+      "description": "Leave a lasting impression! More than just functional it is a statement piece that makes heads turn wherever you go",
+      "group": "Style"
+    },
+    {
+      "title": "First in segment - LED Head Lamp",
+      "description": "Bright as day, even on the darkest nights! The cutting-edge LED head lamp is designed for optimal visibility",
+      "group": "Style",
+      "variants": [
+        "Drum",
+        "Drum Alloy",
+        "SmartXonnect Drum",
+        "SmartXonnect Disc"
+      ]
+    },
+    {
+      "title": "Piano Black Finish",
+      "description": "A touch of class. The premium piano black finish will ensure your ride always stand out from the crowd",
+      "group": "Style"
+    },
+    {
+      "title": "Premium 3D Emblem",
+      "description": "The premium 3D emblem symbolizes elegance",
+      "group": "Style"
+    },
+    {
+      "title": "Best in class Mileage",
+      "description": "Enjoy 10% more mileage with the all new 110cc refined engine",
+      "group": "Performance"
+    },
+    {
+      "title": "Econometer",
+      "description": "Eco and Power modes to optimise the fuel efficiency",
+      "group": "Performance",
+      "variants": [
+        "Drum",
+        "Drum Alloy"
+      ]
+    },
+    {
+      "title": "Longest seat",
+      "description": "Designed for ultimate comfort! TVS Jupiter's longest seat caters to riders of all heights and builds, offering exceptional comfort in every journey",
+      "group": "Comfort"
+    },
+    {
+      "title": "Front Telescopic Suspension",
+      "description": "No more jerks, no matter the road. Cushion every ride for a smooth and comfortable journey ahead!",
+      "group": "Comfort"
+    },
+    {
+      "title": "3 Step Adjustable Rear Shocks",
+      "description": "Not only cushions your ride but also lets you customize your ride",
+      "group": "Comfort"
+    },
+    {
+      "title": "Easy Ground Reach",
+      "description": "The optimum height ensures an easy ground reach to any kind of rider",
+      "group": "Comfort"
+    },
+    {
+      "title": "Best in Class Ergonomics",
+      "description": "Perfectly positioned controls, seat and footpegs provide the ultimate comfort for both rider and pillion",
+      "group": "Comfort"
+    },
+    {
+      "title": "Body Balance Technology",
+      "description": "The balanced weight distribution of TVS Jupiter ensures perfect stability and superior vehicle handling",
+      "group": "Comfort"
+    },
+    {
+      "title": "First in segment - External Front Fuel Fill",
+      "description": "Effortless Refueling: No more stepping out or straining your neck. Fuel up with ease!",
+      "group": "Convenience"
+    },
+    {
+      "title": "Patented E-Z Center Stand",
+      "description": "Parking's now a piece of cake, even in those tight spots",
+      "group": "Convenience"
+    },
+    {
+      "title": "USB Mobile Charging port",
+      "description": "Because you’re always in charge. Charge on the go and never worry about low battery again",
+      "group": "Convenience"
+    },
+    {
+      "title": "Engine Kill Switch",
+      "description": "Switch off the engine with ease at short stops and traffic signals",
+      "group": "Convenience",
+      "variants": [
+        "Drum",
+        "Drum Alloy"
+      ]
+    },
+    {
+      "title": "Low Fuel Alert",
+      "description": "Timely notifications to keep your journey smooth and worry-free",
+      "group": "Convenience"
+    },
+    {
+      "title": "All in One Lock",
+      "description": "Unlock convenience with a single twist: One lock for ignition, fuel, handle and storage",
+      "group": "Convenience"
+    },
+    {
+      "title": "All new 110 cc engine",
+      "description": "Presenting the all-new 110cc engine! Smooth, reliable with maximum mileage makes it a perfect companion for your everyday journeys",
+      "group": "Performance"
+    },
+    {
+      "title": "Silent Start",
+      "description": "Effortless mornings, smooth journeys. The all-new TVS Jupiter with i-Touch start offers silent and reliable starts",
+      "group": "Performance"
+    },
+    {
+      "title": "Alloy Wheels",
+      "description": "Ride in style! Experience the perfect blend of comfort, stability and style.",
+      "group": "Style",
+      "variants": [
+        "Drum Alloy",
+        "SmartXonnect Drum",
+        "SmartXonnect Disc",
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "Large 12\" Alloy Wheels",
+      "description": "Experience superior comfort and stability",
+      "group": "Comfort",
+      "variants": [
+        "Drum Alloy",
+        "SmartXonnect Drum",
+        "SmartXonnect Disc",
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "First in segment - Follow Me Headlamp",
+      "description": "Your scooter's got your back! Lights up your path for a safe exit even after switching off your scooter",
+      "group": "Safety",
+      "variants": [
+        "SmartXonnect Drum",
+        "SmartXonnect Disc",
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "First in segment - Emergency Brake Warning",
+      "description": "Sudden braking? No worries! The tail lights flash to signal those behind you and ensure safety of both you and others on the road",
+      "group": "Safety",
+      "variants": [
+        "SmartXonnect Drum",
+        "SmartXonnect Disc",
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "First in segment - Turn Signal Lamp Reset",
+      "description": "Forgot to turn off the indicator? Never again. Now enjoy worry-free turns",
+      "group": "Safety",
+      "variants": [
+        "SmartXonnect Drum",
+        "SmartXonnect Disc",
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "First in segment - Hazard Lamps",
+      "description": "Let others know you're there, even when visibility is low. Use it during emergencies, breakdowns or when navigating in low visibility conditions",
+      "group": "Safety",
+      "variants": [
+        "SmartXonnect Drum",
+        "SmartXonnect Disc",
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "Navigation with voice assist",
+      "description": "Use Voice assisted navigation for stress-free riding experience",
+      "group": "Technology",
+      "variants": [
+        "SmartXonnect Drum",
+        "SmartXonnect Disc",
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "Call & SMS Alerts",
+      "description": "Stay connected on the move and never miss a call or message from your loved ones",
+      "group": "Technology",
+      "variants": [
+        "SmartXonnect Drum",
+        "SmartXonnect Disc",
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "Find my vehicle",
+      "description": "Say goodbye to the hassle of searching your scooter! Now locate your Jupiter in busy parking lots effortlessly",
+      "group": "Technology",
+      "variants": [
+        "SmartXonnect Drum",
+        "SmartXonnect Disc",
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "First in segment - Distance to Empty",
+      "description": "Never worry on running empty again! Stay informed about your range and plan your rides effortlessly",
+      "group": "Technology",
+      "variants": [
+        "SmartXonnect Drum",
+        "SmartXonnect Disc",
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "First in segment - Average Fuel Economy",
+      "description": "Stay in control of your fuel efficiency! Get real-time mileage updates on your cluster and optimise your performance and savings",
+      "group": "Technology",
+      "variants": [
+        "SmartXonnect Drum",
+        "SmartXonnect Disc",
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "First in segment - Infinity Light Bar",
+      "description": "Light up your ride, light up your style! Elevate your ride from ordinary to extraordinary with the Signature Infinity Light Bars",
+      "group": "Style",
+      "variants": [
+        "SmartXonnect Drum",
+        "SmartXonnect Disc",
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "Integrated Start Stop",
+      "description": "Stop-and-go made easy! TVS iGO Assist auto stops the engine at red lights and brief pauses, reducing fuel consumption. Simply apply the brake and revv to go – it's that easy!",
+      "group": "Performance",
+      "variants": [
+        "SmartXonnect Drum",
+        "SmartXonnect Disc",
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "Intelligent Mileage Indicators",
+      "description": "Optimize your journey and maximize your fuel savings with real-time average fuel economy, distance to empty and Eco/Power modes",
+      "group": "Performance",
+      "variants": [
+        "SmartXonnect Drum",
+        "SmartXonnect Disc",
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "First in segment - TVS iGO Assist",
+      "description": "Get 10% more mileage with performance, just when you need that extra acceleration",
+      "group": "Performance",
+      "variants": [
+        "SmartXonnect Drum",
+        "SmartXonnect Disc",
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "Disc Brake Along with SBT",
+      "description": "Brake with confidence! The disc brake with synchronous braking system ensures ultimate safety in all riding conditions",
+      "group": "Safety",
+      "variants": [
+        "SmartXonnect Disc"
+      ]
+    },
+    {
+      "title": "First in Segment - Spectral Colours",
+      "description": "Brings a distinctive, premium look that sets your Jupiter apart with a unique visual texture.",
+      "group": "Style",
+      "variants": [
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "Sequential Turn Signal Lamp",
+      "description": "Adds a touch of elegance and exclusivity that makes your ride stand out on the road.",
+      "group": "Style",
+      "variants": [
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "Colored Inner Panel",
+      "description": "Leave a lasting impression! More than just functional it is a statement piece that makes heads turn wherever you go",
+      "group": "Style",
+      "variants": [
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "Partial Chrome Mirrors",
+      "description": "Ride in style! Experience the perfect blend of comfort, stability and style",
+      "group": "Style",
+      "variants": [
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "First in Segment - LED Headlamp",
+      "description": "Bright as day, even on the darkest nights! The cutting-edge LED head lamp is designed for optimal visibility",
+      "group": "Style",
+      "variants": [
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "Front 2L Glove Box",
+      "description": "Your go-to spot for your water bottle, mobile phone and all the essentials",
+      "group": "Convenience",
+      "variants": [
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "Disc Brake with SBT",
+      "description": "Brake with confidence! The disc brake with synchronous braking system ensures ultimate safety in all riding conditions",
+      "group": "Safety",
+      "variants": [
+        "Dual Tone"
+      ]
+    },
+    {
+      "title": "Pillion Backrest",
+      "description": "Cushions your everyday ride, everywhere you go",
+      "group": "Comfort",
+      "variants": [
+        "Dual Tone"
+      ]
+    }
+  ],
+  "thirdParty": [
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "53.84 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikewale.com/tvs-bikes/jupiter/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "61.2 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikedekho.com/tvs/jupiter",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "49 kmpl",
+      "basis": "owner-reported",
+      "source": "https://www.bikewale.com/tvs-bikes/jupiter/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Top speed",
+      "value": "82 kmph",
+      "basis": "claimed",
+      "source": "https://www.bikewale.com/tvs-bikes/jupiter/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/jupiter"
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/jupiter/price-in-bangalore"
+  ],
+  "notes": [
+    "Mileage figure",
+    "Top speed and acceleration",
+    "Tagline",
+    "Spec rows are copied from each variant page; Drum shows kerb weight 106 Kg and the others 105 Kg as printed"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/tvs-jupiter/jupiter-drum",
+    "https://www.tvsmotor.com/tvs-jupiter/jupiter-drum-alloy",
+    "https://www.tvsmotor.com/tvs-jupiter/jupiter-drum-smartxonnect",
+    "https://www.tvsmotor.com/tvs-jupiter/jupiter-disc-smartxonnect",
+    "https://www.tvsmotor.com/tvs-jupiter/jupiter-dual-tone"
+  ]
+}

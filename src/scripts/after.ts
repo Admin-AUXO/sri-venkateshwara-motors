@@ -1,4 +1,6 @@
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { calm } from './motion';
+import { fillWa, waUrl } from '../lib/wa';
+
 const wide = window.matchMedia('(min-width: 64rem)');
 
 document.querySelectorAll<HTMLElement>('[data-stages]').forEach((root) => {
@@ -13,8 +15,8 @@ document.querySelectorAll<HTMLElement>('[data-stages]').forEach((root) => {
       const was = li.classList.contains('is-open');
       btn.setAttribute('aria-expanded', String(on));
       li.classList.toggle('is-open', on);
-      panel.hidden = !on;
-      if (on && !was && !reduce) {
+      panel.toggleAttribute('data-off', !on);
+      if (on && !was && !calm) {
         panel.classList.remove('swap');
         void panel.offsetWidth;
         panel.classList.add('swap');
@@ -42,26 +44,20 @@ document.querySelectorAll<HTMLElement>('[data-stages]').forEach((root) => {
   });
 });
 
-document.querySelectorAll<HTMLElement>('[data-tools]').forEach((root) => {
-  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-view-btn]')];
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () =>
-      tabs.forEach((t) => {
-        const on = t === tab;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        if (on) root.dataset.view = t.dataset.viewBtn;
-      })
-    );
-    tab.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-      n.click();
-      n.focus();
-      e.preventDefault();
-    });
-  });
-});
+const stacked = window.matchMedia('(max-width: 55.99rem)');
+const tools = document.querySelector<HTMLElement>('[data-tools]');
+const panels = [...document.querySelectorAll<HTMLElement>('.stage-panel')];
+const docsBox = document.getElementById('docs-panel');
+const dayBox = document.getElementById('day-panel');
+const place = () => {
+  if (!tools || !docsBox || !dayBox || panels.length < 4) return;
+  if (stacked.matches) {
+    panels[2].append(docsBox);
+    panels[3].append(dayBox);
+  } else tools.append(docsBox, dayBox);
+};
+place();
+stacked.addEventListener('change', place);
 
 document.querySelectorAll<HTMLElement>('[data-delivery]').forEach((root) => {
   const cta = root.querySelector<HTMLAnchorElement>('[data-delivery-cta]');
@@ -72,12 +68,51 @@ document.querySelectorAll<HTMLElement>('[data-delivery]').forEach((root) => {
       if (cta && input.dataset.href) cta.href = input.dataset.href;
       if (say && input.dataset.line) {
         say.textContent = input.dataset.line;
-        if (!reduce) {
+        if (!calm) {
           say.classList.remove('swap');
           void say.offsetWidth;
           say.classList.add('swap');
         }
       }
     });
+  });
+});
+
+document.querySelectorAll<HTMLElement>('[data-papers]').forEach((root) => {
+  const panels = [...root.querySelectorAll<HTMLElement>('[data-papers-panel]')];
+  root.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((input) => {
+    input.addEventListener('change', () => {
+      if (!input.checked) return;
+      panels.forEach((p) => p.toggleAttribute('data-off', p.dataset.papersPanel !== input.value));
+    });
+  });
+});
+
+document.querySelectorAll<HTMLElement>('[data-exchange]').forEach((root) => {
+  const tpl = root.dataset.tpl ?? '';
+  const num = root.dataset.wa ?? '';
+  const cta = root.querySelector<HTMLAnchorElement>('[data-xch-cta]');
+  const say = root.querySelector<HTMLElement>('[data-xch-say]');
+  const fields = [...root.querySelectorAll<HTMLInputElement>('[data-xf]')];
+  const update = () => {
+    const v: Record<string, string> = { model: '', year: '', km: '', loan: '' };
+    fields.forEach((f) => {
+      const k = f.dataset.xf!;
+      if (f.type === 'radio') {
+        if (f.checked) v[k] = f.value;
+      } else v[k] = f.value.trim();
+    });
+    const text = fillWa(tpl, v);
+    if (say) say.textContent = text;
+    if (cta) cta.href = waUrl(num, text);
+  };
+  fields.forEach((f) => f.addEventListener('input', update));
+  fields.forEach((f) => f.addEventListener('change', update));
+});
+
+document.querySelectorAll<HTMLAnchorElement>('a[href="#papers"]').forEach((a) => {
+  a.addEventListener('click', () => {
+    const step = document.getElementById('stage-b-2');
+    if (stacked.matches && step?.getAttribute('aria-expanded') === 'false') step.click();
   });
 });

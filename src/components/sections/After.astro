@@ -2,11 +2,12 @@
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { copy, type Lang } from '../../data/i18n';
-import { waHref } from '../../data/site';
+import { site, waHref } from '../../data/site';
 import { waText } from '../../data/wa';
 import { goodDay } from '../../data/stories';
 import { afterCopy } from '../../data/copy-after';
 import { photo } from '../../lib/photos';
+import Ph from '../Ph.astro';
 const festive = photo('delivery');
 import '../../styles/sections/after.css';
 
@@ -25,6 +26,8 @@ const withChoice = (choice: string) => {
   lines[2] = `${lines[2]} ${choice}`;
   return lines.join('\n');
 };
+const blankEx = wt.exchange.replace(/\{\w+\}/g, '');
+const papersHref =(who: string) => waHref(wt.papers.replace('{who}', who));
 const choices = gd.festivals.map((label) => ({ label, href: waHref(withChoice(label)), line: withChoice(label).split('\n')[2] }));
 ---
 <section id="after" class="band-night after py-[var(--space-section)]" aria-labelledby="after-title">
@@ -72,13 +75,8 @@ const choices = gd.festivals.map((label) => ({ label, href: waHref(withChoice(la
       </ol>
     </div>
 
-    <div class="tools" data-tools data-view="docs">
-      <div class="tabs" role="tablist">
-        <button type="button" role="tab" class="tab" id="tab-docs" aria-selected="true" aria-controls="docs-panel" data-view-btn="docs">{ac.tabDocs}</button>
-        <button type="button" role="tab" class="tab" id="tab-day" aria-selected="false" aria-controls="day-panel" data-view-btn="day" tabindex="-1">{ac.tabDay}</button>
-      </div>
-
-      <div class="docs" id="docs-panel" role="tabpanel" aria-labelledby="tab-docs">
+    <div class="tools" data-tools>
+      <div class="docs" id="docs-panel">
         <h3 class="docs-h">{ac.docsTitle}</h3>
         <ul class="docs-list">
           {ac.docs.map((d) => (
@@ -91,12 +89,34 @@ const choices = gd.festivals.map((label) => ({ label, href: waHref(withChoice(la
             </li>
           ))}
         </ul>
+        <div class="papers" id="papers" data-papers>
+          <h3 class="papers-h">{ac.papers.title}</h3>
+          <fieldset class="choices">
+            <legend class="choices-l">{ac.papers.legend}</legend>
+            <div class="choices-row papers-row">
+              {ac.papers.types.map((p, i) => (
+                <label class="choice">
+                  <input type="radio" name="papers-type" value={p.id} checked={i === 0} />
+                  <span>{p.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="papers-stack">
+            {ac.papers.types.map((p, i) => (
+              <div class="papers-panel" data-papers-panel={p.id} data-off={i === 0 ? undefined : ''}>
+                <ul class="papers-list">
+                  {p.items.map((it) => <li>{it}</li>)}
+                </ul>
+                <a class="link-arrow" href={papersHref(p.who)} target="_blank" rel="noopener"><Icon name="chat" />{ac.papers.send}</a>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
-      <div class="plan" id="day-panel" role="tabpanel" aria-labelledby="tab-day" data-delivery>
-        <div class="plan-photo">
-          <Image src={festive} alt={gd.photo} widths={[400, 640]} sizes="(min-width: 896px) 40vw, 100vw" loading="lazy" quality={65} />
-        </div>
+      <div class="plan" id="day-panel" data-delivery>
+        {festive ? <div class="plan-photo"><Image src={festive} alt={gd.photo} widths={[400, 640]} sizes="(min-width: 896px) 40vw, 100vw" loading="lazy" quality={65} /></div> : <div class="plan-photo plan-fill"><Ph /></div>}
         <div class="plan-body">
           <h3 class="plan-h display">{gd.title}</h3>
           <p class="plan-p">{gd.body}</p>
@@ -115,6 +135,37 @@ const choices = gd.festivals.map((label) => ({ label, href: waHref(withChoice(la
           <a href={choices[0].href} data-delivery-cta class="btn btn-primary plan-cta" target="_blank" rel="noopener"><Icon name="chat" />{gd.cta}</a>
         </div>
       </div>
+    </div>
+
+    <div class="xch" id="exchange" data-exchange data-tpl={wt.exchange} data-wa={site.whatsapp}>
+      <div class="xch-main">
+        <h3 class="xch-h display">{ac.exchange.title}</h3>
+        <p class="xch-lede">{ac.exchange.lede}</p>
+        <p class="xch-ct">{ac.exchange.checkTitle}</p>
+        <ul class="xch-list">
+          {ac.exchange.check.map((it) => <li>{it}</li>)}
+        </ul>
+      </div>
+      <details class="xch-more">
+      <summary class="btn btn-line">{ac.exchange.fieldsTitle}</summary>
+      <div class="xch-form">
+        <p class="xch-ct">{ac.exchange.fieldsTitle}</p>
+        <label class="xf"><span>{ac.exchange.model}</span><input type="text" name="model" autocomplete="off" placeholder={ac.exchange.modelPh} data-xf="model" /></label>
+        <div class="xf-pair">
+          <label class="xf"><span>{ac.exchange.year}</span><input type="text" inputmode="numeric" maxlength="4" name="year" autocomplete="off" placeholder="2018" data-xf="year" /></label>
+          <label class="xf"><span>{ac.exchange.km}</span><input type="text" inputmode="numeric" name="km" autocomplete="off" placeholder="24000" data-xf="km" /></label>
+        </div>
+        <fieldset class="choices">
+          <legend class="choices-l">{ac.exchange.loan}</legend>
+          <div class="choices-row xch-loan">
+            <label class="choice"><input type="radio" name="xch-loan" value={ac.exchange.yes} data-xf="loan" /><span>{ac.exchange.yes}</span></label>
+            <label class="choice"><input type="radio" name="xch-loan" value={ac.exchange.no} data-xf="loan" /><span>{ac.exchange.no}</span></label>
+          </div>
+        </fieldset>
+        <p class="plan-say"><span>{ac.exchange.sends}</span> <q class="xch-say" data-xch-say>{blankEx}</q></p>
+        <a href={waHref(blankEx)} data-xch-cta class="btn btn-primary plan-cta" target="_blank" rel="noopener"><Icon name="chat" />{ac.exchange.cta}</a>
+      </div>
+      </details>
     </div>
   </div>
 </section>

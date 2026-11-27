@@ -1,0 +1,360 @@
+{
+  "id": "raider-125",
+  "name": "TVS Raider 125",
+  "segment": "motorcycle",
+  "official": "https://www.tvsmotor.com/tvs-raider",
+  "tagline": "Go wicked with distinct sporty styling, best in class performance and high-tech advanced features",
+  "highlights": {
+    "Displacement": "124.8 cc",
+    "Max power": "8.37kW @ 7500 rpm",
+    "Max torque": "11.2Nm @ 6000 rpm; 11.75Nm @ 6000 rpm (iGO Assist)",
+    "0-60 km/h": "5.8 sec (iGO Assist)",
+    "Fuel tank": "10 litres",
+    "Gears": "5 speed"
+  },
+  "variants": [
+    {
+      "name": "Drum",
+      "priceBengaluru": 88550,
+      "priceDelhi": 84990
+    },
+    {
+      "name": "Single Seat",
+      "priceBengaluru": 92150,
+      "priceDelhi": 90800
+    },
+    {
+      "name": "iGO",
+      "priceBengaluru": 95050,
+      "priceDelhi": 95350
+    },
+    {
+      "name": "Split Seat",
+      "priceBengaluru": 95050,
+      "priceDelhi": 95350
+    },
+    {
+      "name": "SSE",
+      "priceBengaluru": 96950,
+      "priceDelhi": 97250
+    },
+    {
+      "name": "SXC DD",
+      "priceBengaluru": 98500,
+      "priceDelhi": 101050
+    },
+    {
+      "name": "TFT DD",
+      "priceBengaluru": 102000,
+      "priceDelhi": 103900
+    }
+  ],
+  "colours": [
+    {
+      "name": "Nitro Green",
+      "image": "tft-dd-nitro-green.webp",
+      "variants": [
+        "TFT DD",
+        "SXC DD"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Striking Red",
+      "image": "tft-dd-striking-red.webp",
+      "variants": [
+        "TFT DD",
+        "SXC DD",
+        "Split Seat",
+        "Single Seat",
+        "Drum"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Metallic Blue",
+      "image": "tft-dd-metallic-blue.webp",
+      "variants": [
+        "TFT DD",
+        "SXC DD"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Doomsday",
+      "image": "sse-doomsday.webp",
+      "variants": [
+        "SSE"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Deadpool",
+      "image": "sse-deadpool.webp",
+      "variants": [
+        "SSE"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Wolverine",
+      "image": "sse-wolverine.webp",
+      "variants": [
+        "SSE"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Black Panther",
+      "image": "sse-black-panther.webp",
+      "variants": [
+        "SSE"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Iron Man",
+      "image": "sse-iron-man.webp",
+      "variants": [
+        "SSE"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Nardo Grey",
+      "image": "igo-nardo-grey.webp",
+      "variants": [
+        "iGO"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Wicked Black",
+      "image": "igo-wicked-black.webp",
+      "variants": [
+        "iGO",
+        "Split Seat",
+        "Single Seat",
+        "Drum"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Blazing Blue",
+      "image": "split-seat-blazing-blue.webp",
+      "variants": [
+        "Split Seat"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Mercury Grey",
+      "image": "single-seat-mercury-grey.webp",
+      "variants": [
+        "Single Seat",
+        "Drum"
+      ],
+      "kind": "bike"
+    }
+  ],
+  "specs": {
+    "Engine": {
+      "Bore X Stroke": "53.5 x 55.5 mm",
+      "Piston displacement": "124.8 cc",
+      "Type": "Air & Oil cooled single cylinder, SI",
+      "No. of valves": "3",
+      "Max power": "8.37kW @ 7500 rpm",
+      "Max torque": "11.2Nm @ 6000 rpm / 11.75Nm @ 6000 rpm (iGO Assist)",
+      "No of gears": "5 speed",
+      "Pattern": "1-N-2-3-4-5"
+    },
+    "Chassis": {
+      "Overall length, mm": "2070",
+      "Overall height, mm": "1028",
+      "Overall width, mm": "785",
+      "Wheel base, mm": "1326",
+      "Ground clearance, mm": "180 (unladen)",
+      "Kerb weight": "123 KG (SSE , iGO, Split Seat) / 124 KG (Single Seat , Drum) / 127 KG (TFT DD , SXC DD)"
+    },
+    "Suspension": {
+      "Front, type": "Telescopic",
+      "Rear, type": "Monoshock, 5 step adj, Gas charged"
+    },
+    "Tyre": {
+      "Front Tyre": "90/90-17 Tubeless,49 P (TFT DD and SXC DD) / 80/100- 17 Tubeless , 46 P",
+      "Rear Tyre": "120/70-17 Tubeless, 57 P (TFT DD and SXC DD) / 100/90-17 Tubeless, 55 P"
+    },
+    "Brakes": {
+      "Front Drum, mm": "Disc - 240 with ABS (TFT DD and SXC DD) / Disc - 240 (SSE, iGO, Split Seat and Single Seat) / Drum - 130",
+      "Rear Drum, mm": "Disc - 240 (TFT DD and SXC DD) / Drum - 130 Synchro SBT"
+    },
+    "Electricals": {
+      "Tail lamp": "LED",
+      "Headlamp": "LED",
+      "Battery type & Spec": "MF battery, 12V 5 Ah (iGO Assist)",
+      "Fast Charger": "USB-C (27 W)"
+    },
+    "Fuel": {
+      "Fuel tank, litre": "10",
+      "Engine oil grade": "TVS TRU4, 4T oil (10W30)",
+      "Engine oil quantity, ml": "1000"
+    }
+  },
+  "features": [
+    {
+      "title": "Design",
+      "description": "Sporty naked street design",
+      "group": "Style"
+    },
+    {
+      "title": "Headlamp",
+      "description": "Animalistic LED headlamp",
+      "group": "Style"
+    },
+    {
+      "title": "Sporty fuel tank",
+      "description": "Muscular fuel tank with a sporty vibe",
+      "group": "Style"
+    },
+    {
+      "title": "Display",
+      "description": "TFT display with 99+ connected features (TFT DD); reverse LCD / multicolour LCD digital display with 85+ connected features on other variants",
+      "group": "Technology"
+    },
+    {
+      "title": "Call management",
+      "description": "On-the-go call management and single touch button operation",
+      "group": "Technology"
+    },
+    {
+      "title": "Voice Assist",
+      "description": "In-built voice assist for navigation and a host of functions",
+      "group": "Technology"
+    },
+    {
+      "title": "Navigation (SmartXonnect)",
+      "description": "Real-time turn-by-turn navigation directly on your display",
+      "group": "Technology"
+    },
+    {
+      "title": "Notification (SmartXonnect)",
+      "description": null,
+      "group": "Technology"
+    },
+    {
+      "title": "Low fuel alert (SmartXonnect)",
+      "description": null,
+      "group": "Technology"
+    },
+    {
+      "title": "Glide Through Traffic (GTT)",
+      "description": "Segment first GTT for effortless slow speed riding in traffic",
+      "group": "Comfort"
+    },
+    {
+      "title": "Suspension",
+      "description": "5 step adjustable mono-shock suspension",
+      "group": "Comfort"
+    },
+    {
+      "title": "Silent start",
+      "description": "ISG silent start",
+      "group": "Comfort"
+    },
+    {
+      "title": "Engine",
+      "description": "3-Valve 125cc engine with air and oil cooling",
+      "group": "Performance"
+    },
+    {
+      "title": "Acceleration",
+      "description": "0-60 km/h in 5.8 seconds",
+      "group": "Performance"
+    },
+    {
+      "title": "Riding Modes",
+      "description": "Boost: best in class acceleration on demand. Power: faster acceleration, higher top speed. Eco: high mileage, optimum power",
+      "group": "Performance"
+    },
+    {
+      "title": "Dual Disc Brakes with ABS and Traction Control",
+      "description": "First in segment dual disc brakes with ABS and traction control (TFT DD, SXC DD)",
+      "group": "Safety"
+    },
+    {
+      "title": "Follow me Headlamp",
+      "description": "First in segment - lights your path even after the bike is switched off",
+      "group": "Safety"
+    },
+    {
+      "title": "Engine cut off",
+      "description": "Side stand indicator with engine cut-off",
+      "group": "Safety"
+    },
+    {
+      "title": "Disc brake with SBT",
+      "description": "Synchronised braking technology for better control and shorter braking distance (other variants)",
+      "group": "Safety"
+    },
+    {
+      "title": "Rotopetal disc",
+      "description": "240mm roto petal disc brakes",
+      "group": "Safety"
+    }
+  ],
+  "thirdParty": [
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "56.7 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikewale.com/tvs-bikes/raider-125/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "71.94 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikedekho.com/tvs/raider",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "56 kmpl",
+      "basis": "owner-reported",
+      "source": "https://www.bikewale.com/tvs-bikes/raider-125/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Top speed",
+      "value": "99 kmph",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/raider-125/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Top speed",
+      "value": "95 kmph",
+      "basis": "claimed",
+      "source": "https://www.bikedekho.com/tvs/raider",
+      "confirmedBy": null
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/raider/price-in-bangalore"
+  ],
+  "notes": [
+    "Top speed and mileage (not printed)",
+    "Colour page prose lists Fiery Yellow, Blazing Blue, Striking Red, Wicked Black for the Disc option, which differs from the swatches shown; swatches used"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/tvs-raider",
+    "https://www.tvsmotor.com/tvs-raider/specifications",
+    "https://www.tvsmotor.com/tvs-raider/price-in-delhi",
+    "https://www.tvsmotor.com/tvs-raider/colours"
+  ]
+}

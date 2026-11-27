@@ -1,0 +1,281 @@
+{
+  "id": "x",
+  "name": "TVS X",
+  "segment": "electric",
+  "official": "https://www.tvsmotor.com/electric-scooters/tvs-x",
+  "tagline": "Electric goes THRILLECTRIC. TVS X has arrived. Born Of Thrill",
+  "highlights": {
+    "Range (IDC)": "159 km",
+    "Real world range": "118+/-5 km in standard riding conditions",
+    "Top speed": "110 kmph",
+    "Peak power": "11.7 kW",
+    "Acceleration 0-40 kmph": "2.5 sec",
+    "Battery pack energy": "4.43 kWh",
+    "Charging 0-80%": "3 hours 30 minutes with portable 950 W charger",
+    "Display": "10.2 inch tiltable TFT Panoramic"
+  },
+  "variants": [
+    {
+      "name": "TVS X",
+      "priceBengaluru": 266141,
+      "priceDelhi": 266141
+    }
+  ],
+  "colours": [
+    {
+      "name": "Hellkat Red",
+      "image": "hellkat-red.webp",
+      "variants": [],
+      "kind": "bike"
+    }
+  ],
+  "specs": {
+    "Performance": {
+      "Range (IDC)": "159 km",
+      "Real world range": "118+/-5 km (standard conditions: solo rider 70-80 kg, Xtealth mode, flat city roads, recommended tyre pressure 24 PSI front and 32 PSI rear)",
+      "Top speed": "110 kmph",
+      "Peak power": "11.7 kW",
+      "Acceleration 0-40 kmph": "2.5 sec",
+      "Motor": "PMSM MOTOR",
+      "Riding modes": "Xtealth, Xtride, Xonic",
+      "Regen": "Selectable Regen",
+      "Hill hold": "Smart Hill Hold Control"
+    },
+    "Battery & charging": {
+      "Battery pack energy": "4.43 kWh",
+      "Current": "300 A current for instant torque delivery",
+      "Charger": "Portable 950 W charger",
+      "Charging 0-80%": "3 hours 30 minutes (standard conditions)",
+      "Battery chemistry": "Lithium-ion with NMC (FAQ page)",
+      "Battery safety": "Aluminium casing; BMS certified as per AIS156 P2 (FAQ page)"
+    },
+    "Chassis & suspension": {
+      "Platform": "Xleton TM vehicle platform",
+      "Frame": "High Strength Aluminium Alloy Frame (aluminium exposed frame)",
+      "Rear suspension": "Offset rear mono-shock geometry"
+    },
+    "Electricals": {
+      "Headlamp": "LED headlamps with lean-activated bend lamps, Razor Pulse Headlamps",
+      "Display": "10.2 inch Panoramic TFT display, tiltable",
+      "Connectivity": "Android Auto, Smartphone, Smartwatch and Helmet connectivity"
+    }
+  },
+  "features": [
+    {
+      "title": "Lean, Mean, Clean Design",
+      "description": "Built on the all-new TVS Xleton TM platform, the aluminium exposed frame provides superior control, durability and performance.",
+      "group": "Style"
+    },
+    {
+      "title": "Illuminate with Thrill",
+      "description": "Cutting-edge LED headlamps and lean-activated bend lamps deliver thrilling, adaptive illumination.",
+      "group": "Safety"
+    },
+    {
+      "title": "More Thrills Per Inch",
+      "description": "The most expansive tiltable 10.2 inch TFT Panoramic display with captivating segment-first features.",
+      "group": "Technology"
+    },
+    {
+      "title": "Perfect Balance of Thrill",
+      "description": "Meticulously designed powertrain with offset rear mono-shock geometry for perfect balance.",
+      "group": "Performance"
+    },
+    {
+      "title": "License to Thrill",
+      "description": "The aerodynamic and clean design with flowing lines and elegant curves that bring the rider in harmony with the machine.",
+      "group": "Style"
+    },
+    {
+      "title": "Seize your Thrill",
+      "description": "A segment-first regen selection choice to suit every riding behavior.",
+      "group": "Performance"
+    },
+    {
+      "title": "Effortless Thrill",
+      "description": "Experience effortless vehicle control with Smart Hill Hold technology.",
+      "group": "Convenience"
+    },
+    {
+      "title": "In Sync with your Crew",
+      "description": "Enhanced vehicle experience with personalized profiles.",
+      "group": "Technology"
+    },
+    {
+      "title": "Three modes of thrill",
+      "description": "Xtealth for your daily commute, Xtride to feel that adrenaline, Xonic to max out the thrill.",
+      "group": "Performance"
+    },
+    {
+      "title": "Tailor your Thrill",
+      "description": "Custom home screens, wallpapers, themes, and profiles.",
+      "group": "Technology"
+    },
+    {
+      "title": "Own every Route",
+      "description": "Intuitive navigation system with full map view, weather, EV routing, share ride status, receive link function, and more.",
+      "group": "Technology"
+    },
+    {
+      "title": "Do more with Thrill",
+      "description": "On-board voice assistant, Alexa integration and keyless action.",
+      "group": "Convenience"
+    },
+    {
+      "title": "TVS Smart Shield",
+      "description": "Latest safety features such as theft alert, crash/fall alert, auto lock, SOS, geofencing and tow and theft alert.",
+      "group": "Safety"
+    },
+    {
+      "title": "Infotainment System",
+      "description": "10.2 inch Panoramic TFT Display to watch videos and play games.",
+      "group": "Technology"
+    },
+    {
+      "title": "Universal Connectivity",
+      "description": "Connect with your smartphone, smartwatch and helmet. Share digital keys.",
+      "group": "Technology"
+    },
+    {
+      "title": "India’s 1st two wheeler with Android Auto",
+      "description": "GuideX: context aware information in real time, smart tiles with action prompts, EV specific routing algorithms.",
+      "group": "Technology"
+    },
+    {
+      "title": "Ram-air Cooled Motor",
+      "description": "Aerodynamic profile with class leading CdA.",
+      "group": "Performance"
+    },
+    {
+      "title": "Advanced Lighting System",
+      "description": "Customisable lighting signatures and complimenting sound profile.",
+      "group": "Style"
+    },
+    {
+      "title": "Recharge on the go",
+      "description": "Portable 950 W charger charges TVS X from 0-80% in 3 hours 30 minutes.",
+      "group": "Convenience"
+    }
+  ],
+  "thirdParty": [
+    {
+      "variant": null,
+      "label": "Kerb weight",
+      "value": "137 Kg",
+      "basis": "unspecified",
+      "source": "https://www.zigwheels.com/tvs-bikes/x-electric-scooter/specifications/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/x-electric-scooter/specifications"
+    },
+    {
+      "variant": null,
+      "label": "Seat height",
+      "value": "770 mm",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/x/",
+      "confirmedBy": "https://www.zigwheels.com/tvs-bikes/x-electric-scooter/specifications/"
+    },
+    {
+      "variant": null,
+      "label": "Ground clearance",
+      "value": "175 mm",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/x/",
+      "confirmedBy": "https://www.zigwheels.com/tvs-bikes/x-electric-scooter/specifications/"
+    },
+    {
+      "variant": null,
+      "label": "Wheelbase",
+      "value": "1285 mm",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/x/",
+      "confirmedBy": "https://www.zigwheels.com/tvs-bikes/x-electric-scooter/specifications/"
+    },
+    {
+      "variant": null,
+      "label": "Dimensions (L x W x H)",
+      "value": "1793*809*1149 mm3",
+      "basis": "unspecified",
+      "source": "https://www.zigwheels.com/tvs-bikes/x-electric-scooter/specifications/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/x-electric-scooter/specifications"
+    },
+    {
+      "variant": null,
+      "label": "Front tyre",
+      "value": "100/80-12",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/x/",
+      "confirmedBy": "https://www.zigwheels.com/tvs-bikes/x-electric-scooter/specifications/"
+    },
+    {
+      "variant": null,
+      "label": "Rear tyre",
+      "value": "110/80-12",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/x/",
+      "confirmedBy": "https://www.zigwheels.com/tvs-bikes/x-electric-scooter/specifications/"
+    },
+    {
+      "variant": null,
+      "label": "Front brake",
+      "value": "Disc (220 mm)",
+      "basis": "unspecified",
+      "source": "https://www.zigwheels.com/tvs-bikes/x-electric-scooter/specifications/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/x-electric-scooter/specifications"
+    },
+    {
+      "variant": null,
+      "label": "Rear brake",
+      "value": "Disc (195 mm)",
+      "basis": "unspecified",
+      "source": "https://www.zigwheels.com/tvs-bikes/x-electric-scooter/specifications/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/x-electric-scooter/specifications"
+    },
+    {
+      "variant": null,
+      "label": "Front suspension",
+      "value": "Telescopic hydraulic type",
+      "basis": "unspecified",
+      "source": "https://www.zigwheels.com/tvs-bikes/x-electric-scooter/specifications/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/x-electric-scooter/specifications"
+    },
+    {
+      "variant": null,
+      "label": "Rear suspension",
+      "value": "Mono shock absorber",
+      "basis": "unspecified",
+      "source": "https://www.zigwheels.com/tvs-bikes/x-electric-scooter/specifications/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/x-electric-scooter/specifications"
+    },
+    {
+      "variant": null,
+      "label": "Range",
+      "value": "140 km",
+      "basis": "claimed",
+      "source": "https://www.bikewale.com/tvs-bikes/x/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "User-reported range",
+      "value": "72 km per charge",
+      "basis": "owner-reported",
+      "source": "https://www.zigwheels.com/tvs-bikes/x-electric-scooter/specifications/",
+      "confirmedBy": null
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/x-electric-scooter/price-in-bangalore"
+  ],
+  "notes": [
+    "Weight, dimensions, wheelbase, ground clearance, seat height, tyre sizes, brake specs and suspension travel are not published in the visible text of the main, design, performance, connected-technology or FAQ pages. Checked on 27 Nov 2026: /tvs-x, /tvs-x/design, /tvs-x/performance, /tvs-x/connected-technology, /tvs-x/faq. There is no specification tab, compare table or brochure link for TVS X.",
+    "The hidden page structured data lists older figures (Kerb Weight 105.2 kg, Seat Height 780 mm, Front Brake Disc, Rear Brake Drum, Top Speed 105 Kmph, 140 Km/charge owner-reported, charging 3.4 hours, price 249990) that conflict with the visible figures (110 kmph, 159 km IDC, 3 h 30 m), so they were not recorded",
+    "Mileage: only range is printed (159 km IDC, 118+/-5 km real world); no other mileage figure",
+    "Only one colour (Hellkat Red) is offered on the page"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/electric-scooters/tvs-x",
+    "https://www.tvsmotor.com/electric-scooters/tvs-x/design",
+    "https://www.tvsmotor.com/electric-scooters/tvs-x/performance",
+    "https://www.tvsmotor.com/electric-scooters/tvs-x/connected-technology"
+  ]
+}

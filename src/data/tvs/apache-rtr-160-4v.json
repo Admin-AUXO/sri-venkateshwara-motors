@@ -1,0 +1,255 @@
+{
+  "id": "apache-rtr-160-4v",
+  "name": "TVS Apache RTR 160 4V",
+  "segment": "motorcycle",
+  "official": "https://www.tvsmotor.com/tvs-apache/apache-rtr-160-4v",
+  "tagline": "Smarter performance",
+  "highlights": {
+    "Displacement": "159.7 cc",
+    "Max Power": "17.55 PS @ 9250 rpm",
+    "0-60 km/h": "4.8 s"
+  },
+  "variants": [
+    {
+      "name": "RM Disc (Black Edition)",
+      "priceBengaluru": 114690,
+      "priceDelhi": 114690
+    },
+    {
+      "name": "Single Channel ABS",
+      "priceBengaluru": 127190,
+      "priceDelhi": 127690
+    },
+    {
+      "name": "Dual Channel ABS with USD",
+      "priceBengaluru": 133040,
+      "priceDelhi": 133540
+    },
+    {
+      "name": "TFT with Map Mirroring",
+      "priceBengaluru": 141740,
+      "priceDelhi": 142240
+    }
+  ],
+  "colours": [
+    {
+      "name": "Arctic Teal",
+      "image": "arctic-teal.webp",
+      "variants": [
+        "TFT Map"
+      ],
+      "kind": "detail"
+    },
+    {
+      "name": "Racing Red",
+      "image": "racing-red.webp",
+      "variants": [
+        "TFT Map, USD with TFT, Single Channel ABS"
+      ],
+      "kind": "detail"
+    },
+    {
+      "name": "Marine Blue",
+      "image": "marine-blue.webp",
+      "variants": [
+        "TFT Map, USD with TFT"
+      ],
+      "kind": "detail"
+    },
+    {
+      "name": "Matte Black",
+      "image": "matte-black.webp",
+      "variants": [],
+      "kind": "detail"
+    },
+    {
+      "name": "Granite Grey",
+      "image": "granite-grey.webp",
+      "variants": [
+        "Dual Channel ABS with USD"
+      ],
+      "kind": "detail"
+    },
+    {
+      "name": "Pearl White",
+      "image": "pearl-white.webp",
+      "variants": [
+        "Dual Channel ABS with USD"
+      ],
+      "kind": "detail"
+    }
+  ],
+  "specs": {
+    "Engine & performance": {
+      "Type": "SI, 4 stroke, Oil cooled, SOHC, Fuel Injection",
+      "Engine Capacity": "159.7 cm3",
+      "Maximum Power": "Sport: 12.91 kW (17.55 PS) @ 9250 rpm Urban / Rain: 11.50 kW (15.64 PS) @ 8650 rpm",
+      "Maximum Torque": "Sport: 14.73 Nm @ 7500 rpm Urban / Rain: 14.14 Nm @ 7250 rpm",
+      "Fuel supply system": "Fuel Injection: Bosch- Closed loop",
+      "Valve per cylinder": "4 Valves",
+      "Ignition": "Electric start",
+      "Cooling system": "Oil cooled with Ram Air Assist",
+      "Muffler": "Bullpup exhaust design",
+      "Gear Box": "5 speed gear box",
+      "Max speed": "Sport : 114 km/h. Urban/ Rain : 103 km/h"
+    },
+    "Chassis, suspension & electrical": {
+      "Frame": "Double cradle Split Synchro Stiff Frame",
+      "Front Suspension": "Telescopic Fork (Single Channel ABS Variant) ; 37mm Upside Down Suspension(Dual Channel ABS with USD variant, TFT variant and TFT Map variant)",
+      "Rear Suspension": "Mono Shock",
+      "Battery": "12V, 6Ah MF",
+      "Headlamp": "Class-D Projector Headlamp with Signature DRLs",
+      "TSL and Tail lamp": "LED"
+    },
+    "Wheel, tyre & brake": {
+      "Tyre (front)": "90/90-17 49P Tubeless",
+      "Tyre (rear)": "130/70 R17 M/C 62P Tubeless (Radial tyre)",
+      "ABS": "Dual Channel ABS with RLP (DC ABS with USD variant, TFT variant and TFT Map variant)",
+      "Front (brake)": "270mm dia Petal Disc",
+      "Rear (brake)": "240 mm dia Petal Disc"
+    },
+    "Dimensions, weight & fuel tank capacity": {
+      "Fuel Tank Capacity (Full)": "12 L",
+      "Ground Clearance": "180 mm",
+      "Height": "1050 mm (without Visor); 1111 mm (with Visor)",
+      "Length": "2035 mm",
+      "Width": "819 mm",
+      "Kerb Weight": "143 kg (Single Channel ABS variant), 146 kg (Dual Channel ABS with USD variant, TFT variant and TFT Map variant)",
+      "Saddle Height": "800 mm",
+      "Wheelbase": "1357 mm"
+    }
+  },
+  "features": [
+    {
+      "title": "Advanced 5” TFT Cluster",
+      "description": "All the information you need, right when you need it. The intuitive 5” TFT cluster offers race telemetry, turn-by-turn navigation, ride analytics, and smartphone connectivity, putting control, customization, and clarity at your fingertips — whether on the track or the street. * Only available in USD with TFT variant and TFT Map",
+      "group": "Technology"
+    },
+    {
+      "title": "Google Map Mirroring",
+      "description": "Seamlessly mirror navigation from your smartphone for directions on the go, while keeping essential rider information clearly visible. * Available only on the top variant",
+      "group": "Technology"
+    },
+    {
+      "title": "Adjustable Levers",
+      "description": "Three-step adjustable brake and clutch levers gives precise control and optimal comfort providing effortless adjustability without the use of tools. * Only available in DC ABS with USD variant, TFT variant and TFT Map variant",
+      "group": "Convenience"
+    },
+    {
+      "title": "Race Derived O3C Engine",
+      "description": "The 159.7cc, 4-valve O3C engine delivers 17.55 PS of power, with RT-Fi technology ensuring sharper throttle response, efficient combustion, and consistent performance across conditions.",
+      "group": "Performance"
+    },
+    {
+      "title": "Ride Modes",
+      "description": "Switch between Sport, Urban, and Rain modes at the press of a button. Each mode uniquely primes the engine and ABS response, providing unmatched performance in any race condition.",
+      "group": "Performance"
+    },
+    {
+      "title": "Upside Down Suspension",
+      "description": "The 37 mm Upside Down suspension offers sharper handling in the corners, while providing superior stability in the straights, designed for racers chasing precision. * Only available in DC ABS with USD variant, TFT variant and TFT Map variant",
+      "group": "Performance"
+    },
+    {
+      "title": "Dual Channel ABS With RLP Control",
+      "description": "Developed on the track, the dual-channel ABS lets you brake later, corner sharper, and stop with pinpoint accuracy for total race control. The Rear wheel Lift-off Protection ensures enhanced stability by preventing rear-wheel lift during hard braking. * Only available in DC ABS with USD variant, TFT variant and TFT Map variant",
+      "group": "Safety"
+    },
+    {
+      "title": "Racing Bullpup Exhaust",
+      "description": "The Racing bullpup exhaust reduces weight and delivers the iconic Apache note,a race-bred sound that adds thrills to every ride.",
+      "group": "Performance"
+    },
+    {
+      "title": "Champagne Gold Alloy Wheels",
+      "description": "Make a statement that stands apart. The distinctive Champagne Gold alloy wheels add a touch of exclusivity to the Apache’s iconic presence, making every ride unmistakably special. * Available only on the top variant in Arctic Teal",
+      "group": "Style"
+    },
+    {
+      "title": "Race-Inspired Graphics",
+      "description": "Aggressive race graphics, gold-finished front forks, and coloured alloy wheels amplify its dynamic stance - a bold presence that mirrors the machine’s performance",
+      "group": "Style"
+    },
+    {
+      "title": "Class-D Projector Headlamps",
+      "description": "Engineered for unmatched illumination. The all-new Class-D projector headlamps deliver a wider, brighter beam for superior night visibility. Flanked by signature LED light blades, they don’t just light the streets — they command it.",
+      "group": "Style"
+    },
+    {
+      "title": "LED Turn Signal Lamps",
+      "description": "Sharper, sleeker and clear. The LED turn indicators ensure crystal-clear visibility while perfectly complementing Apache’s aggressive stance.",
+      "group": "Style"
+    },
+    {
+      "title": "Hydroformed Handlebar",
+      "description": "Engineered for precision, the hydroformed handlebar keeps you locked in control. Its race-bred ergonomics cut fatigue and sharpen confidence through every corner.",
+      "group": "Comfort"
+    },
+    {
+      "title": "Double Cradle SynchroStiff Chassis",
+      "description": "Patented double cradle chassis, engineered with Multi-Body Dynamics, boosts stability by 25% setting the benchmark for razor-sharp handling and unmatched riding dynamics.",
+      "group": "Performance"
+    },
+    {
+      "title": "Glide Through Technology",
+      "description": "The Glide Through Technology sets your Apache in motion with a slow clutch release, requiring no throttle input to keep it from stalling. Ideal for heavy traffic conditions.",
+      "group": "Performance"
+    },
+    {
+      "title": "Panic Brake Alert",
+      "description": "Help others stay alert when it matters most. The panic brake alert automatically flashes the rear brake light during sudden braking, warning those behind you adding an extra layer of safety. * Available only on the top variant",
+      "group": "Safety"
+    },
+    {
+      "title": "Type-C Charger",
+      "description": "Keep your essentials powered on the go. The Type-C charging port lets you conveniently charge your devices while you ride, keeping you connected throughout your journey. * Available only on the top variant",
+      "group": "Convenience"
+    },
+    {
+      "title": "Traction Control System",
+      "description": "Unleash performance with precision. The advanced traction control system regulates torque to prevent wheel spin, giving you confidence in every condition. * Only available in USD with TFT variant and TFT Map",
+      "group": "Safety"
+    },
+    {
+      "title": "Raced Tuned Slipper Clutch",
+      "description": "Engineered for precision, it ensures smooth downshifts, prevents rear-wheel hop during aggressive braking, enhances cornering control, and delivers seamless performance, giving riders confidence on the track and streets alike.",
+      "group": "Performance"
+    }
+  ],
+  "thirdParty": [
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "41.4 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikewale.com/tvs-bikes/apache-rtr-160-4v/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "41 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikedekho.com/tvs/apache-rtr-160-4v",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "45 kmpl",
+      "basis": "owner-reported",
+      "source": "https://www.bikewale.com/tvs-bikes/apache-rtr-160-4v/",
+      "confirmedBy": null
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/apache-rtr-160-4v/price-in-bangalore"
+  ],
+  "notes": [
+    "Mileage / fuel economy figure (not printed on the page)",
+    "On-road price depends on city and is not recorded"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/tvs-apache/apache-rtr-160-4v"
+  ]
+}

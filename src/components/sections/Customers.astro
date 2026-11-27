@@ -2,11 +2,11 @@
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import type { Lang } from '../../data/i18n';
-import { site, waHref } from '../../data/site';
+import { waHref } from '../../data/site';
 import { models } from '../../data/models';
 import { customers } from '../../data/customers';
+import { reviews, readReviewsUrl, writeReviewUrl } from '../../data/reviews';
 import { customersCopy } from '../../data/copy-customers';
-import { noindex } from '../../lib/url';
 import '../../styles/sections/customers.css';
 
 interface Props {
@@ -35,36 +35,36 @@ const storyOf = (s: { en?: string; kn?: string; ta?: string } | undefined) => {
 
 const real = customers
   .map((x) => ({ ...x, img: photos[x.photo], modelName: nameOf(x.model), story: storyOf(x.story) }))
-  .filter((x) => x.consent === true && (x.img || noindex));
-const samples = Array.from({ length: 6 }, (_, i) => i);
-const showSamples = real.length === 0 && noindex;
-const visible = real.length > 0 || showSamples;
+  .filter((x) => x.consent === true && x.img);
+const cards = reviews
+  .filter((r) => r.consent === true && r.text)
+  .slice(0, 3)
+  .map((r) => {
+    const t = r.translations?.[lang];
+    const showT = lang !== r.lang && !!t;
+    return {
+      ...r,
+      shown: showT ? t! : r.text,
+      shownLang: showT ? lang : r.lang,
+      translated: showT,
+      via: { google: c.viaGoogle, whatsapp: c.viaWhatsapp, 'in-person': c.viaPerson }[r.source],
+      model: r.model ? nameOf(r.model) : undefined,
+      staff: r.staffNamed?.consent === true ? r.staffNamed.name : undefined
+    };
+  });
 const LIMIT = 4;
-const canExpand = !showSamples && real.length > LIMIT;
+const canExpand = real.length > LIMIT;
 const href = waHref(c.wa);
 ---
-{visible && (
-  <section id="customers" class="band-white cu py-[var(--space-section)]" aria-labelledby="cu-title">
+<section id="customers" class="band-white cu py-[var(--space-section)]" aria-labelledby="cu-title">
     <div class="wrap">
       <div class="cu-head">
         <h2 id="cu-title" class="display h-col">{c.title}</h2>
-        <p class="cu-lede">{c.lede}</p>
+        <p class="cu-lede">{real.length > 0 ? c.lede : c.ledeLinks}</p>
       </div>
 
-      <ul class="cu-rail" data-cu-list tabindex="0" aria-label={c.railLabel}>
-        {showSamples
-          ? samples.map((i) => (
-              <li class={`cu-card cu-sample${i >= LIMIT ? ' cu-extra' : ''}`}>
-                <div class="cu-frame">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3l1.5-2.5h7L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z" /><circle cx="12" cy="13.5" r="3.5" /></svg>
-                  <span class="cu-tag">{c.sample}</span>
-                </div>
-                <div class="cu-cap">
-                  <p class="cu-who">{c.photoLabel}</p>
-                </div>
-              </li>
-            ))
-          : real.map((x, i) => (
+      {real.length > 0 && <ul class="cu-rail" data-cu-list tabindex="0" aria-label={c.railLabel}>
+        {real.map((x, i) => (
               <li class={`cu-card${i >= LIMIT ? ' cu-extra' : ''}`}>
                 <div class="cu-frame">
                   {x.img ? (
@@ -79,18 +79,37 @@ const href = waHref(c.wa);
                   {x.story && <blockquote class="cu-story" lang={x.story.other}>{x.story.text}</blockquote>}
                 </div>
               </li>
-            ))}
-      </ul>
+          ))}
+      </ul>}
+
+      {cards.length > 0 && (
+        <ul class="rv-rail" aria-label={c.reviewsLabel}>
+          {cards.map((r) => (
+            <li class="rv-card">
+              <blockquote class="rv-text" lang={r.shownLang === lang ? undefined : r.shownLang}>{r.shown}</blockquote>
+              <p class="rv-who">{r.name}{r.town ? `, ${r.town}` : ''}</p>
+              <p class="rv-meta">
+                {r.model && <span lang={lang === 'en' ? undefined : 'en'}>TVS {r.model}</span>}
+                <span class="num">{monthOf(r.month)}</span>
+                <span>{r.via}</span>
+                {r.translated && <span>{c.translated}</span>}
+                {r.staff && <span>{c.helped.replace('{name}', r.staff)}</span>}
+              </p>
+              {r.sourceUrl && <a class="link-arrow" href={r.sourceUrl} target="_blank" rel="noopener">{c.seeOnGoogle}</a>}
+            </li>
+          ))}
+        </ul>
+      )}
 
       {canExpand && (
         <button type="button" class="btn btn-line cu-more" data-cu-more aria-expanded="false" data-more={c.more} data-less={c.less}>{c.more}</button>
       )}
 
       <div class="cu-links">
-        <a class="link-arrow" href={site.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" />{c.reviews}</a>
+        <a class="link-arrow" href={readReviewsUrl} target="_blank" rel="noopener"><Icon name="pin" />{c.reviews}</a>
+        <a class="link-arrow" href={writeReviewUrl} target="_blank" rel="noopener"><Icon name="arrow" />{c.write}</a>
         <a class="link-arrow" href={href} target="_blank" rel="noopener"><Icon name="chat" />{c.send}</a>
       </div>
     </div>
   </section>
-)}
 <script src="../../scripts/customers.ts"></script>

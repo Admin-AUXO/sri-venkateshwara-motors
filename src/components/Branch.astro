@@ -6,6 +6,7 @@ import '../styles/sections/visit.css';
 import { Image, getImage } from 'astro:assets';
 import Icon from './Icon.astro';
 import AreaMap from './AreaMap.astro';
+import ShowroomRows from './ShowroomRows.astro';
 import Header from './sections/Header.astro';
 import Footer from './sections/Footer.astro';
 import ActionBar from './sections/ActionBar.astro';
@@ -14,12 +15,14 @@ import { site, waHref, showrooms } from '../data/site';
 import { extra } from '../data/extra';
 import { mapCopy } from '../data/places';
 import { visitCopy, branchPath } from '../data/copy-visit';
-import { weekDays, buildPics, inr } from '../lib/page-helpers';
+import { weekDays, inr } from '../lib/format';
+import { buildPics } from '../lib/images';
 import { models, economyOf } from '../data/models';
 import { chooseCopy } from '../data/copy-choose';
 import { waText } from '../data/wa';
 import { abs, url, noindex } from '../lib/url';
 import { photo } from '../lib/photos';
+import Ph from './Ph.astro';
 const storefront = photo('storefront-day');
 
 interface Props {
@@ -45,8 +48,7 @@ const description = v.branchDesc.replace('{area}', area);
 const canonical = abs(branchPath(lang, id));
 const home = (hash: string) => `${url(here.path)}${hash}`;
 const paths = { en: branchPath('en', id), kn: branchPath('kn', id), ta: branchPath('ta', id) };
-const ogImage = await getImage({ src: storefront, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
-const jpg = await getImage({ src: storefront, width: 1200, format: 'jpg' });
+const ogSrc = storefront ? (await getImage({ src: storefront, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src : url('/brand/og.png');
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'MotorcycleDealer',
@@ -54,7 +56,7 @@ const ld = {
   name: `${site.name}, ${r.area.en}`,
   url: canonical,
   telephone: site.phoneE164,
-  image: new URL(jpg.src, Astro.site).href,
+  image: new URL(ogSrc, Astro.site).href,
   address: { '@type': 'PostalAddress', streetAddress: r.street, addressLocality: site.locality, addressRegion: site.region, postalCode: site.postcode, addressCountry: site.country },
   geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
   hasMap: site.mapsUrl,
@@ -95,12 +97,12 @@ const more = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(ogImage.src, Astro.site).href} />
+    <meta property="og:image" content={new URL(ogSrc, Astro.site).href} />
     <meta property="og:locale" content={here.hreflang.replace('-', '_')} />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     <Analytics />
   </head>
-  <body class="pb-20 md:pb-0" data-showroom={r.id}>
+  <body data-showroom={r.id}>
     <Header lang={lang} />
     <main>
       <section id="visit" class="band-white py-[var(--space-section)]" aria-labelledby="branch-title">
@@ -108,28 +110,14 @@ const more = [
           <a href={home('#visit')} class="link-arrow mb-6">{v.all}</a>
           <div class="b-hero">
             <figure>
-              <Image src={storefront} alt={t.visit.photo} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 55vw, 100vw" loading="eager" quality={70} />
+              {storefront ? <Image src={storefront} alt={t.visit.photo} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 55vw, 100vw" loading="eager" quality={70} /> : <Ph />}
             </figure>
             <div class="v-info !p-0">
               <h1 id="branch-title" class="display h-col">{v.branchLead.replace('{area}', area)}</h1>
               <p data-open class="v-status" hidden></p>
-              <address class="v-address" lang="en">
-                <span>{site.names.en}<br />{r.street}<br />{site.locality}, {site.region} {site.postcode}</span>
-                <button type="button" class="v-copy" data-copy={`${site.names.en}, ${r.street}, ${site.locality}, ${site.region} ${site.postcode}`} data-copied={x.copied}>{x.copy}</button>
-              </address>
-              <div class="v-hours">
-                <ol class="week" aria-label={t.visit.hours}>
-                  {days.map((d) => (
-                    <li data-day={d.n} class:list={['week-day', d.n === 0 && 'is-sun']}>
-                      <span class="block text-[0.875rem] font-semibold">{d.short}</span>
-                      <span class="num mt-1 block text-[0.85rem] text-ink-3">{d.n === 0 ? '9–5' : '9–7'}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <div class="v-actions !grid-cols-1 sm:!grid-cols-3">
+              <ShowroomRows lang={lang} r={r} withName />
+              <div class="v-actions">
                 <a href={r.directionsUrl} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="pin" />{t.directions}</a>
-                <a href={r.tel} class="btn btn-line"><Icon name="phone" />{t.call}</a>
                 <a href={waHref(v.askBranch.replace('{area}', area))} class="btn btn-line" target="_blank" rel="noopener"><Icon name="chat" />{t.whatsapp}</a>
               </div>
             </div>

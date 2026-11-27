@@ -36,6 +36,8 @@ Everything the dealer must confirm, decide or do before the site goes live. Unti
 | Analytics | Umami Cloud free to start, or Plausible (about ₹800/month) for the simplest dashboard |
 | Live hosting | Cloudflare Pages (free); GitHub Pages is for the preview only |
 | Live petrol price | Keep updating `src/data/fuel.json` by hand; automatic daily updates need a price source's written permission |
+| WhatsApp assistant number | A new SIM for the assistant (moving the current number off the WhatsApp Business app deletes its chats); keep the current number for calls (`ops/README.md`) |
+| Cloudflare and Anthropic accounts | In the dealer's name, AUXO added as admin; Anthropic API key with a monthly spend limit |
 | Booking amounts by UPI | Only with the dealer's own UPI ID and their decision |
 
 ## 4. Do (going live)

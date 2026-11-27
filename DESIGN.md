@@ -1,6 +1,6 @@
 ---
 name: Sri Venkateshwara Motors
-description: A premium TVS showroom page for Anekal, in Kannada, Tamil and English, built from real showroom photography, night and paper bands, and one red.
+description: A premium TVS showroom page for Anekal, in Kannada, Tamil and English, built from night and paper bands, the TVS range on a dark stage, and one red.
 colors:
   ink: "#0e1014"
   ink-2: "#474c57"
@@ -15,26 +15,26 @@ colors:
   go: "#34c26b"
 typography:
   display:
-    fontFamily: "Archivo Variable, Noto Sans Kannada Variable, Noto Sans Tamil Variable, system-ui, sans-serif"
+    fontFamily: "Anek Latin Variable, Anek Kannada Variable, Anek Tamil Variable, system-ui, sans-serif"
     fontSize: "clamp(2.1rem, 5.2vw, 4.25rem)"
     fontWeight: 700
     lineHeight: 0.98
     letterSpacing: "-0.035em"
     fontVariation: "'wdth' 118"
   body:
-    fontFamily: "Archivo Variable, Noto Sans Kannada Variable, Noto Sans Tamil Variable, system-ui, sans-serif"
+    fontFamily: "Anek Latin Variable, Anek Kannada Variable, Anek Tamil Variable, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.55
   numeral:
-    fontFamily: "Archivo Variable, system-ui, sans-serif"
+    fontFamily: "Anek Latin Variable, system-ui, sans-serif"
     fontSize: "clamp(2.2rem, 4.4vw, 3.4rem)"
     fontWeight: 600
     lineHeight: 1
     letterSpacing: "-0.02em"
     fontVariation: "'wdth' 112"
   label:
-    fontFamily: "Archivo Variable, system-ui, sans-serif"
+    fontFamily: "Anek Latin Variable, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     letterSpacing: "0.09em"
@@ -42,7 +42,7 @@ rounded:
   base: "4px"
   pill: "999px"
 spacing:
-  section: "clamp(4.5rem, 10vw, 9rem)"
+  section: "clamp(2.5rem, 6vw, 5rem)"
   head: "clamp(2rem, 4vw, 3.5rem)"
   gutter: "clamp(1.25rem, 4vw, 3rem)"
   wrap: "78rem"
@@ -98,16 +98,16 @@ components:
 
 **Creative North Star: "The Showroom Floor at Dusk"**
 
-A premium automotive page that lets the real Anekal showroom and the riders' own lives do the selling. Near-black night bands and paper-white reading bands alternate, switching only at section edges. Everything on them is flat: 4px corners, hairline rules, large tabular numerals, and photographs of the actual floor. One red, TVS red, marks the thing to press and the figure the visitor saves.
+A premium automotive page that lets the real Anekal showroom and the riders' own lives do the selling. Near-black night bands and paper-white reading bands alternate, switching only at section edges. Everything on them is flat: 4px corners, hairline rules, large tabular numerals, and the TVS range set on a dark ring. Real showroom photographs replace the placeholders as the dealer sends them. One red, TVS red, marks the thing to press and the figure the visitor saves.
 
 The page reads as an authorised dealer, never as TVS itself. Kannada and Tamil are first-class: each gets its own face, larger body size and looser leading, not a fallback.
 
 **Key Characteristics:**
 - Two bands, night and paper, never mixed inside a section.
 - One accent, reserved.
-- Expanded Archivo display against normal-width body; big tabular numerals as the data voice.
+- Expanded Anek display against normal-width body; big tabular numerals as the data voice.
 - Flat surfaces, hairlines, 4px corners. No shadows for depth.
-- Real showroom photography; motion that explains change, not decorates it.
+- Placeholders until real showroom photography arrives; motion that explains change, not decorates it.
 
 ## Colors
 
@@ -132,18 +132,18 @@ Cold near-black and warm paper with a single red.
 
 ## Typography
 
-**Display and Body Font:** Archivo Variable, falling back to Noto Sans Kannada Variable, Noto Sans Tamil Variable, then system-ui. Self-hosted through Fontsource.
-**Kannada and Tamil:** Noto Sans Kannada and Noto Sans Tamil Variable at matching weight, served by the same stack.
+**Display and Body Font:** Anek Latin Variable, then Anek Kannada or Anek Tamil Variable on those pages, then system-ui. Self-hosted, with small Indic subsets. Archivo is used only inside the logo lockup.
+**Kannada and Tamil:** Anek Kannada and Anek Tamil at matching weight. Indic headings use width 100, no negative tracking and line-height 1.3.
 
-**Character:** Archivo set expanded (width 118) is loud and automotive; set normal it is plain and readable on a roadside phone. The Indic faces take the same weights so scripts sit evenly beside Latin.
+**Character:** Anek set expanded (width 118) is loud and automotive; set normal it is plain and readable on a roadside phone. The Indic faces take the same weights so scripts sit evenly beside Latin.
 
 ### Hierarchy
-- **Hero name** (700, clamp 2.4rem to 6.5rem, 0.98, width 118; width 100 under 40rem): the business name, always Latin.
+- **Hero headline** (700, clamp 2.4rem to 5.2rem, 0.98, width 118): "Your next TVS, from Anekal" in each language; Kannada and Tamil smaller with line-height 1.3.
 - **Section headline** (700, clamp 2.1rem to 4.25rem, 0.98, tracking -0.035em): one per section.
 - **Title** (600, 1.3rem to 1.65rem): FAQ questions, segment heads, story and result titles.
 - **Body** (400, 1.0625rem, 1.55): reading text. Lede is clamp 1.0625rem to 1.25rem in ink-2 (mist on night), max 36rem.
 - **Numeral** (600, width 112, tabular lining, -0.02em): fact strip, prices, results, saving figure.
-- **Label** (600, 0.75rem, 0.09em, uppercase, ink-3): form legends, table heads, story model names.
+- **Label** (600, 0.8125rem, 0.09em, uppercase, ink-3): form legends, table heads, story model names.
 
 ### Script adjustments
 - Kannada and Tamil body: 1.125rem at 1.7 leading.
@@ -156,7 +156,7 @@ Cold near-black and warm paper with a single red.
 
 ## Layout
 
-One page, sections in a vertical story: hero, fact strip, stories, finder, range, costs, after-sale, visit, FAQ. Content sits in a 78rem wrap with a fluid gutter (1.25rem to 3rem). Sections take a fluid vertical rhythm (4.5rem to 9rem) with a smaller head gap (2rem to 3.5rem) under each headline. Section heads are a two-column pair: headline left, lede right (md and up).
+One page, sections in a vertical story: hero, fact strip, stories, finder, range, costs, after-sale, visit, FAQ. Content sits in a 78rem wrap with a fluid gutter (1.25rem to 3rem). Sections take a fluid vertical rhythm (2.5rem to 5rem) with a smaller head gap (2rem to 3.5rem) under each headline. Section heads are a two-column pair: headline left, lede right (md and up).
 
 The finder is a 22rem question column beside results. The calculators are a 1.35fr to 1fr grid at 64rem and up, with the result card sticky at 5.5rem. The range is a table from md up and stacked rows below. A bottom action bar pads the mobile body. The sticky night header is 4rem high; the language switch (EN, ಕನ್ನಡ, தமிழ்) sits in it.
 
@@ -196,27 +196,37 @@ Panels are white with a hairline. The result card is night, with the saving or E
 Horizontal, snap-scrolling night cards (82vw on phones, 24rem wide), 4:3 media above a label, display line and body, ending in a link-arrow that presets the finder. Real photos fill the frame; vehicle cut-outs sit contained on a dark radial.
 
 ### FAQ
-Numbered accordion: index, question, circular toggle that rotates to an ink fill when open. Question text turns red on hover (drift, see below). Category filter uses pressed tiles.
+Numbered accordion: index, question, circular toggle that rotates to an ink fill when open. Question text underlines on hover where a pointer exists. Category filter uses pressed tiles.
+
+### Menu sheet
+The header menu stays a `details` so it works without script. On phones an open menu is a sheet: a flat night scrim under the header (the action bar stays tappable), page scroll locked, `main` and the footer inert, focus moved into the list and looped through it, Escape closing and returning focus to the button. The link for the section in view carries `aria-current="location"` and a white 3px mark, never red. The header slides away while reading down and returns on scroll up, on any in-page jump and when it takes focus; the 65px action bar stays.
+
+### Disclosure on phones
+FAQ shows five questions and a "Show all" button (all stay visible without script and from 48rem); the exchange form and the EV care block sit behind a disclosure until 48rem; the three first-year cards are a snap rail with a 22 percent peek; photo placeholders in Visit, Delivery and Service use the compact strip (`ph-compact`); the After band keeps one navigation, the six-step accordion, with the papers checklist inside step 3 and the delivery planner inside step 4 below 56rem.
 
 ### Tabs
 Two tabs with a 2px underline for the selected one; arrow keys move between them.
 
 ## Motion
 
-Easing is one curve, cubic-bezier(0.16, 1, 0.3, 1). State changes take 200ms, reveals 380 to 900ms.
-- Hero content rises in staggered by 90ms; the hero photo settles from 1.06 over 2.4s and drifts down with scroll.
-- Sections and story cards reveal with a scroll-driven rise on entry, where supported.
-- Results, EMI and running-cost figures tween over 450ms with ease-out cubic; bars scale from the left; finder results swap with a view transition (260ms); fact strip numbers count up once over 900ms at 60% visibility.
-- FAQ answers rise and open by height where `interpolate-size` is supported.
+Easing is one curve, cubic-bezier(0.16, 1, 0.3, 1). Durations are tokens: `--dur-fast` 120ms (press, hover), `--dur-state` 200ms (toggles, menu, action bar), `--dur-swap` 260ms (image and list swaps), `--dur-block` 300ms (details, tabs, bars), `--dur-enter` 500ms (hero entrance only).
+- Hero content rises in staggered by 60ms. The hero stage rotates five models (Jupiter 110, Raider 125, Apache RTR 160, iQube, XL100) every 4.2s: the next slides in from the side with a fade, the ring's red arc turns 72 degrees, and the active dot fills as a progress bar. It pauses on hover and focus, stops for good once a dot or the art is touched, stops off screen, and does not auto-rotate under reduced motion. Hero images are trimmed and centred by `tools/hero.mjs`.
+- There is no scroll reveal; the page moves in the hero and the chooser only.
+- Results, EMI and running-cost figures tween over 300ms with ease-out cubic (chips and models only; typing in a number field updates at once); bars scale from the left; fact strip numbers count up once over 900ms at 60% visibility.
+- Model and colour changes wait for the new image to decode, then fade in (colours crossfade over a stacked copy); a 2px hairline shows on the stage while a slow image loads.
+- The header slides up out of view while reading down on phones and returns on scroll up, after an in-page jump or on focus; it never moves under reduced motion.
+- The bottom action bar slides away while an in-page primary action (`data-primary-cta`) is at least 60% on screen. On phones a compact live result bar shows over the calculators while the inputs are on screen and the result card is not.
+- FAQ answers and the detail panel's variants and specs open by height where `interpolate-size` is supported.
 - The open-now dot pulses green 2.4s.
-- Reduced motion: smooth scroll off, all entrance, settle, drift, reveal, pulse and press animations removed, bar transitions off, numbers jump to their final value, no view transitions, no count-up, finder scroll is instant.
+- Reduced motion: smooth scroll off, all entrance, settle, drift, pulse, fade and press animations removed, bar transitions off, the header stays put, the action bar and result bar toggle without sliding, numbers jump to their final value, no count-up, finder scroll is instant.
 
 ### Named Rules
-**The Explains-Change Rule.** Motion shows that a number or list changed or arrived. It never loops, except the open-now pulse.
+**The Explains-Change Rule.** Motion shows that a number or list changed or arrived. It never loops, except the open-now pulse and the hero model rotation.
+**The No-Jump Rule.** Switching a tab, step or model never changes a section's height. Panels share one grid cell and the hidden ones use `data-off` (visibility hidden); text that varies by model gets a minimum line count.
 
 ## Imagery
 
-- Real photographs of the Anekal showroom (storefront, floor, Jupiter rows, lounge, festive entrance, forecourt) lead the page. Every shipping raster carries its provenance.
+- Every photo slot shows a night "photo coming soon" panel with the mark (`Ph.astro`) until a real photo is saved in `src/assets/photos/` (see `docs/photos.md`). The low-quality listing photos were removed. Link previews use `public/brand/og.png` (`tools/og.mjs`) until a storefront photo exists.
 - TVS official product images are used for illustration only until the dealer confirms permission under the TVS dealer agreement. Where one is missing the model name stands in as display type.
 - Photos get a dark gradient scrim only where text sits on them. No stock riders, no illustrated people.
 - Icons are the in-house stroke set (2px, round caps, 1.15em); phone, chat and pin are filled.
@@ -225,9 +235,9 @@ Easing is one curve, cubic-bezier(0.16, 1, 0.3, 1). State changes take 200ms, re
 
 Design 01 "Namam Plate", chosen 27 Nov 2026 from four options (it scored highest for local meaning, uniqueness and paintability). The mark is a two-wheeler number plate with an embossed rim and two rivets, the namam of Lord Venkateshwara set in it with the red srichurnam line, and a deep-red plate offset behind for depth. Files are in `public/brand/`, generated by `tools/logo.mjs`.
 
-- **Lockup:** "Sri Venkateshwara" in Archivo ExtraBold 800 at width 112.5, with MOTORS in Archivo Black 900 at width 125 spaced evenly across a red bar exactly as wide as the name. On the site the lockup is the `Lockup` component (HTML text, so the bar always matches the name); `logo-*.svg` are the file versions for print and sharing.
+- **Lockup:** "Sri Venkateshwara" in Archivo ExtraBold 800 at width 112.5, with MOTORS in Archivo Black 900 at width 125 spaced evenly across a red bar exactly as wide as the name. The full lockup adds the tagline "TVS SHOWROOM · ANEKAL" (translated on Kannada and Tamil pages) spread across the same width; the header uses the short lockup and the footer the full one. On the site the lockup is the `Lockup` component (HTML text, so the bar always matches the name); `logo-*.svg` are the file versions for print and sharing.
 - **Signature:** the red bar. It repeats as the footer's red top band; use it, not new decoration, wherever the brand needs a mark of its own.
-- **Files:** `mark.svg` (ink plate, white namam, for light grounds), `mark-on-dark.svg` (white plate, night namam), `badge.svg` and `favicon.svg` (white plate on a night rounded square), `logo-{en,kn,ta}.svg` with `-on-dark` twins.
+- **Files:** `mark-on-dark.svg` (white plate, night namam), `badge.svg` and `favicon.svg` (white plate on a night rounded square), `logo-{en,kn,ta}.svg` with `-on-dark` twins.
 - **Respect:** keep the namam upright and symmetrical. Never place the mark on floor mats, seat covers, footwear or anything stepped on.
 - **Minimum sizes:** mark 16 px (badge); lockup 160 px wide. Do not recolour, outline, stretch or rotate the mark; red stays red on both grounds.
 
@@ -253,4 +263,4 @@ Design 01 "Namam Plate", chosen 27 Nov 2026 from four options (it scored highest
 
 ## Drift not canonized
 
-The build carries these; future surfaces should not copy them: the tab underline and FAQ question hover use red outside the One Red Rule; `app.ts` hard-codes the open (#34c26b) and closed (#e8a317) dot colours inline, and the amber is not a token; the open-now pulse is a soft ring. Header and hero scrims use literal rgb values rather than tokens.
+The build carries these; future surfaces should not copy them: the tab underline uses red outside the One Red Rule; `status.ts` and `Card.astro` set the open (#34c26b) and closed (mist) dot colours inline; the open-now pulse is a soft ring. Header and hero scrims use literal rgb values rather than tokens.

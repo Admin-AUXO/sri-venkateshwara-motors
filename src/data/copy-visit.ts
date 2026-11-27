@@ -10,6 +10,7 @@ export const visitCopy: Record<'en' | 'kn' | 'ta', {
   all: string;
   langLabel: string;
   askBranch: string;
+  askMore: string;
 }> = {
   en: {
     details: 'Showroom page',
@@ -22,7 +23,8 @@ export const visitCopy: Record<'en' | 'kn' | 'ta', {
     serviceLine: 'Service and repairs for your TVS. Book on WhatsApp and we confirm a time.',
     all: 'All showrooms',
     langLabel: 'Language',
-    askBranch: 'Hi, I plan to visit your {area} showroom.\n(web: showroom page)'
+    askBranch: 'Hi, I plan to visit your {area} showroom.\n(web: showroom page)',
+    askMore: "Hi, I'd like to know about your other showrooms.\n(web: showroom)"
   },
   kn: {
     details: 'ಶೋರೂಂ ಪುಟ',
@@ -35,7 +37,8 @@ export const visitCopy: Record<'en' | 'kn' | 'ta', {
     serviceLine: 'ನಿಮ್ಮ TVS ಸರ್ವಿಸ್ ಮತ್ತು ರಿಪೇರಿ. ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಬುಕ್ ಮಾಡಿ, ಸಮಯ ಕನ್ಫರ್ಮ್ ಮಾಡುತ್ತೇವೆ.',
     all: 'ಎಲ್ಲಾ ಶೋರೂಂಗಳು',
     langLabel: 'ಭಾಷೆ',
-    askBranch: 'ನಮಸ್ಕಾರ, ನಿಮ್ಮ {area} ಶೋರೂಂಗೆ ಬರಬೇಕು.\n(web: showroom page · ಕನ್ನಡ)'
+    askBranch: 'ನಮಸ್ಕಾರ, ನಿಮ್ಮ {area} ಶೋರೂಂಗೆ ಬರಬೇಕು.\n(web: showroom page · ಕನ್ನಡ)',
+    askMore: 'ನಮಸ್ಕಾರ, ನಿಮ್ಮ ಬೇರೆ ಶೋರೂಂಗಳ ಬಗ್ಗೆ ತಿಳಿಯಬೇಕು.\n(web: showroom · ಕನ್ನಡ)'
   },
   ta: {
     details: 'ஷோரூம் பக்கம்',
@@ -48,7 +51,8 @@ export const visitCopy: Record<'en' | 'kn' | 'ta', {
     serviceLine: 'உங்க TVS-க்கு சர்வீஸ், ரிப்பேர். வாட்ஸ்அப்பில் புக் பண்ணுங்க, நேரம் கன்ஃபர்ம் பண்ணுவோம்.',
     all: 'எல்லா ஷோரூம்களும்',
     langLabel: 'மொழி',
-    askBranch: 'வணக்கம், உங்கள் {area} ஷோரூமுக்கு வரணும்.\n(web: showroom page · தமிழ்)'
+    askBranch: 'வணக்கம், உங்கள் {area} ஷோரூமுக்கு வரணும்.\n(web: showroom page · தமிழ்)',
+    askMore: 'வணக்கம், உங்கள் மற்ற ஷோரூம்கள் பற்றி தெரிஞ்சுக்கணும்.\n(web: showroom · தமிழ்)'
   }
 };
 

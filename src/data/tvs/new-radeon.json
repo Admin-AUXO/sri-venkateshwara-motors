@@ -1,0 +1,200 @@
+{
+  "id": "new-radeon",
+  "name": "TVS New Radeon",
+  "segment": "motorcycle",
+  "official": "https://www.tvsmotor.com/commuter/tvs-radeon/digi",
+  "tagline": "Designed Around Your Needs. Assured for Every Ride.",
+  "highlights": {
+    "Displacement": "109.7 CC",
+    "Max Power": "6.03 kW (8.08 bhp) @ 7350 rpm",
+    "Max Torque": "8.7 Nm @ 4500 rpm",
+    "Kerb Weight": "113 kg (Drum) & 115 kg (Disc)"
+  },
+  "variants": [
+    {
+      "name": "Base",
+      "priceBengaluru": 79950,
+      "priceDelhi": 67100
+    },
+    {
+      "name": "Digi Drum",
+      "priceBengaluru": 82950,
+      "priceDelhi": 70100
+    },
+    {
+      "name": "Digi Disc",
+      "priceBengaluru": 85950,
+      "priceDelhi": 73100
+    }
+  ],
+  "colours": [
+    {
+      "name": "Black & Orange Disc",
+      "image": "black-orange-disc.webp",
+      "variants": [
+        "Digi Disc"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Red & Black DT Disc",
+      "image": "red-black-dt-disc.webp",
+      "variants": [
+        "Digi Disc"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Black & Red Drum",
+      "image": "black-red-drum.webp",
+      "variants": [
+        "Digi Drum"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Black & Orange Drum",
+      "image": "black-orange-drum.webp",
+      "variants": [
+        "Digi Drum"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Red & Black DT Drum",
+      "image": "red-black-dt-drum.webp",
+      "variants": [
+        "Digi Drum"
+      ],
+      "kind": "bike"
+    }
+  ],
+  "specs": {
+    "Engine": {
+      "Engine Type": "4 Stroke Duralife Engine",
+      "Displacement": "109.7 CC",
+      "EFI System": "Eco-Thrust Fuel Injection",
+      "Max Power": "6.03 kW (8.08 bhp) @ 7350 rpm",
+      "Max Torque": "8.7 Nm @ 4500 rpm",
+      "Bore X Stroke": "53.5 mm x 48.8 mm"
+    },
+    "Chassis": {
+      "Chassis Type": "Single Cradle Tubular Frame",
+      "Length": "2025 mm",
+      "Width": "705 mm",
+      "Height": "1080 mm",
+      "Wheelbase": "1265 mm",
+      "Ground Clearance": "180 mm",
+      "Kerb Weight": "113 kg (Drum) & 115 kg (Disc)"
+    },
+    "Electricals": {
+      "Ignition Type": "ECU",
+      "Battery": "12V - 4Ah Maintenance Free (MF)",
+      "Headlamp": "LED - 12V - 10 / 20W Class-CS",
+      "Front Position Lamp": "Signature LED FPL - 12V - 3W",
+      "Taillamp": "Signature LED lamp - 12V - 2 / 7W",
+      "Turn Side Lamp": "LED"
+    },
+    "Suspension": {
+      "Front": "Telescopic oil damped shock absorber",
+      "Rear": "5 step adjustable hydraulic shock absorber"
+    },
+    "Tyres": {
+      "Wheel Type": "Premium 5-Spoke Alloy",
+      "Front": "Tubeless - 2.75 x 18 size",
+      "Rear": "Tubeless - 3.00 x 18 size"
+    },
+    "Brakes": {
+      "Technology": "Synchronized Braking Technology",
+      "Front": "130 mm, Drum, Internally Expanding",
+      "Disc": "240 mm Disc",
+      "Rear": "110 mm, Drum, Internally Expanding"
+    }
+  },
+  "features": [
+    {
+      "title": "Digital Cluster",
+      "description": "Colorful display with essential ride updates",
+      "group": "Technology"
+    },
+    {
+      "title": "Segment-first Type-C charger",
+      "description": null,
+      "group": "Technology"
+    },
+    {
+      "title": "Design",
+      "description": "Modern styling crafted for a bold road presence",
+      "group": "Style"
+    },
+    {
+      "title": "New Signature FPL",
+      "description": null,
+      "group": "Style"
+    },
+    {
+      "title": "New Signature LED tail lamps",
+      "description": null,
+      "group": "Style"
+    },
+    {
+      "title": "Comfort",
+      "description": "Built for superior comfort on every ride",
+      "group": "Comfort"
+    },
+    {
+      "title": "Convenience",
+      "description": "Practical features that make riding easier",
+      "group": "Convenience"
+    },
+    {
+      "title": "Synchronized Braking Technology (SBT)",
+      "description": "Ride with confidence and enhanced control",
+      "group": "Safety"
+    },
+    {
+      "title": "Build",
+      "description": "Built to last",
+      "group": "Other"
+    }
+  ],
+  "thirdParty": [
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "63 kmpl",
+      "basis": "owner-reported",
+      "source": "https://www.bikewale.com/tvs-bikes/radeon/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "73.68 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikedekho.com/tvs/radeon",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Fuel tank capacity",
+      "value": "10 litres",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/radeon/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/radeon"
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/radeon/price-in-bangalore"
+  ],
+  "notes": [
+    "Colours of the Base Variant tab (page shows the same five Digi swatches under both tabs)",
+    "Feature descriptions for the Type-C charger, Signature FPL and Signature LED tail lamps (only named in the FAQ)",
+    "Mileage figure not printed",
+    "Fuel tank capacity not printed",
+    "Disc/Drum assignment of colours is read from the colour names"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/commuter/tvs-radeon/digi"
+  ]
+}

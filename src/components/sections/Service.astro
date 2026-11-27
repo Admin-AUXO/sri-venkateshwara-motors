@@ -5,9 +5,11 @@ import { copy, type Lang } from '../../data/i18n';
 import { site, waHref } from '../../data/site';
 import { waText } from '../../data/wa';
 import { serviceCopy } from '../../data/copy-after';
+import { yearCopy } from '../../data/copy-year';
 import { photo } from '../../lib/photos';
 const lounge = photo('service-bay');
 import '../../styles/sections/after.css';
+import '../../styles/sections/service.css';
 
 interface Props {
   lang: Lang;
@@ -17,37 +19,52 @@ const { lang } = Astro.props;
 const t = copy[lang];
 const wt = waText[lang];
 const sc = serviceCopy[lang];
+const yc = yearCopy[lang];
 ---
 <section id="service" class="fade-both py-[var(--space-section)]" aria-labelledby="service-title">
   <div class="wrap service-grid">
-    <div class="service-photo">
-      <Image src={lounge} alt={sc.photo} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 42vw, 100vw" loading="lazy" quality={65} />
-    </div>
     <div class="service-main">
+      {lounge && <div class="service-photo"><Image src={lounge} alt={sc.photo} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 42vw, 100vw" loading="lazy" quality={65} /></div>}
       <h2 id="service-title" class="display h-col">{t.service.title}</h2>
       <p class="lede">{t.service.body}</p>
-      <div class="send">
-        <p class="send-t">{sc.sendTitle}</p>
-        <ul class="send-list">
-          {sc.sendItems.map((it) => (
-            <li>
-              <span class="send-tick" aria-hidden="true"></span>
-              <span class="send-i"><b>{it.t}</b><small>{it.d}</small></span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div class="service-actions">
-        <a href={waHref(wt.service)} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="wrench" />{t.service.book}</a>
-        <a href={`tel:${site.roadsideTel}`} class="helpline">
-          <span class="helpline-ic"><Icon name="phone" /></span>
-          <span class="helpline-tx">
-            <span class="helpline-l">{sc.helpline}</span>
-            <span class="helpline-n num">{site.roadside}</span>
-            <span class="helpline-d">{sc.helplineNote}</span>
-          </span>
-        </a>
-      </div>
     </div>
+    <div class="service-actions">
+      <a href={waHref(wt.service)} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="wrench" />{t.service.book}</a>
+      <a href={`tel:${site.roadsideTel}`} class="helpline">
+        <span class="helpline-ic"><Icon name="phone" /></span>
+        <span class="helpline-tx">
+          <span class="helpline-l">{sc.helpline}</span>
+          <span class="helpline-n num">{site.roadside}</span>
+          <span class="helpline-d">{sc.helplineNote}</span>
+        </span>
+      </a>
+    </div>
+    <div class="send">
+      <p class="send-t">{sc.sendTitle}</p>
+      <ol class="send-list">
+        {sc.sendItems.map((it) => (
+          <li>
+            <span class="send-tick num" aria-hidden="true"></span>
+            <span class="send-i"><b>{it.t}</b><small>{it.d}</small></span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+  <div class="wrap fy" id="firstyear">
+    <h3 class="fy-title display">{yc.title}</h3>
+    <p class="fy-lede">{yc.lede}</p>
+    <ul class="fy-cards" tabindex="0" role="region" aria-label={yc.title}>
+      {yc.cards.map((c) => (
+        <li class="fy-card"><span class="fy-n num" aria-hidden="true"></span><h4>{c.t}</h4><p>{c.d}</p></li>
+      ))}
+    </ul>
+    <details class="fy-ev" id="ev-home">
+      <summary><h4>{yc.evTitle}</h4></summary>
+      <ul class="fy-ev-list">
+        {yc.ev.map((it) => <li><span class="fy-n num" aria-hidden="true"></span>{it}</li>)}
+      </ul>
+      <p class="fy-tax">{yc.evTax}</p>
+    </details>
   </div>
 </section>

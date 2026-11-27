@@ -39,6 +39,17 @@ Use lowercase and hyphens only.
 3. Funnels: Model Selected → WhatsApp Click → Directions Click; Calculator Used → WhatsApp Click (intent emi).
 4. Share a read-only dashboard link with the dealer.
 
+## Dashboards
+
+| Question | Where |
+|---|---|
+| How many people visit, from where, and tap call, WhatsApp or directions | Plausible (shared link) |
+| How many WhatsApp and walk-in leads, from which campaign, how far they got, how fast we replied | Leads app → Stats (`ops/README.md`) |
+| Which searches find us | Search Console → Performance (monthly) |
+| Calls, chats and directions from Google Maps | Business Profile → Performance (monthly) |
+
+Plausible and the leads app share the campaign names: a WhatsApp chat started from a tagged link shows the same `utm_campaign` in both.
+
 ## Offline
 
 Directions taps stand in for visits. Add "How did you hear about us?" to the job card (Google, QR, WhatsApp, visiting card, passing by, friend) and compare monthly with web enquiries and Google Business Profile insights.

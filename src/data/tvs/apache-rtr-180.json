@@ -1,0 +1,209 @@
+{
+  "id": "apache-rtr-180",
+  "name": "TVS Apache RTR 180",
+  "segment": "motorcycle",
+  "official": "https://www.tvsmotor.com/tvs-apache/apache-rtr-180",
+  "tagline": "The all-new racer's choice",
+  "highlights": {
+    "Displacement": "177.4 cc",
+    "Max Power": "17.02 PS @9000 rpm",
+    "0-60 km/h": "4.8 s"
+  },
+  "variants": [
+    {
+      "name": "RM Disc BT",
+      "priceBengaluru": 127940,
+      "priceDelhi": 127940
+    }
+  ],
+  "colours": [
+    {
+      "name": "Gloss Black",
+      "image": "gloss-black.webp",
+      "variants": [],
+      "kind": "bike"
+    },
+    {
+      "name": "Pearl White",
+      "image": "pearl-white.webp",
+      "variants": [],
+      "kind": "detail"
+    }
+  ],
+  "specs": {
+    "Engine & performance": {
+      "Type": "SI, 4 stroke, Oil cooled, Fuel injected",
+      "Engine Capacity": "177.4 cm3",
+      "Max. Engine output (kW @ rpm)": "12.52 kW @ 9000 rpm (17.02 PS @9000 rpm)",
+      "Maximum Power": "Sport : 12.52 kW @ 9000 rpm (17.02 PS @9000 rpm), Urban/ Rain : 10.7 kW @ 8200 rpm (14.54 PS @ 8200 rpm)",
+      "Fuel supply system": "Fuel Injection",
+      "Maximum Torque": "Sport : 15.5 Nm @ 7000 rpm, Urban/ Rain : 14.2 Nm @ 6000 rpm",
+      "Muffler": "Conventional design",
+      "Valve per cylinder": "2 valves",
+      "Starting": "Electric start",
+      "Power to Weight Ratio": "0.0894 kW/kg",
+      "Clutch": "Wet multi plate clutch",
+      "Cooling System": "Oil cooled",
+      "Gear box": "5 speed gear box",
+      "Max speed": "113 km/h"
+    },
+    "Chassis, suspension & electrical": {
+      "Frame": "Double cradle Synchro Stiff",
+      "Battery rating (Ah)": "12V, 6Ah MF",
+      "Front Suspension": "Telescopic forks",
+      "Rear Suspension": "Monotube Inverted Gas filled shox (MIG) with spring aid",
+      "Headlamp": "AHO LED Headlamp with all time ON LED position lamp",
+      "Tail Lamp": "LED"
+    },
+    "Wheel, tyre & brake": {
+      "Tyre (front)": "90/90-17 Tubeless",
+      "Tyre (rear)": "120/70-17 Tubeless",
+      "ABS": "Single Channel Super-Moto ABS",
+      "Brake Fluid": "DOT 3 / DOT 4",
+      "Front (brake)": "270mm dia Petal Disc",
+      "Rear (brake)": "200mm dia Petal Disc"
+    },
+    "Dimensions, weight & fuel tank capacity": {
+      "Fuel Tank Capacity (Full)": "12 L",
+      "Ground Clearance": "180 mm",
+      "Height": "1105 mm",
+      "Length": "2085 mm",
+      "Width": "730 mm",
+      "Kerb weight (with 90% fuel and tool kit)": "140 kg",
+      "Saddle Height": "790 mm",
+      "Wheelbase": "1326 mm"
+    }
+  },
+  "features": [
+    {
+      "title": "Ride Modes",
+      "description": "The TVS Apache RTR 180 series features three unique ride modes that enable your race machine to adapt to any condition with the press of a button. Be it the Elements or variable conditions, your race machine's ABS and engine prime themselves to deliver optimum performance in every mode. i. URBAN MODE -The urban mode delivers smooth and controlled movement, enabling you to cut through the urban jungle with ease. ii. Rain Mode- Power through any storm with this mode, which ensures a sharp ABS response with a strong lever pulsation feel. iii. Sport Mode- This mode unleashes the full power of your race machine, to take on the track.",
+      "group": "Performance"
+    },
+    {
+      "title": "RTR Over Square Engine with RT - FI Technology",
+      "description": "The all-new TVS Apache RTR 180 is powered by the BS-VI Race Tuned Fuel Injection (RT-Fi) technology with an improved power to 17.03PS The intelligent system has optimized the engine, so that racers can experience the ultimate performance from the engine in any race condition. The race derived engine is developed with a short stroke set up for lightning fast acceleration. The engine delivers intense torque and the high revving nature at the top end translates to greater racing speeds.",
+      "group": "Performance"
+    },
+    {
+      "title": "Glide Through Technology",
+      "description": "This first-in-segment feature which allows to start moving the vehicle with the slow release of the clutch, with no throttle operation. The maximum speed with GTT: In 1st gear is up to 7 km/h In 2nd Gear is up to 12 km/h In 3rd Gear is up to 17 km/h",
+      "group": "Performance"
+    },
+    {
+      "title": "Synchronized Stiff Chassis",
+      "description": "The Synchro Stiff Chassis provides the perfect balance of stiffness for optimised straight-line performance, while delivering flex for aggressive cornering. This gives the racer the confidence to push the limits on the track.",
+      "group": "Performance"
+    },
+    {
+      "title": "MIG Suspension",
+      "description": "The rear monotube inverted gas filled 5 step adjustable shocks with a rectangular swingarm, enables the perfect synergy of cornering aggression and agility.",
+      "group": "Performance"
+    },
+    {
+      "title": "Race Ergonomics",
+      "description": "The racer is now in complete control, with split clip on handle bars, a brake pedal and gear lever. The ergonomics are designed to make the racer feel like one with the track machine.",
+      "group": "Comfort"
+    },
+    {
+      "title": "Intelligent Aerodynamics",
+      "description": "Intelligent aerodynamics of the tank cowl aids performance and reduces engine heat by 10℃.",
+      "group": "Performance"
+    },
+    {
+      "title": "Muscled Tail Cowl",
+      "description": "The sculpted line of the tail cowl compliment the imposing design of the TVS Apache RTR 180 . The design gives the tail a distinct and dynamic look.",
+      "group": "Style"
+    },
+    {
+      "title": "Race Graphics",
+      "description": "Bold and unmistakable, the race-inspired graphics make a statement on the track.",
+      "group": "Style"
+    },
+    {
+      "title": "Digital Speedometer",
+      "description": "The console features a lap timer, top speed indicator and displays other essential information that a rider would look for. It is white backlit for visiblity in any condition and features a stylish racing stripe.",
+      "group": "Technology"
+    },
+    {
+      "title": "Handlebar End-weights",
+      "description": "The newly designed forged handlebar end weights on RTR 180 gives better handling on road than before.",
+      "group": "Comfort"
+    },
+    {
+      "title": "LED Tail Lamps",
+      "description": "The LED tail lamp has an imposing design, engineered to intimidate as you take the lead on the race track.",
+      "group": "Style"
+    },
+    {
+      "title": "Alcantara Racing Seat",
+      "description": "The meticulously crafted racing seat is designed to provide the ultimate comfort over long race distances.",
+      "group": "Comfort"
+    },
+    {
+      "title": "Tank Scoops",
+      "description": "In the heat of the race, the TVS Apache RTR is kept cool with the help of tank scoops. These are designed to channel cool air to the engine and circulate the warm air out",
+      "group": "Style"
+    },
+    {
+      "title": "Muscled Engine Cowl",
+      "description": "The engine cowl is sculpted to be sharp, and angular to slice through the air while making a statement on the track",
+      "group": "Performance"
+    },
+    {
+      "title": "Rotopetal Disc Brake",
+      "description": "Brake late into every corner with confidence. The unique Roto Petal design is as stunning as effective.",
+      "group": "Safety"
+    },
+    {
+      "title": "Single Channel Super-moto ABS",
+      "description": "The single channel Super Moto ABS offers precise control and sharp feedback. This enables razor sharp cornering.",
+      "group": "Safety"
+    },
+    {
+      "title": "Beast-inspired LED Headlamps",
+      "description": "The LED light guide in the headlamp panel coalesces with the pilot lamps and produces an intense, raw, animalistic gaze, being Apache's signature. This throws a far reaching beam on the road and makes for a very comfortable night-riding experience.",
+      "group": "Style"
+    },
+    {
+      "title": "Remora Tyres",
+      "description": "Grip the track like never before, the new wider rear tyre which sticks to the asphalt with unyielding grip. The tyre offer superior acceleration and improved braking.",
+      "group": "Safety"
+    },
+    {
+      "title": "SmartXonnect",
+      "description": "The TVS SmartXonnect app is enabled with Bluetooth connectivity and Voice assist. The navigation system displays directions on the console and the system is pre-programmed with essential stops such as fuel stations, hospitals and restaurants.",
+      "group": "Technology"
+    }
+  ],
+  "thirdParty": [
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "45 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikedekho.com/tvs/apache-rtr-180",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "42 kmpl",
+      "basis": "owner-reported",
+      "source": "https://www.bikewale.com/tvs-bikes/apache-rtr-180/",
+      "confirmedBy": null
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/apache-rtr-180/price-in-bangalore"
+  ],
+  "notes": [
+    "Mileage / fuel economy figure (not printed on the page)",
+    "On-road price depends on city and is not recorded",
+    "Page row \"Fuel Tank Capacity: Fuel injection: Bosch - Closed loop\" is a page error and was omitted",
+    "Pearl White is still a 682x397 tank close-up: the site publishes no full-bike render for it (colour section, booking selector and variant images are all tank shots); Gloss Black is a full-bike side render from the page (single black 180 shot, resized to 1200 px wide)"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/tvs-apache/apache-rtr-180"
+  ]
+}

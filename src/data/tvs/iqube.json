@@ -1,0 +1,464 @@
+{
+  "id": "iqube",
+  "name": "TVS iQube",
+  "segment": "electric",
+  "official": "https://www.tvsmotor.com/electric-scooters/tvs-iqube",
+  "tagline": "Over 1 Million+ iQubes On Road",
+  "highlights": {
+    "Battery warranty": "50,000 KM",
+    "Battery safety": "IP67 Rated",
+    "Connected features": "118+"
+  },
+  "variants": [
+    {
+      "name": "iQube 2.3 kWh",
+      "priceBengaluru": 118060,
+      "priceDelhi": 121874,
+      "specs": {
+        "Vehicle": {
+          "Top Speed": "68 km/h",
+          "Acceleration, 0 - 40 km/h": "4.7 s",
+          "IDC Range per charge": "114 km",
+          "Weight": "109 kg"
+        },
+        "Chassis": {
+          "Rear Suspension": "Hydraulic twin tube shock absorber"
+        },
+        "Brake": {
+          "Front Brake: size & type": "Ø 130 mm Drum"
+        },
+        "EV Powertrain": {
+          "Peak power": "3.68 kW"
+        },
+        "Battery": {
+          "Installed Capacity": "2.3 kWh"
+        },
+        "Charging": {
+          "Charging duration - 10 to 80% SOC": "2 h 25 m"
+        },
+        "Cluster": {
+          "Display type & size": "LCD / 12.7cm display",
+          "HMI Joystick": "Not Available",
+          "Day / Night Mode": "Automatic"
+        },
+        "Connectivity": {
+          "OTA": "Telematics, MCU, VCU, BMS"
+        },
+        "Cluster features": {
+          "TPMS": "Not Available"
+        },
+        "Features": {
+          "Flip key with LED light": "Not Available"
+        }
+      }
+    },
+    {
+      "name": "iQube 3.1 kWh",
+      "priceBengaluru": 135738,
+      "priceDelhi": 138465,
+      "specs": {
+        "Vehicle": {
+          "Top Speed": "82 km/h",
+          "Acceleration, 0 - 40 km/h": "4.2 s",
+          "IDC Range per charge": "123 km",
+          "Weight": "116.8 kg"
+        },
+        "Chassis": {
+          "Rear Suspension": "Hydraulic twin tube shock absorber"
+        },
+        "Brake": {
+          "Front Brake: size & type": "Ø 220 mm Disc"
+        },
+        "EV Powertrain": {
+          "Peak power": "4.4 kW"
+        },
+        "Battery": {
+          "Installed Capacity": "3.1 kWh"
+        },
+        "Charging": {
+          "Charging duration - 10 to 80% SOC": "3 h 30 m"
+        },
+        "Cluster": {
+          "Display type & size": "TFT / 12.7cm display",
+          "HMI Joystick": "Not Available",
+          "Day / Night Mode": "Automatic"
+        },
+        "Connectivity": {
+          "OTA": "Telematics, MCU, VCU, BMS, Speedometer"
+        },
+        "Cluster features": {
+          "TPMS": "Not Available"
+        },
+        "Features": {
+          "Flip key with LED light": "Not Available"
+        }
+      }
+    },
+    {
+      "name": "iQube 3.5 kWh",
+      "priceBengaluru": 145086,
+      "priceDelhi": 148700,
+      "specs": {
+        "Vehicle": {
+          "Top Speed": "82 km/h",
+          "Acceleration, 0 - 40 km/h": "4.2 s",
+          "IDC Range per charge": "145 km",
+          "Weight": "119.1 kg"
+        },
+        "Chassis": {
+          "Rear Suspension": "Hydraulic twin tube shock absorber"
+        },
+        "Brake": {
+          "Front Brake: size & type": "Ø 220 mm Disc"
+        },
+        "EV Powertrain": {
+          "Peak power": "4.4 kW"
+        },
+        "Battery": {
+          "Installed Capacity": "3.5 kWh"
+        },
+        "Charging": {
+          "Charging duration - 10 to 80% SOC": "3h 45m"
+        },
+        "Cluster": {
+          "Display type & size": "TFT / 12.7cm display",
+          "HMI Joystick": "Not Available",
+          "Day / Night Mode": "Automatic"
+        },
+        "Connectivity": {
+          "OTA": "Telematics, MCU, VCU, BMS"
+        },
+        "Cluster features": {
+          "TPMS": "Not Available"
+        },
+        "Features": {
+          "Flip key with LED light": "Not Available"
+        }
+      }
+    },
+    {
+      "name": "iQube MillionR Edition",
+      "priceBengaluru": 148638,
+      "priceDelhi": 152251,
+      "specs": {
+        "Vehicle": {
+          "Top Speed": "82 km/h",
+          "Acceleration, 0 - 40 km/h": "4.2 s",
+          "IDC Range per charge": "145 km",
+          "Weight": "119.1 kg"
+        },
+        "Chassis": {
+          "Rear Suspension": "Hydraulic twin tube shock absorber"
+        },
+        "Brake": {
+          "Front Brake: size & type": "Ø 220 mm Disc"
+        },
+        "EV Powertrain": {
+          "Peak power": "4.4 kW"
+        },
+        "Battery": {
+          "Installed Capacity": "3.5 kWh"
+        },
+        "Charging": {
+          "Charging duration - 10 to 80% SOC": "3h 45m"
+        },
+        "Cluster": {
+          "Display type & size": "TFT / 12.7cm display",
+          "HMI Joystick": "Not Available",
+          "Day / Night Mode": "Automatic"
+        },
+        "Connectivity": {
+          "OTA": "Telematics, MCU, VCU, BMS"
+        },
+        "Cluster features": {
+          "TPMS": "Not Available"
+        },
+        "Features": {
+          "Flip key with LED light": "Not Available"
+        }
+      }
+    },
+    {
+      "name": "iQube S 4.7 kWh",
+      "priceBengaluru": 164990,
+      "priceDelhi": 167840,
+      "specs": {
+        "Vehicle": {
+          "Top Speed": "82 km/h",
+          "Acceleration, 0 - 40 km/h": "4.3 s",
+          "IDC Range per charge": "175 km",
+          "Weight": "128.8 kg"
+        },
+        "Chassis": {
+          "Rear Suspension": "Adjustable, Hydraulic twin tube shock absorber"
+        },
+        "Brake": {
+          "Front Brake: size & type": "Ø 220 mm Disc"
+        },
+        "EV Powertrain": {
+          "Peak power": "4.4 kW"
+        },
+        "Battery": {
+          "Installed Capacity": "4.7 kWh"
+        },
+        "Charging": {
+          "Charging duration - 10 to 80% SOC": "3h 15m"
+        },
+        "Cluster": {
+          "Display type & size": "TFT / 17.78cm display",
+          "HMI Joystick": "Available",
+          "Day / Night Mode": "Manual / Automatic"
+        },
+        "Connectivity": {
+          "OTA": "Telematics, MCU, VCU, BMS, Speedometer"
+        },
+        "Cluster features": {
+          "TPMS": "Not Available",
+          "Music control": "Yes",
+          "Incognito mode": "Yes"
+        },
+        "Features": {
+          "Flip key with LED light": "Available"
+        }
+      }
+    },
+    {
+      "name": "iQube ST 5.3 kWh",
+      "priceBengaluru": 178884,
+      "priceDelhi": 178884,
+      "specs": {
+        "Vehicle": {
+          "Top Speed": "82 km/h",
+          "Acceleration, 0 - 40 km/h": "4.5 s",
+          "IDC Range per charge": "212 km *",
+          "Weight": "132 kg"
+        },
+        "Chassis": {
+          "Rear Suspension": "Adjustable, Hydraulic twin tube shock absorber"
+        },
+        "Brake": {
+          "Front Brake: size & type": "Ø 220 mm Disc"
+        },
+        "EV Powertrain": {
+          "Peak power": "4.4 kW"
+        },
+        "Battery": {
+          "Installed Capacity": "5.3 kWh"
+        },
+        "Charging": {
+          "Charging duration - 10 to 80% SOC": "4h 00m"
+        },
+        "Cluster": {
+          "Display type & size": "TFT Touch /17.78cm display",
+          "HMI Joystick": "Available",
+          "Day / Night Mode": "Manual / Automatic"
+        },
+        "Connectivity": {
+          "OTA": "Telematics, MCU, VCU, Cluster, BMS"
+        },
+        "Cluster features": {
+          "TPMS": "Available",
+          "Music control": "Yes",
+          "Incognito mode": "Yes"
+        },
+        "Features": {
+          "Flip key with LED light": "Available"
+        }
+      }
+    }
+  ],
+  "colours": [
+    {
+      "name": "Pearl White",
+      "image": "iqube-2-3-pearl-white.webp",
+      "variants": [
+        "iQube 2.3 kWh",
+        "iQube 3.1 kWh",
+        "iQube 3.5 kWh"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Walnut Brown",
+      "image": "iqube-2-3-walnut-brown.webp",
+      "variants": [
+        "iQube 2.3 kWh",
+        "iQube 3.5 kWh"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Titanium Grey",
+      "image": "iqube-2-3-titanium-grey.webp",
+      "variants": [
+        "iQube 2.3 kWh",
+        "iQube 3.1 kWh",
+        "iQube 3.5 kWh"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Copper Bronze-Beige",
+      "image": "iqube-3-1-copper-bronze-beige.webp",
+      "variants": [
+        "iQube 3.1 kWh",
+        "iQube 3.5 kWh",
+        "iQube ST 5.3 kWh"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Starlight Blue-Beige",
+      "image": "iqube-3-1-starlight-blue-beige.webp",
+      "variants": [
+        "iQube 3.1 kWh",
+        "iQube 3.5 kWh",
+        "iQube ST 5.3 kWh"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Aurora Green",
+      "image": "iqube-millionr-aurora-green.webp",
+      "variants": [
+        "iQube MillionR Edition"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Magnificence Purple Beige",
+      "image": "iqube-s-4-7-magnificence-purple-beige.webp",
+      "variants": [
+        "iQube S 4.7 kWh"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Harlequin Blue Beige",
+      "image": "iqube-s-4-7-harlequin-blue-beige.webp",
+      "variants": [
+        "iQube S 4.7 kWh"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Mercury Grey",
+      "image": "iqube-s-4-7-mercury-grey.webp",
+      "variants": [
+        "iQube S 4.7 kWh"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Titanium Grey Matte",
+      "image": "iqube-st-5-3-titanium-grey-matte.webp",
+      "variants": [
+        "iQube ST 5.3 kWh"
+      ],
+      "kind": "bike"
+    }
+  ],
+  "specs": {
+    "Vehicle": {
+      "Parking assist": "Reverse / Forward",
+      "Gradeability": "10 degree"
+    },
+    "Chassis": {
+      "Frame Type": "Tubular Structure",
+      "Front Suspension": "Telescopic",
+      "Overall dimension, L x B x H": "1805 x 645 x 1140 mm",
+      "Ground clearance": "157 mm",
+      "Seat height": "770 mm",
+      "Wheelbase": "1301 mm"
+    },
+    "Brake": {
+      "Rear Brake: size & type": "Ø 130 mm Drum"
+    },
+    "Tyre": {
+      "Tyre size: Front, Rear": "90/90-12 , 90/90-12",
+      "Tyre type": "Tubeless"
+    },
+    "EV Powertrain": {
+      "Traction motor": "BLDC hub mounted type",
+      "Rated power": "3 kW",
+      "Peak torque": "140 Nm",
+      "Rated torque": "33 Nm",
+      "Water and Dust Resistance": "IP67 Rating",
+      "Regenerative braking": "Enabled"
+    },
+    "Battery": {
+      "Type": "Lithium ion battery",
+      "Water and Dust Resistance": "IP67 Rating",
+      "Rated Voltage": "52 V",
+      "Safety": "BMS controlled"
+    },
+    "Charging": {
+      "Plug in charger type": "Offboard charger",
+      "Spike Protection": "Enabled",
+      "Portable Charger": "Yes"
+    },
+    "Lighting": {
+      "Headlamp": "LED-Integrated with TSL",
+      "Taillamp": "LED-Integrated with TSL",
+      "Number Plate lamp": "LED",
+      "Signature position lamp": "LED",
+      "Illuminating Logo": "LED"
+    },
+    "Cluster": {
+      "Resolution": "800 x 480 pixels",
+      "Brightness": "1000 lux"
+    },
+    "Connectivity": {
+      "Bluetooth Connectivity": "Via mobile app",
+      "GSM connectivity": "Via server",
+      "Turn by turn Navigation": "Via mobile app"
+    },
+    "Cluster features": {
+      "Incoming call alert": "Available",
+      "Side stand indication": "Available",
+      "Battery level and low battery indicator": "Available",
+      "DTE (Distance to Empty)": "Available",
+      "Park assist / Reverse assist indicator": "Available"
+    },
+    "Telematics features": {
+      "Geofencing": "Via Telematics unit",
+      "Anti-theft alert": "Via Telematics unit",
+      "Live indicator status": "Via Telematics unit",
+      "Crash & Fall Alert": "Available"
+    },
+    "Features": {
+      "USB charger for mobile charger": "Yes",
+      "Pleasant horn tone": "Available",
+      "Parking brake lever": "Available"
+    }
+  },
+  "features": [],
+  "thirdParty": [
+    {
+      "variant": "iQube 2.3 kWh",
+      "label": "Range per charge (owner reported)",
+      "value": "97 km/charge",
+      "basis": "owner-reported",
+      "source": "https://www.bikewale.com/tvs-bikes/iqube/",
+      "confirmedBy": null
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/iqube-electric/price-in-bangalore",
+    "https://www.bikedekho.com/tvs/iqube-s/price-in-bangalore",
+    "https://www.bikedekho.com/tvs/iqube-st/price-in-bangalore"
+  ],
+  "notes": [
+    "Prices for cities other than Delhi are not recorded",
+    "The 212 km IDC range of ST 5.3 kWh carries an asterisk on the page whose footnote is not shown"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/electric-scooters/tvs-iqube",
+    "https://www.tvsmotor.com/electric-scooters/tvs-iqube/tvs-iqube-2-3-kwh-variant-details",
+    "https://www.tvsmotor.com/electric-scooters/tvs-iqube/tvs-iqube-3-1-kwh-variant-details",
+    "https://www.tvsmotor.com/electric-scooters/tvs-iqube/tvs-iqube-3-5-kwh-variant-details",
+    "https://www.tvsmotor.com/electric-scooters/tvs-iqube/tvs-iqube-millionr-edition-variant-details",
+    "https://www.tvsmotor.com/electric-scooters/tvs-iqube/tvs-iqube-s-4-7-kwh-variant-details",
+    "https://www.tvsmotor.com/electric-scooters/tvs-iqube/tvs-iqube-st-5-3-kwh-variant-details"
+  ]
+}

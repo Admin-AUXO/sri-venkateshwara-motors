@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sri Venkateshwara Motors: the system on one page</title>
+<link rel="stylesheet" href="print.css">
+<style>
+.top .brand { font-size: 8.4pt; }
+.h .n { font-size: 8.4pt; width: 5.6mm; height: 5.6mm; }
+.foot { font-size: 8.4pt; }
+.phase small { font-size: 8.4pt; display: inline; margin-right: 1.4mm; }
+.phase b { display: inline; font-size: 9.4pt; }
+.phase { padding: 1.8mm 2.6mm; }
+.ic { vertical-align: -.7mm; margin-right: 1.2mm; }
+.legend i { vertical-align: middle; }
+table.grid td { padding: 1.5mm 1.6mm; }
+table.grid td.k { padding: 0 .6mm; vertical-align: middle; text-align: center; }
+.c5 b { white-space: nowrap; }
+.v { writing-mode: vertical-rl; transform: rotate(180deg); display: inline-block; white-space: nowrap; }
+table.grid td.k .ic { margin: 0 0 1mm; }
+.rule { display: flex; gap: 1.6mm; align-items: flex-start; border: .3mm dashed var(--auto); background: var(--auto-t); border-radius: 2mm; padding: 1.6mm 2.4mm; margin: 2mm 0 0; }
+.rule .ic { margin: .5mm 0 0; flex: none; }
+svg .sh { stroke-width: 1.4; }
+svg .dash { stroke-dasharray: 5 4; }
+svg .ar { stroke: #474c57; stroke-width: 1.4; fill: none; marker-end: url(#ar); }
+svg .ar.d { stroke-dasharray: 4 3; }
+svg .f-cust { fill: #ddf3ee; stroke: #00806a; } svg .f-auto { fill: #e5eefc; stroke: #0b5fbf; } svg .f-staff { fill: #fdf0de; stroke: #b35900; } svg .f-stop { fill: #fbe7e7; stroke: #d3151b; }
+svg .tx-cust { fill: #00806a; } svg .tx-auto { fill: #0b5fbf; } svg .tx-staff { fill: #b35900; } svg .tx-stop { fill: #a50f14; }
+svg .k-cust { fill: #00806a; } svg .k-auto { fill: #0b5fbf; } svg .k-staff { fill: #b35900; } svg .k-stop { fill: #d3151b; }
+svg .mid { text-anchor: middle; } svg .end { text-anchor: end; }
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#474c57"/></marker>
+    <symbol id="i-staff" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.5"/><path d="M3 22c0-5 4-9 9-9s9 4 9 9z"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><path d="M14 1 3 14h7l-1.5 9L21 9h-7z"/></symbol>
+    <symbol id="i-cust" viewBox="0 0 24 24"><path d="M3 3h18v13H10l-6 5v-5H3z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><path d="M7.5 1h9L23 7.5v9L16.5 23h-9L1 16.5v-9z"/></symbol>
+  </defs>
+</svg>
+<section class="page">
+  <header class="top" style="padding:4mm 6mm">
+    <div>
+      <div class="brand" style="margin-bottom:1.6mm"><span>SRI VENKATESHWARA</span><b>MOTORS</b></div>
+      <h1>Enquiry → Customer for life</h1>
+      <p class="sub">The assistant answers in seconds. People close the sale. Reminders bring every vehicle back.</p>
+      <p class="sub2">WhatsApp assistant, leads app and service reminders, as built for the Anekal showroom.</p>
+    </div>
+    <div class="legend" style="grid-template-columns:auto;gap:1.2mm">
+      <span><i style="background:var(--staff)"></i>Staff decision</span>
+      <span><i style="background:var(--auto)"></i>Assistant / automatic</span>
+      <span><i style="background:var(--cust)"></i>Customer</span>
+      <span><i style="background:var(--stop)"></i>Stop / compliance</span>
+      <span><i style="background:var(--learn)"></i>Measure and improve</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2 class="h"><span class="n">1</span>The journey, step by step</h2>
+    <table class="grid">
+      <tr><th style="background:none"></th><th>Discover</th><th>Enquire</th><th>Talk</th><th>Test ride</th><th>Book, deliver</th><th>Service</th><th>Renew</th></tr>
+      <tr><td class="k" style="color:var(--cust)"><i class="ic cust"></i><br><span class="v">Customer</span></td>
+        <td>Maps, Instagram, QR or a friend</td>
+        <td>Taps WhatsApp, walks in, calls</td>
+        <td>Asks in Kannada, Tamil or English</td>
+        <td>Comes with a licence on the day</td>
+        <td>Pays; vehicle with pooja and photo</td>
+        <td>Returns at 1, 6, 12 months</td>
+        <td>Renews insurance yearly</td></tr>
+      <tr class="alt"><td class="k" style="color:var(--auto)"><i class="ic auto"></i><br><span class="v">System</span></td>
+        <td>Tagged links record the channel</td>
+        <td>Lead with source, language</td>
+        <td>Replies in seconds, or hands off</td>
+        <td>Reminder on the day</td>
+        <td>Vehicle record, service dates, review ask</td>
+        <td>Reminder 5 days before; call task at +30</td>
+        <td>Reminder 21 days before due</td></tr>
+      <tr><td class="k" style="color:var(--staff)"><i class="ic staff"></i><br><span class="v">Staff</span></td>
+        <td>Post, reply to reviews</td>
+        <td>Call within 15 minutes</td>
+        <td>Quote on-road price, finance, exchange</td>
+        <td>Set the date in the app</td>
+        <td>Mark delivered, reg no., consent</td>
+        <td>Log "service done"</td>
+        <td>Log "insurance renewed"</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2 class="h"><span class="n">2</span>Every WhatsApp message</h2>
+    <svg viewBox="0 0 760 232" role="img" aria-label="Message flow from customer to reply or handoff">
+      <rect class="sh f-stop dash" x="4" y="2" width="752" height="28" rx="8"/>
+      <use href="#i-stop" class="k-stop" x="14" y="9" width="14" height="14"/>
+      <text class="t tx-stop" x="36" y="20">Always on: Meta signature check · duplicate filter · STOP honoured · facts only from the site data</text>
+
+      <rect class="sh f-cust" x="4" y="46" width="140" height="60" rx="6"/>
+      <use href="#i-cust" class="k-cust" x="12" y="54" width="14" height="14"/>
+      <text class="t tx-cust" x="32" y="66">1 · Message</text>
+      <text class="s" x="12" y="84">text, button, photo,</text><text class="s" x="12" y="97">voice, location</text>
+
+      <rect class="sh f-auto" x="172" y="46" width="140" height="60" rx="6"/>
+      <use href="#i-auto" class="k-auto" x="180" y="54" width="14" height="14"/>
+      <text class="t tx-auto" x="200" y="66">2 · Lead record</text>
+      <text class="s" x="180" y="84">name, language,</text><text class="s" x="180" y="97">source, campaign</text>
+
+      <polygon class="sh f-stop" points="380,38 432,76 380,114 328,76"/>
+      <text class="t tx-stop mid" x="380" y="80">STOP?</text>
+
+      <rect class="sh f-auto" x="452" y="46" width="152" height="60" rx="6"/>
+      <use href="#i-auto" class="k-auto" x="460" y="54" width="14" height="14"/>
+      <text class="t tx-auto" x="480" y="66">3 · Assistant</text>
+      <text class="s" x="460" y="84">last 20 messages +</text><text class="s" x="460" y="97">models, prices, hours</text>
+
+      <polygon class="sh f-staff" points="690,38 744,76 690,114 636,76"/>
+      <text class="t tx-staff mid" x="690" y="73">Needs a</text><text class="t tx-staff mid" x="690" y="87">person?</text>
+
+      <polygon class="sh f-stop" points="315,150 431,150 445,164 445,210 431,224 315,224 301,210 301,164"/>
+      <use href="#i-stop" class="k-stop" x="334" y="158" width="14" height="14"/>
+      <text class="t tx-stop" x="354" y="170">Opted out</text>
+      <text class="s mid" x="373" y="190">confirm, cancel</text><text class="s mid" x="373" y="203">reminders</text>
+
+      <rect class="sh f-auto" x="462" y="150" width="144" height="74" rx="6"/>
+      <use href="#i-auto" class="k-auto" x="470" y="158" width="14" height="14"/>
+      <text class="t tx-auto" x="490" y="170">4a · Reply</text>
+      <text class="s" x="470" y="188">in seconds,</text><text class="s" x="470" y="201">in their language,</text><text class="s" x="470" y="214">up to 3 tap buttons</text>
+
+      <rect class="sh f-staff" x="614" y="150" width="142" height="74" rx="6"/>
+      <use href="#i-staff" class="k-staff" x="622" y="158" width="14" height="14"/>
+      <text class="t tx-staff" x="642" y="170">4b · Handoff</text>
+      <text class="s" x="622" y="188">to staff: Needs reply</text><text class="s" x="622" y="201">on Today list;</text><text class="s" x="622" y="214">assistant stops</text>
+
+      <path class="ar" d="M144,76 H170"/><path class="ar" d="M312,76 H326"/><path class="ar" d="M432,76 H450"/><path class="ar" d="M604,76 H634"/>
+      <path class="ar d" d="M380,114 V148"/><text class="s" x="388" y="134">yes</text>
+      <path class="ar" d="M690,114 V128 H534 V148"/><text class="s" x="600" y="124">no</text>
+      <path class="ar d" d="M744,76 H750 V148"/><text class="s end" x="746" y="128">yes</text>
+    </svg>
+    <p class="mute" style="margin:1.4mm 0 0">Photos, voice notes, assistant errors and assistant-off customers land in "Needs reply". Everyone gets a reply.</p>
+  </section>
+
+  <div class="row c3">
+    <div class="col auto">
+      <h3>Assistant stays true</h3>
+      <ul class="dots">
+        <li><b>Facts only</b> from the site's model, price and hours data; prices "indicative starting ex-showroom".</li>
+        <li><b>Leaves</b> on-road prices, offers, EMI, exchange, stock, delivery dates and staff names to the team.</li>
+        <li><b>Never asks</b> for payment, OTP, card, bank or ID numbers.</li>
+        <li><b>Business only:</b> TVS buying, test rides, service, directions. One short question, in their language.</li>
+      </ul>
+    </div>
+    <div class="col staff">
+      <h3>A person steps in when</h3>
+      <ul class="dots">
+        <li><b>Money:</b> on-road price, finance, EMI, exchange, booking amount.</li>
+        <li><b>Commitment:</b> booking, delivery date, service slot.</li>
+        <li><b>Feelings:</b> complaint, upset, asks for a person.</li>
+        <li><b>Unknown:</b> not in the facts.</li>
+        <li><b>No message possible:</b> 24 h passed with no consent or template: call task.</li>
+      </ul>
+    </div>
+    <div class="col stop">
+      <h3>How we keep trust</h3>
+      <ul class="dots">
+        <li><b>STOP</b> (or ಬೇಡ, வேண்டாம்) ends reminders; START restarts.</li>
+        <li><b>Consent first:</b> templates only to those who agreed, with how recorded.</li>
+        <li><b>Reviews:</b> same link to every buyer; nothing given in return.</li>
+        <li><b>Delete on request:</b> one action erases customer and history (DPDP Act from May 2027).</li>
+        <li><b>Staff PIN</b> login; Meta-signed webhook only.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="foot folio"><span><b>Over the page:</b> after the sale, missed calls, lead stages, lead sources, what to measure, the first 90 days.</span><span>1 / 2</span></footer>
+</section>
+<section class="page">
+  <header class="top" style="padding:3.6mm 6mm">
+    <div>
+      <div class="brand" style="margin-bottom:1.4mm"><span>SRI VENKATESHWARA</span><b>MOTORS</b></div>
+      <h1 style="font-size:16pt">After the first chat</h1>
+    </div>
+    <div class="legend" style="grid-template-columns:auto auto auto">
+      <span><i style="background:var(--staff)"></i>Staff decision</span>
+      <span><i style="background:var(--auto)"></i>Assistant / automatic</span>
+      <span><i style="background:var(--cust)"></i>Customer</span>
+      <span><i style="background:var(--stop)"></i>Stop / compliance</span>
+      <span><i style="background:var(--learn)"></i>Measure and improve</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2 class="h"><span class="n">3</span>After the sale: petrol model, from the delivery day</h2>
+    <svg viewBox="0 0 760 130" role="img" aria-label="Timeline of service and insurance reminders">
+      <line class="ar" x1="4" y1="30" x2="756" y2="30" style="stroke:#0e1014;stroke-width:2"/>
+      <rect class="sh f-cust" x="12" y="16" width="96" height="28" rx="14"/><text class="t tx-cust mid" x="60" y="35">Day 0</text>
+      <rect class="sh f-auto" x="134" y="16" width="96" height="28" rx="14"/><text class="t tx-auto mid" x="182" y="35">Day 3</text>
+      <rect class="sh f-auto" x="256" y="16" width="96" height="28" rx="14"/><text class="t tx-auto mid" x="304" y="35">Month 1</text>
+      <rect class="sh f-auto" x="378" y="16" width="96" height="28" rx="14"/><text class="t tx-auto mid" x="426" y="35">Month 6</text>
+      <rect class="sh f-auto" x="500" y="16" width="96" height="28" rx="14"/><text class="t tx-auto mid" x="548" y="35">Month 12</text>
+      <rect class="sh f-auto" x="612" y="16" width="116" height="28" rx="14"/><text class="t tx-auto mid" x="670" y="35">Every 6 months</text>
+      <text class="s mid" x="60" y="60">vehicle added,</text><text class="s mid" x="60" y="72">consent asked</text>
+      <text class="s mid" x="182" y="60">review link,</text><text class="s mid" x="182" y="72">same for all</text>
+      <text class="s mid" x="304" y="60">1st free service</text>
+      <text class="s mid" x="426" y="60">2nd free service</text>
+      <text class="s mid" x="548" y="60">3rd free service</text>
+      <text class="s mid" x="670" y="60">paid service</text>
+
+      <path class="ar d" d="M304,66 V80"/>
+      <rect class="sh f-staff" x="226" y="82" width="156" height="42" rx="6"/>
+      <use href="#i-staff" class="k-staff" x="234" y="90" width="14" height="14"/>
+      <text class="t tx-staff" x="254" y="102">+30 days late</text>
+      <text class="s" x="234" y="117">not serviced: call task</text>
+
+      <path class="ar d" d="M487,82 V47"/>
+      <rect class="sh f-auto" x="420" y="82" width="214" height="42" rx="6"/>
+      <use href="#i-auto" class="k-auto" x="428" y="90" width="14" height="14"/>
+      <text class="t tx-auto" x="448" y="102">21 days before</text>
+      <text class="s" x="428" y="117">own-damage renewal reminder</text>
+    </svg>
+    <p class="rule"><i class="ic auto"></i><span><b>Every service reminder goes 5 days before the date</b>, as a WhatsApp text if they wrote in the last 24 h, else an approved template if they consented, else a call task.</span></p>
+    <p class="mute" style="margin:1.6mm 0 0">Electric models: services at 6 and 12 months, then yearly. Third-party insurance runs 5 years from new.</p>
+  </section>
+
+  <div class="row c2">
+    <section class="card">
+      <h2 class="h"><span class="n">4</span>Missed calls</h2>
+      <svg viewBox="0 0 360 176" role="img" aria-label="Call retry schedule">
+        <rect class="sh f-staff" x="2" y="4" width="80" height="58" rx="6"/><text class="t tx-staff mid" x="42" y="22">1st miss</text><text class="s mid" x="42" y="38">retry</text><text class="s mid" x="42" y="50">tomorrow</text>
+        <rect class="sh f-staff" x="94" y="4" width="80" height="58" rx="6"/><text class="t tx-staff mid" x="134" y="22">2nd miss</text><text class="s mid" x="134" y="38">retry in</text><text class="s mid" x="134" y="50">2 days</text>
+        <rect class="sh f-staff" x="186" y="4" width="80" height="58" rx="6"/><text class="t tx-staff mid" x="226" y="22">3rd miss</text><text class="s mid" x="226" y="38">retry in</text><text class="s mid" x="226" y="50">4 days</text>
+        <rect class="sh f-staff" x="278" y="4" width="80" height="58" rx="6"/><text class="t tx-staff mid" x="318" y="22">4th miss</text><text class="s mid" x="318" y="38">flagged:</text><text class="s mid" x="318" y="50">decide</text>
+        <path class="ar" d="M82,33 H92"/><path class="ar" d="M174,33 H184"/><path class="ar" d="M266,33 H276"/>
+        <path class="ar d" d="M180,62 V78 H89 V96"/><path class="ar d" d="M180,78 H271 V96"/>
+        <text class="s" x="188" y="73">any call</text>
+        <rect class="sh f-cust" x="2" y="98" width="174" height="72" rx="6"/>
+        <use href="#i-cust" class="k-cust" x="10" y="106" width="14" height="14"/>
+        <text class="t tx-cust" x="30" y="118">Answered</text>
+        <text class="s" x="10" y="138">note what they said;</text><text class="s" x="10" y="150">count resets;</text><text class="s" x="10" y="162">new becomes contacted</text>
+        <polygon class="sh f-stop" points="199,98 343,98 358,113 358,155 343,170 199,170 184,155 184,113"/>
+        <use href="#i-stop" class="k-stop" x="213" y="107" width="14" height="14"/>
+        <text class="t tx-stop" x="233" y="119">Wrong number</text>
+        <text class="s mid" x="271" y="143">marked lost:</text><text class="s mid" x="271" y="156">not reachable</text>
+      </svg>
+    </section>
+    <section class="card">
+      <h2 class="h"><span class="n">5</span>Lead stages</h2>
+      <svg viewBox="0 0 360 176" role="img" aria-label="Lead stages">
+        <rect class="sh f-cust" x="4" y="14" width="56" height="32" rx="16"/><text class="t tx-cust mid" x="32" y="34">new</text>
+        <rect class="sh f-staff" x="76" y="14" width="88" height="32" rx="16"/><text class="t tx-staff mid" x="120" y="34">contacted</text>
+        <rect class="sh f-staff" x="180" y="14" width="84" height="32" rx="16"/><text class="t tx-staff mid" x="222" y="34">test ride</text>
+        <rect class="sh f-staff" x="280" y="14" width="72" height="32" rx="16"/><text class="t tx-staff mid" x="316" y="34">booked</text>
+        <rect class="sh f-stop" x="4" y="90" width="56" height="32" rx="16"/><text class="t tx-stop mid" x="32" y="110">lost</text>
+        <rect class="sh f-auto" x="130" y="90" width="84" height="32" rx="16"/><text class="t tx-auto mid" x="172" y="110">service</text>
+        <rect class="sh f-cust" x="264" y="90" width="88" height="32" rx="16"/><text class="t tx-cust mid" x="308" y="110">delivered</text>
+        <path class="ar" d="M60,30 H74"/><path class="ar" d="M164,30 H178"/><path class="ar" d="M264,30 H278"/>
+        <path class="ar" d="M310,46 V88"/><path class="ar" d="M264,106 H216"/>
+        <path class="ar d" d="M104,46 L48,88"/><path class="ar d" d="M24,90 V48"/>
+        <text class="s" x="4" y="142">reason recorded;</text><text class="s" x="4" y="155">writes again → new</text>
+        <text class="s end" x="356" y="142">vehicle and reminders created;</text><text class="s end" x="356" y="155">writes again → service</text>
+      </svg>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2 class="h"><span class="n">6</span>Where leads come from, and how each is counted</h2>
+    <div class="row c5" style="gap:2mm">
+      <div class="col cust" style="padding:2.4mm 2.6mm"><h3>Google</h3><p>Tagged <b>gbp-anekal</b>. Maps calls: profile Performance.</p></div>
+      <div class="col learn" style="padding:2.4mm 2.6mm"><h3>Instagram</h3><p>Bio links, stickers tagged <b>ig-…</b>. Captions can't link.</p></div>
+      <div class="col auto" style="padding:2.4mm 2.6mm"><h3>LinkedIn</h3><p>Company and staff profiles tagged <b>li-…</b>.</p></div>
+      <div class="col staff" style="padding:2.4mm 2.6mm"><h3>QR, cards</h3><p><b>qr-counter</b>, <b>card-&lt;name&gt;</b>, <b>wa-&lt;month&gt;</b></p></div>
+      <div class="col stop" style="padding:2.4mm 2.6mm"><h3>Walk-in</h3><p>Staff pick the source; ask "how did you hear about us?"</p></div>
+    </div>
+  </section>
+
+  <div class="row c2">
+    <section class="card">
+      <h2 class="h"><span class="n">7</span>Measure it (Stats tab)</h2>
+      <div class="row c2" style="gap:2mm">
+        <div class="kpi" style="--c:var(--staff)"><b><i class="ic staff"></i>Not called in a day</b><span>new leads; target 0</span></div>
+        <div class="kpi" style="--c:var(--auto)"><b><i class="ic auto"></i>First reply</b><span>average minutes</span></div>
+        <div class="kpi" style="--c:var(--cust)"><b><i class="ic cust"></i>Lead to booking</b><span>% of leads in the period</span></div>
+        <div class="kpi" style="--c:var(--auto)"><b><i class="ic auto"></i>1st-service return</b><span>% sold 45+ days ago</span></div>
+        <div class="kpi" style="--c:var(--learn)"><b><i class="ic learn"></i>Reminder to visit</b><span>% serviced within 30 days</span></div>
+        <div class="kpi" style="--c:var(--stop)"><b><i class="ic stop"></i>Opt-outs</b><span>rising: too many messages</span></div>
+      </div>
+      <p class="mute" style="margin:2mm 0 0">Formulas: docs/metrics-and-data.md. No reliable benchmark exists: set targets after 8 weeks of your own data.</p>
+    </section>
+    <section class="card">
+      <h2 class="h"><span class="n">8</span>The first 90 days</h2>
+      <div class="row" style="gap:2mm">
+        <div class="phase" style="--t:var(--red-t)"><small>Days 0–30</small><b>Go live</b><br>One name, address, phone; Google profile; WhatsApp number, templates; staff on the app.</div>
+        <div class="phase" style="--t:var(--staff-t)"><small>Days 31–60</small><b>Win back</b><br>Call lapsed service customers; two tagged local activations.</div>
+        <div class="phase" style="--t:var(--cust-t)"><small>Days 61–90</small><b>Set targets</b><br>First KPI review; next festival planned 4–6 weeks ahead.</div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot folio"><span><b>Our aim:</b> a reply in minutes and a call the same day for every enquiry, and a next service date for every vehicle sold.</span><span>Nov 2026 · 2 / 2</span></footer>
+</section>
+</body>
+</html>

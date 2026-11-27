@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import { shot } from '../lib/images';
+
+interface Props {
+  class?: string;
+}
+
+const { class: cls } = Astro.props;
+const bikes = ['raider-125', 'jupiter-125', 'iqube'].map(shot).filter((x) => x !== undefined);
+---
+<div class:list={['ph', cls]} aria-hidden="true">
+  {bikes.map((src) => <Image src={src} alt="" widths={[240, 400]} sizes="14rem" loading="lazy" />)}
+</div>

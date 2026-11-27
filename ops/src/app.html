@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0c10">
+<title>SVM Leads</title>
+<style>
+:root{--ink:#0e1014;--night:#0b0c10;--paper:#f3f3f0;--line:#d9d9d3;--mute:#5b5f66;--red:#d3151b;--ok:#1d7a46;--warn:#9a5b00;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--night);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:12px;align-items:center}
+header h1{font-size:17px;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}header h1 b{color:#fff;background:var(--red);padding:1px 6px;border-radius:4px;margin-left:6px;font-size:13px}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;border-radius:4px;border:1px solid var(--line);background:#fff;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:600}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}.btn.dark{background:var(--night);border-color:var(--night);color:#fff}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.search{width:100%;min-height:44px;border:1px solid var(--line);border-radius:4px;padding:0 12px;background:#fff;margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px;margin-bottom:10px}
+.lead{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.lead .who{min-width:0;cursor:pointer;background:none;border:0;text-align:left;padding:0;display:grid;overflow:hidden}
+.lead .who>.meta,.lead .who>.last{display:block;min-width:0}
+.lead .name{font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lead .meta,.mute{color:var(--mute);font-size:13px}
+.lead .last{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.acts{display:flex;gap:6px}.acts .btn{padding:0 12px}
+.chip{font-size:12px;border-radius:4px;padding:1px 6px;border:1px solid var(--line);white-space:nowrap}
+.chip.att{background:var(--red);color:#fff;border-color:var(--red)}.chip.due{color:var(--warn);border-color:var(--warn)}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs button{min-height:56px;border:0;background:none;font-size:12px;padding:0 2px;font-weight:600;color:var(--mute);cursor:pointer}
+nav.tabs button[aria-current=page]{color:var(--ink);box-shadow:inset 0 3px var(--red)}
+.thread{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;padding:4px 0}
+.msg{max-width:85%;padding:8px 10px;border-radius:4px;white-space:pre-wrap;word-wrap:break-word;font-size:15px}
+.msg.in{background:var(--paper);align-self:flex-start}.msg.out{background:#e7f3ea;align-self:flex-end}.msg.bot{background:#eef0f6}
+.msg small{display:block;color:var(--mute);font-size:11px;margin-top:2px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.field select,.field input,.field textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:#fff}
+textarea{resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:12px}
+.kpi b{display:block;font-size:28px}.kpi span{color:var(--mute);font-size:13px}
+.bars div{display:grid;grid-template-columns:minmax(110px,45%) 1fr 40px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars i{display:block;height:10px;background:var(--ink);border-radius:2px}
+.bars div:first-child i{background:var(--red)}
+h2{font-size:16px;margin:16px 0 8px}
+.lang{display:flex;gap:4px}.lang button{min-height:44px;min-width:44px;border:1px solid #3a3d44;background:none;color:#fff;border-radius:4px;font-weight:600}.lang button[aria-pressed=true]{background:#fff;color:var(--night)}
+.veh{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.veh:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.chip.late{background:var(--warn);color:#fff;border-color:var(--warn)}
+.err{color:var(--red);font-weight:600;min-height:1.2em}
+.login{max-width:360px;margin:15vh auto;padding:0 16px}
+.empty{text-align:center;color:var(--mute);padding:32px 0}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const root = $('#root');
+const STAGES = ['new', 'contacted', 'test-ride', 'booked', 'delivered', 'service', 'lost'];
+const LOST = ['price', 'bought-elsewhere', 'other-brand', 'finance-refused', 'not-reachable', 'postponed', 'other'];
+const T = {
+  en: {
+    today: 'Today', new: 'New', open: 'Open', care: 'Care', all: 'All', stats: 'Stats', add: '+ Add', leads: 'Leads',
+    pin: 'Staff PIN', openApp: 'Open', showroomLeads: 'Showroom leads', search: 'Search name, phone or model', loading: 'Loading…',
+    nothingToday: 'All caught up. Nothing due today.', noLeads: 'No leads here yet. Add one when a customer walks in or calls.', noCare: 'All clear. No service or insurance due in the next few weeks.', noMatch: 'No match. Try the phone number or another spelling.',
+    err: { phone: 'Enter a 10-digit mobile number.', duplicate: 'This number is already in the app. Search for it instead.', window: 'It has been over 24 hours since they wrote. Give them a call instead.', confirm: 'Type the last 4 digits of their number to confirm.', pin: 'That PIN did not match. Try again.', generic: 'Something went wrong. Check the connection and try again.' },
+    needsReply: 'Needs reply', followUp: 'Follow up', botOn: 'assistant on', call: 'Call', back: '← Back', since: 'since',
+    answered: 'Answered', noAnswer: 'No answer', busy: 'Busy', wrong: 'Wrong no.', whatSaid: 'What did they say?',
+    noMsgs: 'No WhatsApp messages.', replyWa: 'Reply on WhatsApp', send: 'Send', over24: 'More than 24 hours since their last message: call them instead.',
+    stage: 'Stage', followOn: 'Follow up on', name: 'Name', model: 'Model', tomorrow: 'Tomorrow', in3: 'In 3 days', nextWeek: 'Next week',
+    whyLost: 'Why lost', notes: 'Notes', botToggle: 'Assistant replies on WhatsApp', save: 'Save', history: 'History', nothingYet: 'Nothing yet.',
+    addLead: 'Add a lead', mobile: 'Mobile', howCame: 'How they came', walkin: 'Walk-in', phoneCall: 'Phone call', referral: 'Referral', other: 'Other', addBtn: 'Add', cancel: 'Cancel',
+    vehicles: 'Vehicles', addVehicle: 'Add vehicle', regNo: 'Registration no.', soldOn: 'Sold on', nextService: 'Next service', insuranceDue: 'Insurance due',
+    serviceDone: 'Service done today', insuranceDone: 'Insurance renewed', servicesDone: 'services done', upcoming: 'Scheduled messages',
+    serviceIn: 'Service', insuranceIn: 'Insurance', optedOut: 'No reminders (opted out)',
+    days: 'days', newLeads: 'new leads', won: 'booked or delivered', callsLogged: 'calls logged', avgReply: 'average first WhatsApp reply', min: 'min',
+    botFirst: 'chats answered first by the assistant', handed: 'handed to staff', errors: 'errors', bySource: 'Leads by source', pipeline: 'Pipeline',
+    modelsAsked: 'Models asked about', perWeek: 'Leads per week', noData: 'No data yet.', siteVisits: 'Website visits (Plausible) →',
+    careTitle: 'Service and insurance', vehiclesSold: 'vehicles on record', svcOverdue: 'services overdue', svcDue: 'services due in 30 days', insDue: 'insurance renewals in 30 days',
+    svcLogged: 'services logged', autoSent: 'reminders sent', optOuts: 'opted out of reminders', gaveUp: 'No answer 4 times', conversion: 'lead to booking',
+    consent: 'Agreed to WhatsApp reminders', consentHow: 'How they agreed', inPerson: 'In person', viaPhone: 'On the phone', viaWa: 'On WhatsApp', viaForm: 'Signed form',
+    erase: 'Delete this customer', eraseHint: 'Deletes the customer, chats, vehicles and reminders for good. Type the last 4 digits of their number:',
+    notCalled: 'new leads not called within a day', firstBack: 'came back for the 1st service', remindBack: 'came for service within 30 days of a reminder', consented: 'agreed to WhatsApp reminders', insOver: 'insurance overdue',
+    kinds: { 'service-due': 'Service reminder', 'insurance-due': 'Insurance reminder', review: 'Review request', 'test-ride': 'Test ride reminder', 'service-lapsed': 'Service lapsed: call' },
+    stages: { new: 'new', contacted: 'contacted', 'test-ride': 'test ride', booked: 'booked', delivered: 'delivered', service: 'service', lost: 'lost' },
+    lost: { price: 'price', 'bought-elsewhere': 'bought elsewhere', 'other-brand': 'other brand', 'finance-refused': 'finance refused', 'not-reachable': 'not reachable', postponed: 'postponed', other: 'other' }
+  },
+  kn: {
+    today: 'ಇಂದು', new: 'ಹೊಸ', open: 'ಚಾಲ್ತಿ', care: 'ಸರ್ವಿಸ್', all: 'ಎಲ್ಲಾ', stats: 'ಅಂಕಿ', add: '+ ಸೇರಿಸಿ', leads: 'ಲೀಡ್ಸ್',
+    pin: 'ಸಿಬ್ಬಂದಿ PIN', openApp: 'ತೆರೆಯಿರಿ', showroomLeads: 'ಶೋರೂಂ ಲೀಡ್ಸ್', search: 'ಹೆಸರು, ಫೋನ್ ಅಥವಾ ಮಾಡೆಲ್ ಹುಡುಕಿ', loading: 'ಲೋಡ್ ಆಗುತ್ತಿದೆ…',
+    nothingToday: 'ಎಲ್ಲಾ ಮುಗಿದಿದೆ. ಇಂದು ಮಾಡಬೇಕಾದ್ದು ಏನೂ ಇಲ್ಲ.', noLeads: 'ಇಲ್ಲಿ ಇನ್ನೂ ಲೀಡ್ ಇಲ್ಲ. ಗ್ರಾಹಕರು ಬಂದಾಗ ಅಥವಾ ಕಾಲ್ ಮಾಡಿದಾಗ ಸೇರಿಸಿ.', noCare: 'ಎಲ್ಲಾ ಸರಿ. ಮುಂದಿನ ಕೆಲವು ವಾರ ಸರ್ವಿಸ್ ಅಥವಾ ಇನ್ಶೂರೆನ್ಸ್ ಬಾಕಿ ಇಲ್ಲ.', noMatch: 'ಸಿಗಲಿಲ್ಲ. ಫೋನ್ ನಂಬರ್ ಅಥವಾ ಬೇರೆ ಸ್ಪೆಲ್ಲಿಂಗ್ ಪ್ರಯತ್ನಿಸಿ.',
+    err: { phone: '10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ಹಾಕಿ.', duplicate: 'ಈ ನಂಬರ್ ಈಗಾಗಲೇ ಆ್ಯಪ್‌ನಲ್ಲಿ ಇದೆ. ಹುಡುಕಿ ನೋಡಿ.', window: 'ಅವರು ಬರೆದು 24 ಗಂಟೆ ಆಗಿದೆ. ಒಂದು ಕಾಲ್ ಮಾಡಿ.', confirm: 'ಖಚಿತಪಡಿಸಲು ಅವರ ನಂಬರ್‌ನ ಕೊನೆಯ 4 ಅಂಕಿ ಬರೆಯಿರಿ.', pin: 'PIN ಹೊಂದಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', generic: 'ಏನೋ ತಪ್ಪಾಯಿತು. ನೆಟ್‌ವರ್ಕ್ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.' },
+    needsReply: 'ಉತ್ತರ ಬೇಕು', followUp: 'ಫಾಲೋ ಅಪ್', botOn: 'ಸಹಾಯಕ ಆನ್', call: 'ಕಾಲ್', back: '← ಹಿಂದೆ', since: 'ಆರಂಭ',
+    answered: 'ಮಾತಾಡಿದರು', noAnswer: 'ಎತ್ತಲಿಲ್ಲ', busy: 'ಬ್ಯುಸಿ', wrong: 'ತಪ್ಪು ನಂಬರ್', whatSaid: 'ಅವರು ಏನು ಹೇಳಿದರು?',
+    noMsgs: 'ವಾಟ್ಸಾಪ್ ಮೆಸೇಜ್ ಇಲ್ಲ.', replyWa: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಉತ್ತರಿಸಿ', send: 'ಕಳಿಸಿ', over24: 'ಕೊನೆಯ ಮೆಸೇಜ್ ಬಂದು 24 ಗಂಟೆ ಆಗಿದೆ: ಕಾಲ್ ಮಾಡಿ.',
+    stage: 'ಹಂತ', followOn: 'ಫಾಲೋ ಅಪ್ ದಿನ', name: 'ಹೆಸರು', model: 'ಮಾಡೆಲ್', tomorrow: 'ನಾಳೆ', in3: '3 ದಿನದಲ್ಲಿ', nextWeek: 'ಮುಂದಿನ ವಾರ',
+    whyLost: 'ಯಾಕೆ ಹೋಯಿತು', notes: 'ಟಿಪ್ಪಣಿ', botToggle: 'ಸಹಾಯಕ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಉತ್ತರಿಸಲಿ', save: 'ಉಳಿಸಿ', history: 'ಇತಿಹಾಸ', nothingYet: 'ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.',
+    addLead: 'ಲೀಡ್ ಸೇರಿಸಿ', mobile: 'ಮೊಬೈಲ್', howCame: 'ಹೇಗೆ ಬಂದರು', walkin: 'ನೇರವಾಗಿ ಬಂದರು', phoneCall: 'ಫೋನ್ ಕಾಲ್', referral: 'ಪರಿಚಯದವರು', other: 'ಬೇರೆ', addBtn: 'ಸೇರಿಸಿ', cancel: 'ರದ್ದು',
+    vehicles: 'ಗಾಡಿಗಳು', addVehicle: 'ಗಾಡಿ ಸೇರಿಸಿ', regNo: 'ರಿಜಿಸ್ಟ್ರೇಶನ್ ನಂಬರ್', soldOn: 'ಮಾರಿದ ದಿನ', nextService: 'ಮುಂದಿನ ಸರ್ವಿಸ್', insuranceDue: 'ಇನ್ಶೂರೆನ್ಸ್ ಬಾಕಿ',
+    serviceDone: 'ಇಂದು ಸರ್ವಿಸ್ ಆಯಿತು', insuranceDone: 'ಇನ್ಶೂರೆನ್ಸ್ ರಿನ್ಯೂ ಆಯಿತು', servicesDone: 'ಸರ್ವಿಸ್ ಆಗಿದೆ', upcoming: 'ಹೋಗಲಿರುವ ಮೆಸೇಜ್‌ಗಳು',
+    serviceIn: 'ಸರ್ವಿಸ್', insuranceIn: 'ಇನ್ಶೂರೆನ್ಸ್', optedOut: 'ರಿಮೈಂಡರ್ ಬೇಡ ಅಂದಿದ್ದಾರೆ',
+    days: 'ದಿನ', newLeads: 'ಹೊಸ ಲೀಡ್ಸ್', won: 'ಬುಕ್ ಅಥವಾ ಡೆಲಿವರಿ', callsLogged: 'ಕಾಲ್‌ಗಳು', avgReply: 'ಮೊದಲ ವಾಟ್ಸಾಪ್ ಉತ್ತರಕ್ಕೆ ಸರಾಸರಿ', min: 'ನಿಮಿಷ',
+    botFirst: 'ಸಹಾಯಕ ಮೊದಲು ಉತ್ತರಿಸಿದ ಚಾಟ್', handed: 'ಸಿಬ್ಬಂದಿಗೆ ವರ್ಗಾವಣೆ', errors: 'ದೋಷ', bySource: 'ಎಲ್ಲಿಂದ ಬಂದ ಲೀಡ್ಸ್', pipeline: 'ಹಂತವಾರು',
+    modelsAsked: 'ಕೇಳಿದ ಮಾಡೆಲ್‌ಗಳು', perWeek: 'ವಾರಕ್ಕೆ ಲೀಡ್ಸ್', noData: 'ಇನ್ನೂ ಡೇಟಾ ಇಲ್ಲ.', siteVisits: 'ವೆಬ್‌ಸೈಟ್ ಭೇಟಿಗಳು (Plausible) →',
+    careTitle: 'ಸರ್ವಿಸ್ ಮತ್ತು ಇನ್ಶೂರೆನ್ಸ್', vehiclesSold: 'ದಾಖಲಾದ ಗಾಡಿಗಳು', svcOverdue: 'ತಡವಾದ ಸರ್ವಿಸ್', svcDue: '30 ದಿನದಲ್ಲಿ ಸರ್ವಿಸ್', insDue: '30 ದಿನದಲ್ಲಿ ಇನ್ಶೂರೆನ್ಸ್',
+    svcLogged: 'ಆದ ಸರ್ವಿಸ್', autoSent: 'ಕಳಿಸಿದ ರಿಮೈಂಡರ್', optOuts: 'ರಿಮೈಂಡರ್ ಬೇಡ ಅಂದವರು', gaveUp: '4 ಸಲ ಎತ್ತಲಿಲ್ಲ', conversion: 'ಲೀಡ್‌ನಿಂದ ಬುಕ್',
+    consent: 'ವಾಟ್ಸಾಪ್ ರಿಮೈಂಡರ್‌ಗೆ ಒಪ್ಪಿದ್ದಾರೆ', consentHow: 'ಹೇಗೆ ಒಪ್ಪಿದರು', inPerson: 'ನೇರವಾಗಿ', viaPhone: 'ಫೋನ್‌ನಲ್ಲಿ', viaWa: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ', viaForm: 'ಫಾರ್ಮ್‌ಗೆ ಸಹಿ',
+    erase: 'ಈ ಗ್ರಾಹಕರನ್ನು ಅಳಿಸಿ', eraseHint: 'ಗ್ರಾಹಕರು, ಚಾಟ್, ಗಾಡಿ ಮತ್ತು ರಿಮೈಂಡರ್ ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುತ್ತದೆ. ಅವರ ನಂಬರ್‌ನ ಕೊನೆಯ 4 ಅಂಕಿ ಬರೆಯಿರಿ:',
+    notCalled: 'ಒಂದು ದಿನದಲ್ಲಿ ಕಾಲ್ ಮಾಡದ ಹೊಸ ಲೀಡ್ಸ್', firstBack: '1ನೇ ಸರ್ವಿಸ್‌ಗೆ ಬಂದವರು', remindBack: 'ರಿಮೈಂಡರ್ ನಂತರ 30 ದಿನದಲ್ಲಿ ಸರ್ವಿಸ್‌ಗೆ ಬಂದವರು', consented: 'ವಾಟ್ಸಾಪ್ ರಿಮೈಂಡರ್‌ಗೆ ಒಪ್ಪಿದವರು', insOver: 'ತಡವಾದ ಇನ್ಶೂರೆನ್ಸ್',
+    kinds: { 'service-due': 'ಸರ್ವಿಸ್ ರಿಮೈಂಡರ್', 'insurance-due': 'ಇನ್ಶೂರೆನ್ಸ್ ರಿಮೈಂಡರ್', review: 'ರಿವ್ಯೂ ಕೇಳುವುದು', 'test-ride': 'ಟೆಸ್ಟ್ ರೈಡ್ ರಿಮೈಂಡರ್', 'service-lapsed': 'ಸರ್ವಿಸ್ ತಪ್ಪಿದೆ: ಕಾಲ್ ಮಾಡಿ' },
+    stages: { new: 'ಹೊಸ', contacted: 'ಮಾತಾಡಿದೆ', 'test-ride': 'ಟೆಸ್ಟ್ ರೈಡ್', booked: 'ಬುಕ್', delivered: 'ಡೆಲಿವರಿ', service: 'ಸರ್ವಿಸ್', lost: 'ಹೋಯಿತು' },
+    lost: { price: 'ಬೆಲೆ', 'bought-elsewhere': 'ಬೇರೆ ಕಡೆ ಖರೀದಿ', 'other-brand': 'ಬೇರೆ ಬ್ರ್ಯಾಂಡ್', 'finance-refused': 'ಫೈನಾನ್ಸ್ ಸಿಗಲಿಲ್ಲ', 'not-reachable': 'ಸಿಗಲಿಲ್ಲ', postponed: 'ಮುಂದೂಡಿದರು', other: 'ಬೇರೆ' }
+  },
+  ta: {
+    today: 'இன்று', new: 'புதிது', open: 'நடப்பு', care: 'சர்வீஸ்', all: 'எல்லாம்', stats: 'எண்கள்', add: '+ சேர்', leads: 'லீட்ஸ்',
+    pin: 'ஊழியர் PIN', openApp: 'திற', showroomLeads: 'ஷோரூம் லீட்ஸ்', search: 'பெயர், ஃபோன் அல்லது மாடல் தேடு', loading: 'ஏற்றுகிறது…',
+    nothingToday: 'எல்லாம் முடிஞ்சது. இன்னைக்கு செய்ய எதுவும் இல்லை.', noLeads: 'இங்கே இன்னும் லீட் இல்லை. வாடிக்கையாளர் வந்தாலோ கால் பண்ணினாலோ சேருங்க.', noCare: 'எல்லாம் சரி. அடுத்த சில வாரங்களில் சர்வீஸ் அல்லது இன்ஷூரன்ஸ் இல்லை.', noMatch: 'கிடைக்கலை. ஃபோன் நம்பர் அல்லது வேறு ஸ்பெல்லிங் முயற்சி பண்ணுங்க.',
+    err: { phone: '10 இலக்க மொபைல் நம்பர் போடுங்க.', duplicate: 'இந்த நம்பர் ஏற்கனவே ஆப்பில் இருக்கு. தேடிப் பாருங்க.', window: 'அவங்க எழுதி 24 மணி நேரம் ஆச்சு. ஒரு கால் பண்ணுங்க.', confirm: 'உறுதிப்படுத்த அவங்க நம்பரின் கடைசி 4 இலக்கம் எழுதுங்க.', pin: 'PIN பொருந்தலை. மறுபடி முயற்சி பண்ணுங்க.', generic: 'ஏதோ தவறு நடந்தது. நெட்வொர்க் பார்த்து மறுபடி முயற்சி பண்ணுங்க.' },
+    needsReply: 'பதில் தேவை', followUp: 'ஃபாலோ அப்', botOn: 'உதவியாளர் ஆன்', call: 'கால்', back: '← பின்', since: 'தொடக்கம்',
+    answered: 'பேசினார்', noAnswer: 'எடுக்கவில்லை', busy: 'பிஸி', wrong: 'தவறான எண்', whatSaid: 'என்ன சொன்னார்கள்?',
+    noMsgs: 'வாட்ஸ்அப் மெசேஜ் இல்லை.', replyWa: 'வாட்ஸ்அப்பில் பதில்', send: 'அனுப்பு', over24: 'கடைசி மெசேஜ் வந்து 24 மணி நேரம் ஆகிவிட்டது: கால் செய்யுங்க.',
+    stage: 'நிலை', followOn: 'ஃபாலோ அப் நாள்', name: 'பெயர்', model: 'மாடல்', tomorrow: 'நாளை', in3: '3 நாளில்', nextWeek: 'அடுத்த வாரம்',
+    whyLost: 'ஏன் போனது', notes: 'குறிப்பு', botToggle: 'உதவியாளர் வாட்ஸ்அப்பில் பதில் சொல்லட்டும்', save: 'சேமி', history: 'வரலாறு', nothingYet: 'இன்னும் எதுவும் இல்லை.',
+    addLead: 'லீட் சேர்', mobile: 'மொபைல்', howCame: 'எப்படி வந்தார்கள்', walkin: 'நேரில் வந்தார்', phoneCall: 'ஃபோன் கால்', referral: 'தெரிந்தவர் மூலம்', other: 'மற்றவை', addBtn: 'சேர்', cancel: 'ரத்து',
+    vehicles: 'வண்டிகள்', addVehicle: 'வண்டி சேர்', regNo: 'பதிவு எண்', soldOn: 'விற்ற நாள்', nextService: 'அடுத்த சர்வீஸ்', insuranceDue: 'இன்ஷூரன்ஸ் நாள்',
+    serviceDone: 'இன்று சர்வீஸ் முடிந்தது', insuranceDone: 'இன்ஷூரன்ஸ் புதுப்பிக்கப்பட்டது', servicesDone: 'சர்வீஸ் முடிந்தது', upcoming: 'போகவிருக்கும் மெசேஜ்கள்',
+    serviceIn: 'சர்வீஸ்', insuranceIn: 'இன்ஷூரன்ஸ்', optedOut: 'நினைவூட்டல் வேண்டாம் என்றார்',
+    days: 'நாள்', newLeads: 'புதிய லீட்ஸ்', won: 'புக் அல்லது டெலிவரி', callsLogged: 'கால்கள்', avgReply: 'முதல் வாட்ஸ்அப் பதிலுக்கு சராசரி', min: 'நிமிடம்',
+    botFirst: 'உதவியாளர் முதலில் பதிலளித்த சாட்', handed: 'ஊழியருக்கு மாற்றியது', errors: 'பிழை', bySource: 'எங்கிருந்து வந்த லீட்ஸ்', pipeline: 'நிலைவாரியாக',
+    modelsAsked: 'கேட்ட மாடல்கள்', perWeek: 'வாரத்துக்கு லீட்ஸ்', noData: 'இன்னும் தரவு இல்லை.', siteVisits: 'வெப்சைட் வருகை (Plausible) →',
+    careTitle: 'சர்வீஸ் மற்றும் இன்ஷூரன்ஸ்', vehiclesSold: 'பதிவான வண்டிகள்', svcOverdue: 'தாமதமான சர்வீஸ்', svcDue: '30 நாளில் சர்வீஸ்', insDue: '30 நாளில் இன்ஷூரன்ஸ்',
+    svcLogged: 'முடிந்த சர்வீஸ்', autoSent: 'அனுப்பிய நினைவூட்டல்', optOuts: 'நினைவூட்டல் வேண்டாம் என்றவர்கள்', gaveUp: '4 முறை எடுக்கவில்லை', conversion: 'லீடிலிருந்து புக்',
+    consent: 'வாட்ஸ்அப் நினைவூட்டலுக்கு ஒப்புக்கொண்டார்', consentHow: 'எப்படி ஒப்புக்கொண்டார்', inPerson: 'நேரில்', viaPhone: 'ஃபோனில்', viaWa: 'வாட்ஸ்அப்பில்', viaForm: 'படிவத்தில் கையெழுத்து',
+    erase: 'இந்த வாடிக்கையாளரை நீக்கு', eraseHint: 'வாடிக்கையாளர், சாட், வண்டி, நினைவூட்டல் எல்லாம் நிரந்தரமாக நீக்கப்படும். அவர்கள் எண்ணின் கடைசி 4 இலக்கங்களை எழுதுங்க:',
+    notCalled: 'ஒரு நாளில் கால் செய்யாத புதிய லீட்ஸ்', firstBack: '1வது சர்வீஸுக்கு வந்தவர்கள்', remindBack: 'நினைவூட்டலுக்குப் பின் 30 நாளில் சர்வீஸுக்கு வந்தவர்கள்', consented: 'வாட்ஸ்அப் நினைவூட்டலுக்கு ஒப்புக்கொண்டவர்கள்', insOver: 'தாமதமான இன்ஷூரன்ஸ்',
+    kinds: { 'service-due': 'சர்வீஸ் நினைவூட்டல்', 'insurance-due': 'இன்ஷூரன்ஸ் நினைவூட்டல்', review: 'ரிவ்யூ கேட்பது', 'test-ride': 'டெஸ்ட் ரைடு நினைவூட்டல்', 'service-lapsed': 'சர்வீஸ் தவறியது: கால் செய்யுங்க' },
+    stages: { new: 'புதிது', contacted: 'பேசியாச்சு', 'test-ride': 'டெஸ்ட் ரைடு', booked: 'புக்', delivered: 'டெலிவரி', service: 'சர்வீஸ்', lost: 'போனது' },
+    lost: { price: 'விலை', 'bought-elsewhere': 'வேறு இடத்தில் வாங்கினார்', 'other-brand': 'வேறு பிராண்ட்', 'finance-refused': 'ஃபைனான்ஸ் கிடைக்கவில்லை', 'not-reachable': 'தொடர்பு இல்லை', postponed: 'தள்ளிவைத்தார்', other: 'மற்றவை' }
+  }
+};
+const store = { get: (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+let lang = store.get('lang', 'en'), view = store.get('view', 'today'), q = '';
+if (!T[lang]) lang = 'en';
+const t = (k) => T[lang][k] ?? T.en[k];
+const VIEWS = ['today', 'new', 'open', 'care', 'all', 'stats'];
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, { ...opts, headers: { 'content-type': 'application/json' }, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && path !== '/api/login') { login(); throw new Error('login'); }
+  if (!res.ok) throw new Error((data.code && T[lang].err[data.code]) || T[lang].err.generic);
+  return data;
+}
+
+const phoneFmt = (p) => p.startsWith('91') ? '+91 ' + p.slice(2, 7) + ' ' + p.slice(7) : '+' + p;
+const today = () => new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+const plusDays = (n) => new Date(Date.now() + 330 * 60000 + n * 86400000).toISOString().slice(0, 10);
+const locale = () => (lang === 'en' ? 'en-IN' : lang + '-IN');
+const when = (s) => s ? new Date(s.replace(' ', 'T') + 'Z').toLocaleString(locale(), { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+const day = (d) => d ? new Date(d + 'T00:00:00Z').toLocaleDateString(locale(), { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }) : '';
+const ageMin = (s) => s ? Math.round((Date.now() - Date.parse(s.replace(' ', 'T') + 'Z')) / 60000) : null;
+
+function shell(content, title) {
+  document.documentElement.lang = lang;
+  root.innerHTML = `<header><h1>${esc(title || 'SVM')}${title ? '' : `<b>${t('leads')}</b>`}</h1>
+    <div class="lang" role="group" aria-label="Language">${[['en', 'EN'], ['kn', 'ಕ'], ['ta', 'த']].map(([k, l]) => `<button data-lang="${k}" aria-pressed="${k === lang}">${l}</button>`).join('')}</div>
+    <button class="btn dark" id="add">${t('add')}</button></header>
+  <main>${content}</main>
+  <nav class="tabs" aria-label="Views">${VIEWS.map((k) => `<button data-v="${k}" ${k === view ? 'aria-current="page"' : ''}>${t(k)}</button>`).join('')}</nav>`;
+  root.querySelectorAll('nav.tabs button').forEach((b) => b.onclick = () => { view = b.dataset.v; store.set('view', view); render(); });
+  root.querySelectorAll('[data-lang]').forEach((b) => b.onclick = () => { lang = b.dataset.lang; store.set('lang', lang); render(); });
+  $('#add').onclick = addForm;
+}
+
+function login() {
+  root.innerHTML = `<form class="login card" id="f"><h1 style="font-size:20px">${t('showroomLeads')}</h1>
+    <div class="field"><label for="pin">${t('pin')}</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required></div>
+    <p class="err" id="e" role="alert"></p><button class="btn primary" style="width:100%">${t('openApp')}</button></form>`;
+  $('#f').onsubmit = async (ev) => {
+    ev.preventDefault();
+    try { await api('/api/login', { method: 'POST', body: { pin: $('#pin').value } }); render(); }
+    catch (e) { $('#e').textContent = e.message; }
+  };
+  $('#pin').focus();
+}
+
+function chips(l) {
+  const out = [];
+  if (l.attention) {
+    const m = ageMin(l.last_in_at);
+    out.push(`<span class="chip att">${t('needsReply')}${m != null && m < 1440 ? ` · ${m} ${t('min')}` : ''}</span>`);
+  }
+  if (l.next_at && l.next_at <= today()) out.push(`<span class="chip due">${t('followUp')} ${esc(day(l.next_at))}</span>`);
+  if (l.no_answer > 0) out.push(`<span class="chip">${l.no_answer > 3 ? t('gaveUp') : t('noAnswer') + ' ×' + l.no_answer}</span>`);
+  if (l.next_service_on) out.push(`<span class="chip ${l.next_service_on < today() ? 'late' : 'due'}">${t('serviceIn')} ${esc(day(l.next_service_on))}</span>`);
+  if (l.insurance_due_on && l.insurance_due_on <= plusDays(30)) out.push(`<span class="chip ${l.insurance_due_on < today() ? 'late' : 'due'}">${t('insuranceIn')} ${esc(day(l.insurance_due_on))}</span>`);
+  if (l.opted_out) out.push(`<span class="chip">${t('optedOut')}</span>`);
+  return out.join('');
+}
+
+function leadRow(l) {
+  const model = l.vehicle_model || l.model;
+  return `<div class="card lead">
+    <button class="who" data-id="${l.id}">
+      <span class="name">${esc(l.name || phoneFmt(l.phone))}${chips(l)}</span>
+      <span class="meta">${esc([model && 'TVS ' + model, l.reg_no, T[lang].stages[l.stage] || l.stage, l.campaign || l.source, l.bot ? t('botOn') : ''].filter(Boolean).join(' · '))}</span>
+      <span class="last">${esc(l.last_body || l.notes || '')}</span>
+    </button>
+    <span class="acts"><a class="btn" href="tel:+${esc(l.phone)}" aria-label="${t('call')} ${esc(l.name || l.phone)}">${t('call')}</a><a class="btn" href="https://wa.me/${esc(l.phone)}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(l.name || l.phone)}">WA</a></span>
+  </div>`;
+}
+
+async function render() {
+  if (view === 'stats') return statsView();
+  shell(`<input class="search" id="q" type="search" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(q)}"><div id="list"><p class="empty">${t('loading')}</p></div>`);
+  const input = $('#q');
+  if (view === 'care') input.hidden = true;
+  let tm; input.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { q = input.value; load(); }, 250); };
+  load();
+}
+
+async function load() {
+  try {
+    const rows = await api(`/api/leads?view=${view}&q=${encodeURIComponent(view === 'care' ? '' : q)}`);
+    const empty = q && view !== 'care' ? t('noMatch') : view === 'today' ? t('nothingToday') : view === 'care' ? t('noCare') : t('noLeads');
+    $('#list').innerHTML = rows.length ? rows.map(leadRow).join('') : `<p class="empty">${empty}</p>`;
+    root.querySelectorAll('.who').forEach((b) => b.onclick = () => detail(b.dataset.id));
+  } catch (e) { if (e.message !== 'login') $('#list').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+
+function vehicleCard(v) {
+  return `<div class="veh" data-veh="${v.id}">
+    <div class="name">TVS ${esc(v.model || '')} ${v.reg_no ? '· ' + esc(v.reg_no) : ''}</div>
+    <div class="meta">${t('soldOn')} ${esc(day(v.sold_on))} · ${v.services_done} ${t('servicesDone')}</div>
+    <div class="grid" style="margin-top:8px">
+      <div class="field"><label for="reg${v.id}">${t('regNo')}</label><input id="reg${v.id}" value="${esc(v.reg_no || '')}" autocapitalize="characters"></div>
+      <div class="field"><label for="ns${v.id}">${t('nextService')}</label><input id="ns${v.id}" type="date" value="${esc(v.next_service_on || '')}"></div>
+      <div class="field"><label for="ins${v.id}">${t('insuranceDue')}</label><input id="ins${v.id}" type="date" value="${esc(v.insurance_due_on || '')}"></div>
+    </div>
+    <div class="row"><button type="button" class="btn" data-vact="edit">${t('save')}</button><button type="button" class="btn" data-vact="service">${t('serviceDone')}</button><button type="button" class="btn" data-vact="insurance">${t('insuranceDone')}</button></div>
+  </div>`;
+}
+
+async function detail(id) {
+  let d;
+  try { d = await api(`/api/leads/${id}`); } catch (e) { return; }
+  const l = d.lead;
+  shell(`<button class="btn" id="back">${t('back')}</button>
+  <div class="card" style="margin-top:10px">
+    <div class="lead"><div><div class="name" style="font-size:18px">${esc(l.name || phoneFmt(l.phone))}${chips(l)}</div><div class="meta">${esc(phoneFmt(l.phone))} · ${esc(l.campaign || l.source)} · ${t('since')} ${esc(when(l.created_at))}</div></div>
+    <span class="acts"><a class="btn primary" href="tel:+${esc(l.phone)}">${t('call')}</a><a class="btn" href="https://wa.me/${esc(l.phone)}" target="_blank" rel="noopener">WA</a></span></div>
+    <div class="row" aria-label="${t('call')}">${[['answered', t('answered')], ['no-answer', t('noAnswer')], ['busy', t('busy')], ['wrong-number', t('wrong')]].map(([k, x]) => `<button class="btn" data-call="${k}">${x}</button>`).join('')}</div>
+  </div>
+  <div class="card">
+    <div class="thread" id="thread">${d.messages.map((m) => `<div class="msg ${m.dir} ${m.author === 'bot' || m.author === 'auto' ? 'bot' : ''}">${esc(m.body)}<small>${m.author === 'customer' ? '' : esc(m.author) + ' · '}${esc(when(m.at))}${m.status ? ' · ' + esc(m.status) : ''}</small></div>`).join('') || `<p class="mute">${t('noMsgs')}</p>`}</div>
+    ${d.canReply ? `<form id="send" class="row"><label class="field" style="flex:1;margin:0"><span class="mute" style="display:block;margin-bottom:4px">${t('replyWa')}</span><textarea id="body" rows="2" required></textarea></label><button class="btn primary" style="align-self:flex-end">${t('send')}</button></form>` : `<p class="mute">${t('over24')}</p>`}
+    <p class="err" id="se" role="alert"></p>
+  </div>
+  <form class="card" id="edit">
+    <div class="grid">
+      <div class="field"><label for="stage">${t('stage')}</label><select id="stage">${STAGES.map((s) => `<option value="${s}" ${s === l.stage ? 'selected' : ''}>${esc(T[lang].stages[s])}</option>`).join('')}</select></div>
+      <div class="field"><label for="next">${t('followOn')}</label><input id="next" type="date" value="${esc(l.next_at || '')}"></div>
+      <div class="field"><label for="name">${t('name')}</label><input id="name" value="${esc(l.name || '')}"></div>
+      <div class="field"><label for="model">${t('model')}</label><input id="model" value="${esc(l.model || '')}"></div>
+    </div>
+    <div class="row">${[[1, t('tomorrow')], [3, t('in3')], [7, t('nextWeek')]].map(([n, x]) => `<button type="button" class="btn" data-days="${n}">${x}</button>`).join('')}</div>
+    <div class="field" id="lostbox" ${l.stage === 'lost' ? '' : 'hidden'} style="margin-top:10px"><label for="lost">${t('whyLost')}</label><select id="lost"><option value=""></option>${LOST.map((r) => `<option value="${r}" ${r === (l.lost_reason || '').replace(/ /g, '-') ? 'selected' : ''}>${esc(T[lang].lost[r])}</option>`).join('')}</select></div>
+    <div class="field" style="margin-top:10px"><label for="notes">${t('notes')}</label><textarea id="notes" rows="3">${esc(l.notes || '')}</textarea></div>
+    <div class="row"><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="bot" ${l.bot ? 'checked' : ''} style="width:22px;height:22px"> ${t('botToggle')}</label></div>
+    <div class="row" style="align-items:flex-end"><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="consent" ${l.consent_at ? 'checked' : ''} style="width:22px;height:22px"> ${t('consent')}</label>
+      <div class="field"><label for="consentHow">${t('consentHow')}</label><select id="consentHow">${[['in-person', t('inPerson')], ['phone', t('viaPhone')], ['whatsapp', t('viaWa')], ['form', t('viaForm')]].map(([k, x]) => `<option value="${k}" ${k === l.consent_how ? 'selected' : ''}>${x}</option>`).join('')}</select></div></div>
+    <div class="row"><button class="btn primary">${t('save')}</button><span class="mute" id="saved" role="status"></span></div>
+  </form>
+  <div class="card"><h2 style="margin-top:0">${t('vehicles')}</h2>${d.vehicles.map(vehicleCard).join('')}
+    <details style="margin-top:10px"><summary class="btn">${t('addVehicle')}</summary>
+      <div class="grid" style="margin-top:8px">
+        <div class="field"><label for="vm">${t('model')}</label><input id="vm" value="${esc(l.model || '')}"></div>
+        <div class="field"><label for="vr">${t('regNo')}</label><input id="vr" autocapitalize="characters"></div>
+        <div class="field"><label for="vs">${t('soldOn')}</label><input id="vs" type="date" value="${today()}"></div>
+      </div>
+      <div class="row"><button type="button" class="btn primary" id="vadd">${t('addBtn')}</button></div>
+    </details>
+    ${d.jobs.length ? `<h2>${t('upcoming')}</h2>${d.jobs.map((j) => `<div class="mute">${esc(day(j.due_on))} · ${esc(T[lang].kinds[j.kind] || j.kind)}${j.detail ? ' · ' + esc(j.detail) : ''}</div>`).join('')}` : ''}
+  </div>
+  <details class="card"><summary class="btn">${t('erase')}</summary><p class="mute">${t('eraseHint')}</p><div class="row"><input id="erase4" inputmode="numeric" maxlength="4" aria-label="${t('eraseHint')}" style="min-height:44px;width:8em;border:1px solid var(--line);border-radius:4px;padding:0 10px"><button type="button" class="btn primary" id="eraseBtn">${t('erase')}</button></div><p class="err" id="ee" role="alert"></p></details>
+  <div class="card"><h2 style="margin-top:0">${t('history')}</h2>${d.events.map((e) => `<div class="mute">${esc(when(e.at))} · ${esc(e.kind)}${e.detail ? ': ' + esc(e.detail) : ''}</div>`).join('') || `<p class="mute">${t('nothingYet')}</p>`}</div>`, l.name || phoneFmt(l.phone));
+  const th = $('#thread'); th.scrollTop = th.scrollHeight;
+  $('#back').onclick = render;
+  $('#stage').onchange = () => { $('#lostbox').hidden = $('#stage').value !== 'lost'; };
+  root.querySelectorAll('[data-days]').forEach((b) => b.onclick = () => { $('#next').value = plusDays(Number(b.dataset.days)); });
+  root.querySelectorAll('[data-call]').forEach((b) => b.onclick = async () => {
+    const note = b.dataset.call === 'answered' ? (window.prompt(t('whatSaid')) || '') : '';
+    await api(`/api/leads/${id}/call`, { method: 'POST', body: { outcome: b.dataset.call, note } }); detail(id);
+  });
+  root.querySelectorAll('[data-veh]').forEach((box) => box.querySelectorAll('[data-vact]').forEach((b) => b.onclick = async () => {
+    const vid = box.dataset.veh;
+    await api(`/api/vehicles/${vid}`, { method: 'POST', body: { action: b.dataset.vact, reg_no: $('#reg' + vid).value, next_service_on: $('#ns' + vid).value, insurance_due_on: $('#ins' + vid).value } });
+    detail(id);
+  }));
+  $('#eraseBtn').onclick = async () => {
+    try { await api(`/api/leads/${id}`, { method: 'DELETE', body: { confirm: $('#erase4').value } }); render(); }
+    catch (e) { $('#ee').textContent = e.message; }
+  };
+  $('#vadd').onclick = async () => { await api(`/api/leads/${id}/vehicle`, { method: 'POST', body: { model: $('#vm').value, reg_no: $('#vr').value, sold_on: $('#vs').value } }); detail(id); };
+  $('#edit').onsubmit = async (ev) => {
+    ev.preventDefault();
+    try {
+      await api(`/api/leads/${id}`, { method: 'PATCH', body: { stage: $('#stage').value, next_at: $('#next').value, name: $('#name').value || null, model: $('#model').value || null, notes: $('#notes').value || null, lost_reason: $('#stage').value === 'lost' ? ($('#lost').value || null) : null, bot: $('#bot').checked ? 1 : 0, consent: $('#consent').checked, consent_how: $('#consentHow').value, attention: 0 } });
+      detail(id);
+    } catch (e) { $('#saved').textContent = e.message; }
+  };
+  const send = $('#send');
+  if (send) send.onsubmit = async (ev) => {
+    ev.preventDefault();
+    try { await api(`/api/leads/${id}/send`, { method: 'POST', body: { body: $('#body').value } }); detail(id); }
+    catch (e) { $('#se').textContent = e.message; }
+  };
+}
+
+function addForm() {
+  shell(`<form class="card" id="new"><h2 style="margin-top:0">${t('addLead')}</h2>
+    <div class="grid">
+      <div class="field"><label for="phone">${t('mobile')}</label><input id="phone" inputmode="tel" required></div>
+      <div class="field"><label for="nname">${t('name')}</label><input id="nname"></div>
+      <div class="field"><label for="nmodel">${t('model')}</label><input id="nmodel"></div>
+      <div class="field"><label for="src">${t('howCame')}</label><select id="src"><option value="walk-in">${t('walkin')}</option><option value="phone">${t('phoneCall')}</option><option value="referral">${t('referral')}</option><option value="other">${t('other')}</option></select></div>
+    </div>
+    <div class="field" style="margin-top:10px"><label for="nnotes">${t('notes')}</label><textarea id="nnotes" rows="2"></textarea></div>
+    <p class="err" id="ne" role="alert"></p>
+    <div class="row"><button class="btn primary">${t('addBtn')}</button><button type="button" class="btn" id="cancel">${t('cancel')}</button></div></form>`, t('addLead'));
+  $('#cancel').onclick = render;
+  $('#new').onsubmit = async (ev) => {
+    ev.preventDefault();
+    try {
+      const l = await api('/api/leads', { method: 'POST', body: { phone: $('#phone').value, name: $('#nname').value, model: $('#nmodel').value, source: $('#src').value, notes: $('#nnotes').value } });
+      detail(l.id);
+    } catch (e) { $('#ne').textContent = e.message; }
+  };
+}
+
+const bars = (rows) => {
+  const max = Math.max(1, ...rows.map((r) => r.n));
+  return `<div class="bars">${rows.map((r) => `<div><span>${esc(r.key ?? '—')}</span><i style="width:${(r.n / max) * 100}%"></i><b>${r.n}</b></div>`).join('') || `<p class="mute">${t('noData')}</p>`}</div>`;
+};
+
+async function statsView(days = 30) {
+  shell(`<p class="empty">${t('loading')}</p>`);
+  let s;
+  try { s = await api(`/api/stats?days=${days}`); } catch { return; }
+  const n = (k) => (s.byStage.find((r) => r.key === k) || {}).n || 0;
+  const total = s.byStage.reduce((a, r) => a + r.n, 0);
+  const won = n('booked') + n('delivered');
+  const act = (k) => (s.activity.find((r) => r.key === k) || {}).n || 0;
+  const kpi = (v, label) => `<div class="card kpi"><b>${v}</b><span>${label}</span></div>`;
+  const c = s.care || {};
+  $('main').innerHTML = `<div class="row" style="margin:0 0 12px">${[7, 30, 90].map((d) => `<button class="btn ${d === days ? 'dark' : ''}" data-d="${d}">${d} ${t('days')}</button>`).join('')}</div>
+  <div class="kpis">
+    ${kpi(total, t('newLeads'))}${kpi(won, t('won'))}${kpi(total ? Math.round((won / total) * 1000) / 10 + '%' : '—', t('conversion'))}${kpi(act('call'), t('callsLogged'))}
+    ${kpi(s.reply?.avg_minutes != null ? `${s.reply.avg_minutes}<small style="font-size:.45em;font-weight:600"> ${t('min')}</small>` : '—', t('avgReply'))}
+    ${kpi(`${s.reply?.by_bot ?? 0}/${s.reply?.total ?? 0}`, t('botFirst'))}
+    ${kpi(act('handoff'), t('handed') + (act('bot-error') ? ` · ${act('bot-error')} ${t('errors')}` : ''))}
+  </div>
+  <h2>${t('careTitle')}</h2>
+  <div class="kpis">
+    ${kpi(c.vehicles ?? 0, t('vehiclesSold'))}${kpi(c.service_overdue ?? 0, t('svcOverdue'))}${kpi(c.service_due_30 ?? 0, t('svcDue'))}
+    ${kpi(c.not_called_1d ?? 0, t('notCalled'))}
+    ${kpi(c.first_due ? Math.round((c.first_back / c.first_due) * 100) + '%' : '—', t('firstBack') + (c.first_due ? ` (${c.first_back}/${c.first_due})` : ''))}
+    ${kpi(c.svc_reminded ? Math.round((c.svc_reminded_back / c.svc_reminded) * 100) + '%' : '—', t('remindBack') + (c.svc_reminded ? ` (${c.svc_reminded_back}/${c.svc_reminded})` : ''))}
+    ${kpi(c.consented ?? 0, t('consented'))}${kpi(c.insurance_overdue ?? 0, t('insOver'))}
+    ${kpi(c.insurance_due_30 ?? 0, t('insDue'))}${kpi(c.services_logged ?? 0, t('svcLogged'))}${kpi(c.auto_sent ?? 0, t('autoSent'))}${kpi(c.opted_out ?? 0, t('optOuts'))}
+  </div>
+  <div class="card"><h2 style="margin-top:0">${t('bySource')}</h2>${bars(s.bySource.map((r) => ({ key: `${r.key ?? '—'} · ${r.won ?? 0} ${T[lang].stages.booked}`, n: r.n })))}</div>
+  <div class="card"><h2 style="margin-top:0">${t('pipeline')}</h2>${bars(STAGES.map((k) => ({ key: T[lang].stages[k], n: n(k) })))}</div>
+  <div class="card"><h2 style="margin-top:0">${t('modelsAsked')}</h2>${bars(s.byModel)}</div>
+  <div class="card"><h2 style="margin-top:0">${t('perWeek')}</h2>${bars(s.byWeek)}</div>
+  ${s.plausible ? `<a class="btn" href="${esc(s.plausible)}" target="_blank" rel="noopener">${t('siteVisits')}</a>` : ''}`;
+  root.querySelectorAll('[data-d]').forEach((b) => b.onclick = () => statsView(Number(b.dataset.d)));
+}
+
+render();
+</script>
+</body>
+</html>

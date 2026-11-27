@@ -3,12 +3,12 @@ import { cardCopy } from '../../data/card';
 import '../../styles/sections/visit.css';
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
+import Ph from '../Ph.astro';
 import AreaMap from '../AreaMap.astro';
+import ShowroomRows from '../ShowroomRows.astro';
 import { copy, type Lang } from '../../data/i18n';
-import { site, waHref, showrooms, showroomCopy } from '../../data/site';
-import { extra } from '../../data/extra';
+import { waHref, showrooms, showroomCopy } from '../../data/site';
 import { visitCopy, branchPath } from '../../data/copy-visit';
-import { weekDays } from '../../lib/page-helpers';
 import { url } from '../../lib/url';
 import { photo } from '../../lib/photos';
 const storefront = photo('storefront-day');
@@ -19,10 +19,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = copy[lang];
-const x = extra[lang];
 const shc = showroomCopy[lang];
 const v = visitCopy[lang];
-const days = weekDays(lang);
 const open = showrooms.filter((r) => r.status === 'open');
 const soon = showrooms.filter((r) => r.status !== 'open');
 ---
@@ -36,44 +34,26 @@ const soon = showrooms.filter((r) => r.status !== 'open');
       {open.map((r) => (
         <article class="v-main">
           <a href={url(branchPath(lang, r.id))} class="v-photo" tabindex="-1" aria-label={r.area[lang]}>
-            <Image src={storefront} alt="" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 34vw, 100vw" loading="lazy" quality={68} />
+            {storefront ? <Image src={storefront} alt="" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 34vw, 100vw" loading="lazy" quality={68} /> : <Ph class="ph-compact" />}
           </a>
           <div class="v-info">
             <div class="v-top">
               <h3 class="v-name"><a href={url(branchPath(lang, r.id))} aria-label={`${r.area[lang]}, ${v.details}`}>{r.area[lang]}<Icon name="arrow" /></a></h3>
               <p data-open class="v-status" hidden></p>
             </div>
-            <address class="v-address" lang="en">
-              <span>{r.street}<br />{site.locality}, {site.region} {site.postcode}</span>
-              <button type="button" class="v-copy" data-copy={`${site.names.en}, ${r.street}, ${site.locality}, ${site.region} ${site.postcode}`} data-copied={x.copied}>{x.copy}</button>
-            </address>
-            <div class="v-hours">
-              <p class="num text-[0.95rem] text-ink-2 sm:hidden">{cardCopy[lang].hoursText}</p>
-              <ol class="week max-sm:hidden" aria-label={t.visit.hours}>
-                {days.map((d) => (
-                  <li data-day={d.n} class:list={['week-day', d.n === 0 && 'is-sun']}>
-                    <span class="block text-[0.875rem] font-semibold">{d.short}</span>
-                    <span class="num mt-1 block text-[0.85rem] text-ink-3">{d.n === 0 ? '9–5' : '9–7'}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div class="v-actions">
+            <ShowroomRows lang={lang} r={r} hoursText />
+            <div class="v-actions" data-primary-cta>
               <a href={r.directionsUrl} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="pin" />{t.directions}</a>
-              <a href={r.tel} class="btn btn-line"><Icon name="phone" />{t.call}</a>
             </div>
           </div>
         </article>
       ))}
-      <ul class="v-soon">
-        {soon.map((r) => (
-          <li class="v-quiet">
-            <p class="v-quiet-name">{r.area[lang]}</p>
-            <p class="v-quiet-sub">{shc.soon}</p>
-            <a href={waHref(shc.askText.replace('{area}', r.area[lang]))} class="link-arrow" target="_blank" rel="noopener">{shc.ask}<Icon name="arrow" /></a>
-          </li>
-        ))}
-      </ul>
+      {soon.length > 0 && (
+        <div class="v-more">
+          <p class="v-more-text">{cardCopy[lang].more}</p>
+          <a href={waHref(v.askMore)} class="link-arrow" target="_blank" rel="noopener">{shc.ask}<Icon name="arrow" /></a>
+        </div>
+      )}
     </div>
     <AreaMap lang={lang} />
   </div>

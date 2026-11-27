@@ -1,0 +1,407 @@
+{
+  "id": "orbiter",
+  "name": "TVS Orbiter",
+  "segment": "electric",
+  "official": "https://www.tvsmotor.com/electric-scooters/tvs-orbiter",
+  "tagline": "An EV that’s RIGHT For You",
+  "highlights": {
+    "Seat length": "845mm",
+    "Top speed": "68 km/h",
+    "Acceleration 0-40 km/h": "6.8 seconds",
+    "Safety tests": "600+ rigorous safety tests"
+  },
+  "variants": [
+    {
+      "name": "TVS Orbiter V1",
+      "priceBengaluru": 105150,
+      "priceDelhi": 102150,
+      "specs": {
+        "Battery": "1.8 kWH",
+        "IDC Range": "92 km",
+        "Charging 10%-80% (650W Charger Included)": "2 h 00 m",
+        "Charging 10%-80% (Add-On 950W Charger)": "1 h 30 m"
+      }
+    },
+    {
+      "name": "TVS Orbiter V2",
+      "priceBengaluru": 116330,
+      "priceDelhi": 120980,
+      "specs": {
+        "Battery": "3.1 kWH",
+        "IDC Range": "158 km",
+        "Charging 10%-80% (650W Charger Included)": "3 h 30 m",
+        "Charging 10%-80% (Add-On 950W Charger)": "1 h 30 m"
+      }
+    }
+  ],
+  "colours": [
+    {
+      "name": "Martian Copper",
+      "image": "martian-copper.webp",
+      "variants": [
+        "TVS Orbiter V1",
+        "TVS Orbiter V2"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Stellar Silver",
+      "image": "stellar-silver.webp",
+      "variants": [
+        "TVS Orbiter V1",
+        "TVS Orbiter V2"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Neon Sunburst",
+      "image": "neon-sunburst.webp",
+      "variants": [
+        "TVS Orbiter V2"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Cosmic Titanium",
+      "image": "cosmic-titanium.webp",
+      "variants": [
+        "TVS Orbiter V2"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Stratos Blue",
+      "image": "stratos-blue.webp",
+      "variants": [
+        "TVS Orbiter V2"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Lunar Grey",
+      "image": "lunar-grey.webp",
+      "variants": [
+        "TVS Orbiter V2"
+      ],
+      "kind": "bike"
+    }
+  ],
+  "specs": {
+    "Dimensions & comfort": {
+      "Seat length": "845mm",
+      "Footboard": "290mm straight line footboard",
+      "Underseat storage": "34L twin helmet space",
+      "Front wheel": "90/80 - 14 46P, 14\" Front Alloy Wheel"
+    },
+    "Performance": {
+      "Top speed": "68 km/h",
+      "Acceleration 0-40 km/h": "6.8 seconds",
+      "Riding modes": "Eco & City Drive Modes",
+      "Cruise control": "Available",
+      "Hill hold": "Hill Hold Assist",
+      "Reverse parking": "Reverse Parking Assist"
+    },
+    "Electricals": {
+      "Headlamp": "Crystal LED Headlamps",
+      "Lighting": "Front & Rear Combination Lights",
+      "Charging port": "USB Charging Port",
+      "Connectivity app": "SmartXonnect App",
+      "Updates": "Regular OTA updates"
+    },
+    "Motor & performance": {
+      "Motor": "Energy efficient low noise BLDC hub motor (FAQ page)",
+      "Peak power": "2.5 kW (FAQ page)",
+      "Gradeability": "7 degrees with up to 150 kg payload (FAQ page)",
+      "Water wading": "Stagnant water up to 150 mm; key components below the floorboard IP67 rated (FAQ page)"
+    }
+  },
+  "features": [
+    {
+      "title": "Best-in-Class Aerodynamics",
+      "description": "Scooter that improve your range by 10% on every charge.",
+      "group": "Performance"
+    },
+    {
+      "title": "Minimalistic Straight Line Design",
+      "description": "Straight line new age design that makes you stand out.",
+      "group": "Style"
+    },
+    {
+      "title": "Crystal LED Headlamps",
+      "description": "Vibrant look & crystal-clear visibility.",
+      "group": "Style"
+    },
+    {
+      "title": "Front & Rear Combination Lights",
+      "description": "Aesthetics light unit that also gives you wider throw of light on the roads.",
+      "group": "Safety"
+    },
+    {
+      "title": "Visor Design",
+      "description": "Visor design that improves range, lets you see clearly, ride confidently everywhere.",
+      "group": "Style"
+    },
+    {
+      "title": "14\" Front Alloy Wheel",
+      "description": "A wheel setup seen 1st time in scooters, absorbs rough patches like a pro.",
+      "group": "Comfort"
+    },
+    {
+      "title": "Long Flatform Seat",
+      "description": "Gives you extra room (845mm) for your comfortable rides.",
+      "group": "Comfort"
+    },
+    {
+      "title": "Straight Line Footboard",
+      "description": "Spacious (290mm), enough to provide you more space to ride comfortably.",
+      "group": "Comfort"
+    },
+    {
+      "title": "Upright Handlebar",
+      "description": "Experience a comfortable ride thoughtfully designed to accommodate every rider.",
+      "group": "Comfort"
+    },
+    {
+      "title": "Optimal Seat Height",
+      "description": "Ride comfortably with effortless ground reach for enhanced stability and control.",
+      "group": "Comfort"
+    },
+    {
+      "title": "Ground Clearance",
+      "description": "Perfect balance for urban roads & rough terrains.",
+      "group": "Comfort"
+    },
+    {
+      "title": "Twin Helmet Space",
+      "description": "Designed to carry your world on the go (34L).",
+      "group": "Convenience"
+    },
+    {
+      "title": "Cruise Control",
+      "description": "Maintain any speed effortlessly.",
+      "group": "Convenience"
+    },
+    {
+      "title": "Hill Hold Assist",
+      "description": "Halt on slopes handsfree with automated hill hold assist.",
+      "group": "Convenience"
+    },
+    {
+      "title": "Reverse Parking Assist",
+      "description": "Get to park easily even in tight spaces.",
+      "group": "Convenience"
+    },
+    {
+      "title": "USB Charging Port",
+      "description": "Charge your phone anywhere & everywhere.",
+      "group": "Convenience"
+    },
+    {
+      "title": "Easy Access Box",
+      "description": "Get to carry around everything extra wherever you go.",
+      "group": "Convenience"
+    },
+    {
+      "title": "Eco & City Drive Modes",
+      "description": "Switch effortlessly between Eco & City mode and ride efficiently.",
+      "group": "Performance"
+    },
+    {
+      "title": "Turn by Turn Navigation",
+      "description": "Check your route on the go.",
+      "group": "Technology"
+    },
+    {
+      "title": "Incoming Call & Message Alert",
+      "description": "Be connected anywhere and everywhere.",
+      "group": "Technology"
+    },
+    {
+      "title": "Regular OTA updates",
+      "description": "Seamless software upgrades delivered directly to your bike.",
+      "group": "Technology"
+    },
+    {
+      "title": "Live Location",
+      "description": "Real-time location tracking available through your app.",
+      "group": "Technology"
+    },
+    {
+      "title": "Charging Station",
+      "description": "Find nearby EV charging station instantly in your app.",
+      "group": "Technology"
+    },
+    {
+      "title": "Remote Battery Charge Status",
+      "description": "View your battery and trip status updated live on the app.",
+      "group": "Technology"
+    },
+    {
+      "title": "Safety Tests",
+      "description": "600+ rigorous safety tests engineered to deliver a lasting vehicle.",
+      "group": "Safety"
+    },
+    {
+      "title": "Anti-Theft Alert",
+      "description": "Get alerts when your vehicle is tampered with or started without authorization.",
+      "group": "Safety"
+    },
+    {
+      "title": "Geofence",
+      "description": "Set virtual boundary & get alerts outside allowed permitted area.",
+      "group": "Safety"
+    },
+    {
+      "title": "Tow alert",
+      "description": "Instant alert if your vehicle is being moved without permission.",
+      "group": "Safety"
+    },
+    {
+      "title": "Crash & Fall Alert",
+      "description": "Your loved ones get to know your location with an instant SMS.",
+      "group": "Safety"
+    }
+  ],
+  "thirdParty": [
+    {
+      "variant": "TVS Orbiter V1",
+      "label": "Kerb weight",
+      "value": "101 kg",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/orbiter/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/orbiter/specifications"
+    },
+    {
+      "variant": "TVS Orbiter V2",
+      "label": "Kerb weight",
+      "value": "112 kg",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/orbiter/",
+      "confirmedBy": "https://www.zigwheels.com/tvs-bikes/orbiter/specifications/"
+    },
+    {
+      "variant": null,
+      "label": "Torque",
+      "value": "30 Nm",
+      "basis": "unspecified",
+      "source": "https://www.bikedekho.com/tvs/orbiter/specifications",
+      "confirmedBy": "https://www.zigwheels.com/tvs-bikes/orbiter/specifications/"
+    },
+    {
+      "variant": null,
+      "label": "Dimensions (L x W x H)",
+      "value": "1855 x 728 x 1284 mm",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/orbiter/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/orbiter/specifications"
+    },
+    {
+      "variant": null,
+      "label": "Ground clearance",
+      "value": "165 mm",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/orbiter/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/orbiter/specifications"
+    },
+    {
+      "variant": null,
+      "label": "Seat height",
+      "value": "760 mm",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/orbiter/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/orbiter/specifications"
+    },
+    {
+      "variant": null,
+      "label": "Front tyre",
+      "value": "90/80-14",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/orbiter/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/orbiter/specifications"
+    },
+    {
+      "variant": null,
+      "label": "Rear tyre",
+      "value": "90/90-12",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/orbiter/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/orbiter/specifications"
+    },
+    {
+      "variant": null,
+      "label": "Front brake",
+      "value": "Drum",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/orbiter/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/orbiter/specifications"
+    },
+    {
+      "variant": null,
+      "label": "Rear brake",
+      "value": "Drum (CBS)",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/orbiter/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/orbiter/specifications"
+    },
+    {
+      "variant": null,
+      "label": "Braking system",
+      "value": "Synchronized Braking System",
+      "basis": "unspecified",
+      "source": "https://www.zigwheels.com/tvs-bikes/orbiter/specifications/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Front suspension",
+      "value": "Telescopic Fork",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/orbiter/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/orbiter/specifications"
+    },
+    {
+      "variant": null,
+      "label": "Rear suspension",
+      "value": "Dual Shock Absorber",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/orbiter/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/orbiter/specifications"
+    },
+    {
+      "variant": "TVS Orbiter V1",
+      "label": "Range",
+      "value": "86 km",
+      "basis": "claimed",
+      "source": "https://www.bikewale.com/tvs-bikes/orbiter/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/orbiter/specifications"
+    },
+    {
+      "variant": "TVS Orbiter V2",
+      "label": "Range",
+      "value": "158 km",
+      "basis": "claimed",
+      "source": "https://www.bikewale.com/tvs-bikes/orbiter/",
+      "confirmedBy": "https://www.zigwheels.com/tvs-bikes/orbiter/specifications/"
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/orbiter/price-in-bangalore"
+  ],
+  "notes": [
+    "Weight, dimensions, wheelbase, ground clearance figure, rear tyre size and brake details are not published in visible page text. Checked 27 Nov 2026: main page, design, comfort, convenience, connectivity, safety and FAQ pages. The brochure PDF was not opened. The comfort page lists \"Ground Clearance\" as a highlight with no figure.",
+    "Motor torque is not published",
+    "Page structured data lists a 112 kg weight; it is not shown anywhere in visible text, so it was not recorded",
+    "The FAQ page states IDC range of 86 km for TVS Orbiter V1 (1.8 kWh) and 158 km for V2; the main page prints 92 km for V1. The main page figure is recorded; the FAQ figure conflicts",
+    "Page structured data price of 99900 conflicts with the pricing section and was not recorded",
+    "The same colour images are shared by both variants (one side-profile frame per colour, frame 7 of the 24-frame 360 viewer)",
+    "Mileage: only IDC range is printed; no other mileage figure"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/electric-scooters/tvs-orbiter",
+    "https://www.tvsmotor.com/electric-scooters/tvs-orbiter/design-overview",
+    "https://www.tvsmotor.com/electric-scooters/tvs-orbiter/comfort-overview",
+    "https://www.tvsmotor.com/electric-scooters/tvs-orbiter/convenience-overview",
+    "https://www.tvsmotor.com/electric-scooters/tvs-orbiter/connectivity-overview",
+    "https://www.tvsmotor.com/electric-scooters/tvs-orbiter/safety-overview"
+  ]
+}

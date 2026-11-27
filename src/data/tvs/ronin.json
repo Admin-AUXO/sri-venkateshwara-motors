@@ -1,0 +1,359 @@
+{
+  "id": "ronin",
+  "name": "TVS Ronin",
+  "segment": "motorcycle",
+  "official": "https://www.tvsmotor.com/tvs-ronin",
+  "tagline": "Designed to chart the #Unscripted, it's the ultimate modern-retro motorcycle",
+  "highlights": {
+    "Displacement": "225.9 cc",
+    "Max Power": "15.01 kW (20.4 PS) @ 7750 rpm",
+    "Max Torque": "19.93 Nm @ 3750 rpm",
+    "Cooling System": "Oil cooled",
+    "Kerb Weight": "160 kg",
+    "Fuel Tank": "14 litres"
+  },
+  "variants": [
+    {
+      "name": "Base - Lightning Black",
+      "priceBengaluru": 131540,
+      "priceDelhi": 131540
+    },
+    {
+      "name": "Base - Magma Red",
+      "priceBengaluru": 133240,
+      "priceDelhi": 133240
+    },
+    {
+      "name": "Agonda Edition",
+      "priceBengaluru": 134290,
+      "priceDelhi": 135040
+    },
+    {
+      "name": "Base+ - Desert Mirage",
+      "priceBengaluru": 142990,
+      "priceDelhi": 143740
+    },
+    {
+      "name": "Base+ - Sunlit Yellow",
+      "priceBengaluru": 142990,
+      "priceDelhi": 143740
+    },
+    {
+      "name": "Mid - Glacier Silver",
+      "priceBengaluru": 152790,
+      "priceDelhi": 152790
+    },
+    {
+      "name": "Mid - Charcoal Ember",
+      "priceBengaluru": 154090,
+      "priceDelhi": 154090
+    },
+    {
+      "name": "Top - Nimbus Grey",
+      "priceBengaluru": 164890,
+      "priceDelhi": 164890
+    },
+    {
+      "name": "Top - Midnight Blue",
+      "priceBengaluru": 164890,
+      "priceDelhi": 164890
+    }
+  ],
+  "colours": [
+    {
+      "name": "Lightning Black",
+      "image": "lightning-black.webp",
+      "variants": [
+        "Base"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Magma Red",
+      "image": "magma-red.webp",
+      "variants": [
+        "Base"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Agonda White",
+      "image": "agonda-white.webp",
+      "variants": [
+        "Agonda Edition"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Desert Mirage",
+      "image": "desert-mirage.webp",
+      "variants": [
+        "Base+"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Sunlit Yellow",
+      "image": "sunlit-yellow.webp",
+      "variants": [
+        "Base+"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Glacier Silver",
+      "image": "glacier-silver.webp",
+      "variants": [
+        "Mid"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Charcoal Ember",
+      "image": "charcoal-ember.webp",
+      "variants": [
+        "Mid"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Nimbus Grey",
+      "image": "nimbus-grey.webp",
+      "variants": [
+        "Top"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Midnight Blue",
+      "image": "midnight-blue.webp",
+      "variants": [
+        "Top"
+      ],
+      "kind": "bike"
+    }
+  ],
+  "specs": {
+    "Engine": {
+      "Type": "Single Cylinder, 4 Stroke, 4 Valve, SOHC",
+      "Displacement": "225.9 cc",
+      "Cooling System": "Oil cooled",
+      "Max Power": "15.01 kW (20.4 PS) @ 7750 rpm",
+      "Max Torque": "19.93 Nm @ 3750 rpm",
+      "Bore x Stroke": "66 mm x 66 mm"
+    },
+    "Electricals": {
+      "Headlamp": "AHO, LED with \"T\" Shaped Signature Position Lamp",
+      "Brake / Tail Light": "LED",
+      "Turn Signal Lamp": "LED",
+      "Fuel Gauge": "Digital",
+      "Speedometer": "Fully Digital - Connected"
+    },
+    "Dimensions": {
+      "Length": "2040 mm",
+      "Width": "805 mm",
+      "Height": "1170 mm",
+      "Wheel Base": "1357 mm",
+      "Seat Height": "795 mm",
+      "Ground Clearance": "181 mm",
+      "Kerb Weight": "160 kg",
+      "Fuel Tank": "14 litres"
+    },
+    "Chassis & Suspension": {
+      "Frame": "Double Cradle Split Synchro Stiff Frame",
+      "Suspension Type (Front)": "41 mm USD",
+      "Suspension Type (Rear)": "Mono shock with 7 step adjustable preload"
+    },
+    "Tyre, Wheel & Brakes": {
+      "Tyre Size & Type (Front)": "110/70 -17 Tubeless",
+      "Tyre Size & Type (Rear)": "130/70 - 17 Tubeless",
+      "Wheel Type": "9 Spoke Alloy Wheels",
+      "Brake Type & Size (Front)": "300mm Disc",
+      "Brake Type & Size (Rear)": "240mm Disc",
+      "Braking System": "Dual Channel ABS",
+      "ABS Modes": "Rain & Urban mode",
+      "Lever Type": "Adjustable Levers"
+    },
+    "Transmission": {
+      "No. of Gears": "5",
+      "Fuel System": "FI",
+      "Clutch Type": "Assist & Slipper clutch"
+    },
+    "Aesthetics": {
+      "USD": "Black /Bright Gold",
+      "Headlamp Rim": "Black",
+      "Fender Mounting Bracket": "Matt Black",
+      "Muffler End Cap": "Matt Black",
+      "Seat": "Black"
+    }
+  },
+  "features": [
+    {
+      "title": "Lights",
+      "description": "Unique T-Face pilot lamp and powerful all-LED headlamp, with LED turn signal lamps",
+      "group": "Style"
+    },
+    {
+      "title": "All-LED tail lamp",
+      "description": "Sleek design and all-LED tail lamp bring together safety and style",
+      "group": "Style"
+    },
+    {
+      "title": "Custom exhaust",
+      "description": "Custom black exhaust",
+      "group": "Style"
+    },
+    {
+      "title": "Wheels and tyres",
+      "description": "Specially commissioned wide-block tread tyres and first-in-segment machined 9-spoke alloy wheels",
+      "group": "Style"
+    },
+    {
+      "title": "Asymmetric speedometer",
+      "description": "Off-centre speedometer with unique placement that displays regular updates during every ride",
+      "group": "Style"
+    },
+    {
+      "title": "All-new matte graphics",
+      "description": "All-new matte graphics elevate the modern-retro appeal (marked * on the page)",
+      "group": "Style"
+    },
+    {
+      "title": "Premium seats",
+      "description": "Premium seat enhances everyday riding comfort (marked * on the page)",
+      "group": "Style"
+    },
+    {
+      "title": "Bluetooth connectivity",
+      "description": "Stay connected to your bike through your phone, with navigation updates and a complete ride analysis after each ride",
+      "group": "Technology"
+    },
+    {
+      "title": "Voice Assist",
+      "description": "Control your ride through Voice Assist and get real-time updates on navigation, call or SMS alerts, bike health and more",
+      "group": "Technology"
+    },
+    {
+      "title": "Instant call/SMS alerts",
+      "description": "Alerts via Bluetooth every time you receive a call or text",
+      "group": "Technology"
+    },
+    {
+      "title": "DTE - Distance to Empty",
+      "description": "Digital display reminds you when to stop and refuel",
+      "group": "Technology"
+    },
+    {
+      "title": "Gear shift indicator",
+      "description": "Real-time suggestions on gearing up or down at different speeds",
+      "group": "Technology"
+    },
+    {
+      "title": "Side stand engine inhibitor",
+      "description": "If the side stand is down the bike will not start and an indication shows on the display",
+      "group": "Technology"
+    },
+    {
+      "title": "Glide Through Technology (GTT)",
+      "description": "Effortless low-speed riding in traffic by releasing the clutch in 1st, 2nd or 3rd gear",
+      "group": "Performance"
+    },
+    {
+      "title": "Feather Touch ISG",
+      "description": "Start the engine with a light touch and minimal noise",
+      "group": "Performance"
+    },
+    {
+      "title": "Slipper clutch",
+      "description": "Fewer jerks and less clutch use for smoother gear shifts",
+      "group": "Performance"
+    },
+    {
+      "title": "Adjustable levers",
+      "description": "3-step adjustable levers with custom adjustments for clutch and front brake",
+      "group": "Performance"
+    },
+    {
+      "title": "Dual-channel ABS",
+      "description": "Enhances braking confidence and delivers greater control",
+      "group": "Safety"
+    },
+    {
+      "title": "Rain & Urban ABS modes",
+      "description": "Dual-channel ABS with Rain and Urban modes",
+      "group": "Safety"
+    },
+    {
+      "title": "Traction control system",
+      "description": "Helps maintain stability across varied riding conditions",
+      "group": "Safety"
+    },
+    {
+      "title": "Enhanced stability",
+      "description": "Upside-down front suspension allows better control and stability at various speeds",
+      "group": "Comfort"
+    },
+    {
+      "title": "Auxiliary dashboard",
+      "description": "Quick access to the best features through a single screen, with widgets you can add and manage",
+      "group": "Connected (SmartXonnect)"
+    },
+    {
+      "title": "Ride planning tours",
+      "description": "Access or manage day-wise vehicle stats and navigate",
+      "group": "Connected (SmartXonnect)"
+    },
+    {
+      "title": "Last parked location",
+      "description": "Navigates you to the last parked location",
+      "group": "Connected (SmartXonnect)"
+    },
+    {
+      "title": "Ride share",
+      "description": "Post your #Unscripted ride to social media from the app",
+      "group": "Connected (SmartXonnect)"
+    },
+    {
+      "title": "Ride analysis",
+      "description": "Real-time analysis of gear usage, RPM, speed and altitude",
+      "group": "Connected (SmartXonnect)"
+    }
+  ],
+  "thirdParty": [
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "42 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikewale.com/tvs-bikes/ronin/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "42.95 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikedekho.com/tvs/ronin",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "41 kmpl",
+      "basis": "owner-reported",
+      "source": "https://www.bikewale.com/tvs-bikes/ronin/",
+      "confirmedBy": null
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/ronin/price-in-bangalore"
+  ],
+  "notes": [
+    "Mileage figure not printed"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/tvs-ronin",
+    "https://www.tvsmotor.com/tvs-ronin/features",
+    "https://www.tvsmotor.com/tvs-ronin/pricing"
+  ]
+}

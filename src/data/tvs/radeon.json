@@ -1,0 +1,312 @@
+{
+  "id": "radeon",
+  "name": "TVS Radeon",
+  "segment": "motorcycle",
+  "official": "https://www.tvsmotor.com/tvs_radeon",
+  "tagline": "Commuter, Bike of the Year",
+  "highlights": {
+    "Displacement": "109.7 CC",
+    "Max Power": "6.03 kW (8.08 bhp) @7350 rpm",
+    "Max Torque": "8.7 Nm @ 4500 rpm",
+    "Transmission": "4 speed constant mesh",
+    "Kerb weight": "113 kg(Drum) & 115 kg(Disc)"
+  },
+  "variants": [
+    {
+      "name": "All Black Edition",
+      "priceBengaluru": 72950,
+      "priceDelhi": 59950
+    },
+    {
+      "name": "Base Edition",
+      "priceBengaluru": 78550,
+      "priceDelhi": 66950
+    },
+    {
+      "name": "Digi Drum",
+      "priceBengaluru": 81550,
+      "priceDelhi": 79450
+    },
+    {
+      "name": "Digi Disc",
+      "priceBengaluru": 83800,
+      "priceDelhi": 81700
+    }
+  ],
+  "colours": [
+    {
+      "name": "DT Blue Black",
+      "image": "digi-dt-blue-black.webp",
+      "variants": [
+        "Digi Cluster Edition"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "DT Red Black",
+      "image": "digi-dt-red-black.webp",
+      "variants": [
+        "Digi Cluster Edition"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Black",
+      "image": "digi-black.webp",
+      "variants": [
+        "Digi Cluster Edition"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "All Black",
+      "image": "base-all-black.webp",
+      "variants": [
+        "Base Edition"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "StarLight Blue",
+      "image": "base-starlight-blue.webp",
+      "variants": [
+        "Base Edition"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Metal Black",
+      "image": "base-metal-black.webp",
+      "variants": [
+        "Base Edition"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Royal Purple",
+      "image": "base-royal-purple.webp",
+      "variants": [
+        "Base Edition"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Titanium Grey",
+      "image": "base-titanium-grey.webp",
+      "variants": [
+        "Base Edition"
+      ],
+      "kind": "bike"
+    }
+  ],
+  "specs": {
+    "Engine & Transmission": {
+      "Type": "4 Stroke Duralife Engine",
+      "Displacement": "109.7 CC",
+      "EFI System": "Eco-Thrust Fuel Injection",
+      "Emission compliance": "BS VI",
+      "Max. Power": "6.03 kW (8.08 bhp) @7350 rpm",
+      "Max Torque": "8.7 Nm @ 4500 rpm",
+      "Bore X Stroke": "53.5 mm x 48.8 mm",
+      "Compression Ratio": "10.0 : 1",
+      "Starting": "Self start & Kick start",
+      "Transmission": "4 speed constant mesh",
+      "Clutch": "Wet, multiple-disc"
+    },
+    "Chassis, Suspension & Electricals": {
+      "Chassis Type": "Single Cradle Tubular Frame",
+      "Front Suspension": "Telescopic oil damped shock absorber",
+      "Rear Suspension": "5 step adjustable hydraulic shock absorber",
+      "Ignition type": "ECU",
+      "Battery": "12V - 4Ah Maintenance Free (MF)",
+      "Headlamp": "12V - 35/35W Multi-Reflector with LED DRL (5W)",
+      "Taillamp": "12V - 35/35W Multi-Reflector with LED DRL (5W)"
+    },
+    "Wheels, Tyres & Brakes": {
+      "Technology": "Synchronized Braking Technology",
+      "Front Brake": "130 mm, Drum, Internally Expanding",
+      "COTY Edition (Disc)": "240 mm Disc",
+      "Rear Brake": "110 mm, Drum, Internally Expanding",
+      "Wheel Type": "Premium 5-Spoke Alloy",
+      "Front Tyre": "Tubeless - 2.75 x 18 size",
+      "Rear Tyre": "Tubeless - 3.00 x 18 size"
+    },
+    "Dimensions & weight": {
+      "Length": "2025 mm",
+      "Width": "705 mm",
+      "Height": "1080 mm",
+      "Wheel base": "1265 mm",
+      "Ground Clearance": "180 mm",
+      "Kerb weight": "113 kg(Drum) & 115 kg(Disc)"
+    }
+  },
+  "features": [
+    {
+      "title": "Clock, Service Indicator",
+      "description": "Never miss your important meetings or service schedule (Digi Cluster Edition reverse LCD cluster)",
+      "group": "Digital"
+    },
+    {
+      "title": "Low Fuel Indication",
+      "description": "Indicates to rush to your nearest petrol bunk",
+      "group": "Digital"
+    },
+    {
+      "title": "Real Time Mileage Display",
+      "description": "Allows you to control your mileage based on your riding conditions",
+      "group": "Digital"
+    },
+    {
+      "title": "USB Charger",
+      "description": "Stay connected. Charge your phone on the go",
+      "group": "Convenience"
+    },
+    {
+      "title": "Convenient All Gear Self Start",
+      "description": "Start your motorcycle at any time, any gear",
+      "group": "Convenience"
+    },
+    {
+      "title": "MF Battery",
+      "description": "Maintenance Free battery for better performance and longer life",
+      "group": "Convenience"
+    },
+    {
+      "title": "Pillion Grabrail with carrier",
+      "description": "Ease of carrying luggage",
+      "group": "Convenience"
+    },
+    {
+      "title": "Lady pillion handle with hook",
+      "description": "Comfort for female pillion riders while you also carry your daily essentials",
+      "group": "Convenience"
+    },
+    {
+      "title": "Chrome Bezel Headlamp with DRL",
+      "description": "Multi facet reflector with LED DRL",
+      "group": "Style"
+    },
+    {
+      "title": "Car like Speedometer",
+      "description": "Chrome mounted meter",
+      "group": "Style"
+    },
+    {
+      "title": "Sturdy Metal Built with Chrome Accent",
+      "description": "Classic look with solid build",
+      "group": "Style"
+    },
+    {
+      "title": "Highest Ground Clearance & Longest Wheel Base",
+      "description": "Better stability and comfort",
+      "group": "Comfort"
+    },
+    {
+      "title": "Perfect Seat Height",
+      "description": "Apt seat height with narrow sides for a commanding posture",
+      "group": "Comfort"
+    },
+    {
+      "title": "Largest Cushion Seat",
+      "description": "Comfortable ride for you and your loved ones",
+      "group": "Comfort"
+    },
+    {
+      "title": "Solid Suspension with Chrome Shrouds",
+      "description": "For maximum comfort and longevity",
+      "group": "Comfort"
+    },
+    {
+      "title": "Bigger Wheels (Size 18)",
+      "description": "Better stability, comfort and grip on road",
+      "group": "Comfort"
+    },
+    {
+      "title": "Long Lasting Dura-Life Engine",
+      "description": "Ensures high mileage and performance for years",
+      "group": "Performance"
+    },
+    {
+      "title": "Super Strong Box Iron Chassis",
+      "description": "Everlasting superior strength of the vehicle",
+      "group": "Performance"
+    },
+    {
+      "title": "Unique Impact Resistant (UIR) Design",
+      "description": "Safety from scratch and breakage",
+      "group": "Performance"
+    },
+    {
+      "title": "Synchronized Braking Technology (SBT)",
+      "description": "Advanced braking ensuring shorter braking distance",
+      "group": "Safety"
+    },
+    {
+      "title": "Side Stand Indicator with Beeper",
+      "description": "Smart alert system reminds you to fold the side stand (beeper not part of standard fitment)",
+      "group": "Safety"
+    },
+    {
+      "title": "Full Chrome Metal Exhaust",
+      "description": "Chrome silencer shielding the exhaust",
+      "group": "Safety"
+    },
+    {
+      "title": "High Performance Dura Grip Tyres",
+      "description": "Enhanced grip and improved fuel efficiency",
+      "group": "Safety"
+    },
+    {
+      "title": "Unbreakable turn signal mounting",
+      "description": "Super twistable indicators for less damage",
+      "group": "Safety"
+    }
+  ],
+  "thirdParty": [
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "63 kmpl",
+      "basis": "owner-reported",
+      "source": "https://www.bikewale.com/tvs-bikes/radeon/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "73.68 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikedekho.com/tvs/radeon",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Fuel tank capacity",
+      "value": "10 litres",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/radeon/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/radeon"
+    },
+    {
+      "variant": null,
+      "label": "Top speed",
+      "value": "90 kmph",
+      "basis": "claimed",
+      "source": "https://www.bikewale.com/tvs-bikes/radeon/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/radeon"
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/radeon/price-in-bangalore"
+  ],
+  "notes": [
+    "Single spec table is printed (Digi Cluster Edition); no separate Base Edition or All Black table",
+    "Delhi prices on the Radeon price page (Digi Drum 79,450 / Digi Disc 81,700) differ from the New Radeon page (Digi Drum 70,100 / Digi Disc 73,100); each recorded as printed",
+    "Mileage figure not printed",
+    "Fuel tank capacity not printed"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/tvs_radeon",
+    "https://www.tvsmotor.com/tvs-radeon/price-in-delhi"
+  ]
+}

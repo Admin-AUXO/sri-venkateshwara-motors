@@ -1,3 +1,5 @@
+import { waUrl } from '../lib/wa';
+
 export const site = {
   name: 'Sri Venkateshwara Motors',
   names: {
@@ -27,7 +29,7 @@ export const site = {
 
 export const telHref = `tel:${site.phoneE164}`;
 
-export const waHref = (text: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+export const waHref = (text: string) => waUrl(site.whatsapp, text);
 
 type L = Record<'en' | 'kn' | 'ta', string>;
 

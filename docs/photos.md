@@ -1,10 +1,10 @@
 # Photos: what to shoot and where it goes
 
-The site runs on stand-in photos from the Google listing. Each row below is one photo to take, the file name to save it as, and where the site uses it. Photos with a file name replace their stand-in automatically on the next build (drop them in `src/assets/photos/`). How to take each one is further down.
+Until real photos arrive, every photo slot shows a "photo coming soon" placeholder. Each row below is one photo to take, the file name to save it as, and where the site uses it. A photo saved with its file name replaces the placeholder automatically on the next build (drop it in `src/assets/photos/`). How to take each one is further down.
 
 | Priority | Shot | Save as | Used on the site |
 |---|---|---|---|
-| 1 | Storefront, day (shot 1) | `src/assets/photos/storefront-day.jpg` | Hero, Our showrooms card, Anekal page, WhatsApp/Google link preview |
+| 1 | Storefront, day (shot 1) | `src/assets/photos/storefront-day.jpg` | Our showrooms card, Anekal page, WhatsApp/Google link preview |
 | 1 | Service bay at work (shot 6) | `src/assets/photos/service-bay.jpg` | Service and repairs |
 | 1 | Delivery moment (shot 8) | `src/assets/photos/delivery.jpg` | After you choose, "Bring it home on your day" |
 | 1 | Every new customer (shot 13) | `src/assets/customers/YYYY-MM-firstname-model.jpg` + an entry in `src/data/customers.ts` | "New riders, new stories" (hidden on the live site until the first one) |
@@ -28,14 +28,14 @@ Every Google Business Profile post and photo upload helps ranking (see `local-se
 ## The shots
 
 ### 1. Storefront, day (top priority)
-- **Used for:** the hero on every page, the Visit card, the branch page, and the preview image when the link is shared on WhatsApp.
+- **Used for:** the Our showrooms card, the branch page, and the preview image when the link is shared on WhatsApp.
 - **When:** a bright overcast day, or 8:00–9:30 am or 4:30–5:30 pm, so there are no harsh shadows. The sun should be behind you, not behind the building. Shutter open and lights on.
 - **How:** stand across the road, directly opposite the entrance. Frame the whole signboard ("SRI VENKATESHWARA TVS") plus the entrance and a strip of ground in front. Hold the phone level, not tilted up; step back rather than tilting.
 - **Keep clear:** no vehicle parked across the entrance. Line 4–6 new vehicles neatly in front, all facing the same way.
 - **Takes:** 3 horizontal, 3 vertical, and 1 tighter shot of only the signboard.
 
 ### 2. Storefront, evening
-- **Used for:** an alternative hero for the dark design, and festival posts.
+- **Used for:** festival posts and Google Business Profile updates.
 - **When:** 15–25 minutes after sunset, when the sky is deep blue and the sign and showroom lights are on.
 - **How:** the same position as shot 1. Rest the phone on something steady, or hold your breath while shooting. Night mode on.
 - **Takes:** 3 horizontal, 3 vertical.

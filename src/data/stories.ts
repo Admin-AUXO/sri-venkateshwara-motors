@@ -101,3 +101,6 @@ export const goodDay: Record<Lang, { title: string; body: string; festivals: str
     photo: 'பண்டிகைக்குத் தோரணங்களால் அலங்கரிக்கப்பட்ட ஷோரூம் நுழைவாயில்'
   }
 };
+
+export const defaultModel = 'jupiter-110';
+export const storyModel: Record<string, string> = { commute: 'sport', load: 'xl100', college: 'apache-rtr-160', family: 'jupiter-110', electric: 'iqube' };

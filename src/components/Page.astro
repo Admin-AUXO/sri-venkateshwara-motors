@@ -9,7 +9,8 @@ import { site, showrooms } from '../data/site';
 import { abs, url, noindex } from '../lib/url';
 import { waText, ctaText } from '../data/wa';
 import { extra } from '../data/extra';
-import { buildPics } from '../lib/page-helpers';
+import { modelExtras } from '../lib/model-extras';
+import { buildPics } from '../lib/images';
 import { chooseCopy } from '../data/copy-choose';
 import { photo } from '../lib/photos';
 const storefront = photo('storefront-day');
@@ -41,9 +42,10 @@ const ct = ctaText[lang];
 const x = extra[lang];
 
 const data = {
-  models: models.map((m) => ({ id: m.id, official: m.official, name: m.name, body: m.body, power: m.power, uses: m.uses, from: m.from, engine: engineOf(m, lang), economy: economyOf(m, lang), kmpl: m.kmpl ?? null, kwh: m.kwhPer100 ?? null, pitch: m.pitch[lang], thumb: pics.card[m.id] ?? null, big: pics.big[m.id] ?? null })),
+  models: models.map((m) => ({ id: m.id, official: m.official, name: m.name, body: m.body, power: m.power, uses: m.uses, from: m.from, engine: engineOf(m, lang), economy: economyOf(m, lang), kmpl: m.kmpl ?? null, kwh: m.kwhPer100 ?? null, pitch: m.pitch[lang], thumb: pics.card[m.id] ?? null, big: pics.big[m.id] ?? null, ...modelExtras(m.id, m.power, lang, pics.colours[m.id] ?? []) })),
   hours: site.hours,
   t: {
+    closeUp: cc.closeUp,
     open: t.open,
     closed: t.closed,
     opensAt: t.opensAt,
@@ -72,8 +74,7 @@ const data = {
   wa: site.whatsapp
 };
 
-const storefrontJpg = await getImage({ src: storefront, width: 1200, format: 'jpg' });
-const ogImage = await getImage({ src: storefront, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogSrc = storefront ? (await getImage({ src: storefront, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src : url('/brand/og.png');
 
 const ld = {
   '@context': 'https://schema.org',
@@ -85,7 +86,7 @@ const ld = {
       alternateName: [site.names.kn, site.names.ta, 'Sri Venkateshwara TVS'],
       url: abs('/'),
       logo: abs('/brand/badge.svg'),
-      image: new URL(storefrontJpg.src, Astro.site).href,
+      image: new URL(ogSrc, Astro.site).href,
       telephone: site.phoneE164,
       sameAs: [site.mapsUrl],
       subOrganization: showrooms.filter((r) => r.status === 'open').map((r) => ({ '@id': abs(`/showrooms/${r.id}/#dealer`) }))
@@ -116,7 +117,7 @@ const ld = {
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(ogImage.src, Astro.site).href} />
+    <meta property="og:image" content={new URL(ogSrc, Astro.site).href} />
     <meta property="og:locale" content={here.hreflang.replace('-', '_')} />
     <meta name="geo.region" content="IN-KA" />
     <meta name="geo.placename" content="Anekal" />
@@ -124,7 +125,7 @@ const ld = {
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     <Analytics />
   </head>
-  <body class="pb-20 md:pb-0">
+  <body>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn btn-primary">{({ en: 'Skip to content', kn: 'ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ', ta: 'முக்கிய உள்ளடக்கத்துக்குச் செல்லவும்' })[lang]}</a>
 
     <Header lang={lang} />

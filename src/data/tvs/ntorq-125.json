@@ -1,0 +1,396 @@
+{
+  "id": "ntorq-125",
+  "name": "TVS NTORQ 125",
+  "segment": "scooter",
+  "official": "https://www.tvsmotor.com/commuter/tvs-ntorq/ntorq-125",
+  "tagline": "Choose Your Thrill",
+  "highlights": {
+    "0-60 km/h": "7.9 Sec",
+    "Power": "7.5 KW",
+    "Displacement": "124.8 cc",
+    "Torque": "11.5 Nm"
+  },
+  "variants": [
+    {
+      "name": "Disc",
+      "priceBengaluru": 90850,
+      "priceDelhi": 84850
+    },
+    {
+      "name": "Race Edition",
+      "priceBengaluru": 95150,
+      "priceDelhi": 90300
+    },
+    {
+      "name": "Super Squad",
+      "priceBengaluru": 95470,
+      "priceDelhi": 94400
+    },
+    {
+      "name": "Race XP",
+      "priceBengaluru": 97143,
+      "priceDelhi": 96023
+    },
+    {
+      "name": "XT",
+      "priceBengaluru": 106300,
+      "priceDelhi": 103000
+    }
+  ],
+  "colours": [
+    {
+      "name": "Midnight Black",
+      "image": "disc-midnight-black.webp",
+      "variants": [
+        "Disc"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Spiti White",
+      "image": "disc-spiti-white.webp",
+      "variants": [
+        "Disc"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Nardo Grey",
+      "image": "disc-nardo-grey.webp",
+      "variants": [
+        "Disc"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Blaze Blue",
+      "image": "race-xp-blaze-blue.webp",
+      "variants": [
+        "Race XP"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Race Red",
+      "image": "race-xp-race-red.webp",
+      "variants": [
+        "Race XP"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Dark Black",
+      "image": "race-xp-dark-black.webp",
+      "variants": [
+        "Race XP"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Inferno Red",
+      "image": "race-edition-inferno-red.webp",
+      "variants": [
+        "Race Edition"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Drift Blue",
+      "image": "race-edition-drift-blue.webp",
+      "variants": [
+        "Race Edition"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Rush Green",
+      "image": "race-edition-rush-green.webp",
+      "variants": [
+        "Race Edition"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Black Panther",
+      "image": "super-squad-black-panther.webp",
+      "variants": [
+        "Super Squad"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Thor",
+      "image": "super-squad-thor.webp",
+      "variants": [
+        "Super Squad"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Iron Man",
+      "image": "super-squad-iron-man.webp",
+      "variants": [
+        "Super Squad"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Neon",
+      "image": "xt-neon.webp",
+      "variants": [
+        "XT"
+      ],
+      "kind": "bike"
+    }
+  ],
+  "specs": {
+    "Engine": {
+      "Engine Type": "Single Cylinder, 4 - Stroke, SI, Air Cooled, Fuel Injected",
+      "Displacement": "124.8 cc",
+      "No. of valves": "3",
+      "Max Power": "7 kW @7000 RPM (Disc, Race Edition, Super Squad, XT); 6.6 kW @7000 rpm/ 7.5 kW @ 7000 rpm (Race XP)",
+      "Max Torque": "10.6 Nm @ 5500 RPM (Disc, Race Edition, Super Squad, XT); Race XP: 10.0 Nm @ 5500 rpm / 10.9 Nm @ 5500 rpm (compare page) or 10.0 Nm @ 5500 rpm / 11.5 Nm @ 5500 rpm (Race XP page)",
+      "Clutch": "Automatic Centrifugal Clutch",
+      "Air Filter Type": "Dry Paper + Foam Filter"
+    },
+    "Chassis & suspension": {
+      "Frame": "High Rigidity Under Bone Tubular Type",
+      "Front Suspension": "Telescopic Suspension with Hydraulic Dampers",
+      "Rear Suspension": "Coil spring with Hydraulic Dampers"
+    },
+    "Dimensions & weight": {
+      "Kerb Weight": "111 Kg (Disc, Race Edition, Super Squad, Race XP); 109 Kg (XT)",
+      "Dimensions (Unladen)*": "1861x710x1164 mm",
+      "Wheelbase": "1285 mm",
+      "Ground Clearance": "155 mm",
+      "Fuel Tank Capacity": "5.8 litre"
+    },
+    "Wheels, tyres & brakes": {
+      "Front Tyre": "Tubeless 100/80-12",
+      "Rear Tyre": "Tubeless 110/80-12",
+      "Front Brake": "220 mm Rotopetal Disc (Disc, Race Edition, Super Squad, Race XP pages); 220mm Disc (XT page and compare page)",
+      "Rear Brake": "130mm Drum"
+    },
+    "Electricals": {
+      "Battery": "12V, 3 Ah MF (Disc, Race Edition, Super Squad per own pages and compare page); 12V, 4 Ah MF (XT page); 12V, 5 Ah MF (Race XP page; compare page prints 3 Ah)",
+      "Head Lamp": "LED lamp"
+    },
+    "Performance": {
+      "Dual riding modes": "Street & Sport Mode (Disc, Race Edition, Super Squad, XT); Street & Race Mode (Race XP)",
+      "Top speed": "94 km/h (Disc, Race Edition, Super Squad, XT); 98 km/h (Race XP)",
+      "0 to 60": "8.9 sec (Disc, Race Edition, Super Squad, XT); 7.9 sec (Race XP)"
+    }
+  },
+  "features": [
+    {
+      "title": "Stealth Aircraft Styling",
+      "description": "Aerodynamically designed to cruise through traffic",
+      "group": "Style"
+    },
+    {
+      "title": "Race Inspired Decals",
+      "description": "For the Racer in you",
+      "group": "Style"
+    },
+    {
+      "title": "Sporty Red Alloy Wheels",
+      "description": "Elevate your style",
+      "group": "Style"
+    },
+    {
+      "title": "Signature 'T' Rear Lamp",
+      "description": "A signature 'T' rear lamp that’s a class apart",
+      "group": "Style"
+    },
+    {
+      "title": "Sporty Stubby Muffler",
+      "description": "Signature Muffler Sound",
+      "group": "Style"
+    },
+    {
+      "title": "Sporty Split Grab Rail",
+      "description": "Stealth aircraft inspired grab rails",
+      "group": "Style"
+    },
+    {
+      "title": "Signature LED Headlamp",
+      "description": "Light up the streets with a bold signature headlamps",
+      "group": "Style"
+    },
+    {
+      "title": "3 Valve 125cc CVTI - Revv Engine",
+      "description": "Inspired by 40 years of TVS Racing to outperform the world",
+      "group": "Performance"
+    },
+    {
+      "title": "Dual Riding Modes Street/Race Mode",
+      "description": "Command your ride with race and street mode",
+      "group": "Performance"
+    },
+    {
+      "title": "Race Inspired Performance",
+      "description": "Feel the power surge with every twist of the throttle",
+      "group": "Performance"
+    },
+    {
+      "title": "Top Speed",
+      "description": "Hit high speeds at the twist of your throttle",
+      "group": "Performance"
+    },
+    {
+      "title": "0 to 60 in 7.9 Seconds",
+      "description": "Leave the world behind at unmatched speeds",
+      "group": "Performance"
+    },
+    {
+      "title": "In-Built Lap Timer",
+      "description": "Track your best runs and then hit the laps again!",
+      "group": "Performance"
+    },
+    {
+      "title": "iGO Assist",
+      "description": "On-demand torque with iGO Assist Boost mode",
+      "group": "Performance"
+    },
+    {
+      "title": "Multi Mode Display - Street, Sport & Ride Stats",
+      "description": "Keep track of your ride with a multi-mode display",
+      "group": "Technology"
+    },
+    {
+      "title": "Ride Stats - Best and Last Lap",
+      "description": "Flex your best lap and beat it all over again",
+      "group": "Technology"
+    },
+    {
+      "title": "Incoming Call & Text alert",
+      "description": "Never miss an important call or text",
+      "group": "Technology"
+    },
+    {
+      "title": "Turn by Turn Navigation",
+      "description": "Navigate with ease",
+      "group": "Technology"
+    },
+    {
+      "title": "Hazard Lamp",
+      "description": "Send safety signals any situation",
+      "group": "Safety"
+    },
+    {
+      "title": "Parking Brake",
+      "description": "Grip that keeps you safe when you park and play",
+      "group": "Safety"
+    },
+    {
+      "title": "220 mm Rotopetal Disc",
+      "description": "Quick response brakes for ultimate control and safety",
+      "group": "Safety"
+    },
+    {
+      "title": "High Speed Alert",
+      "description": "A gentle reminder when you’re riding a little too fast",
+      "group": "Safety"
+    },
+    {
+      "title": "Front Telescopic Suspension",
+      "description": "Conquer rough patches with smooth, steady rides",
+      "group": "Comfort"
+    },
+    {
+      "title": "Coil Spring Suspension with Hydralic Dampers",
+      "description": "For a cushioned ride that conquers every road",
+      "group": "Comfort"
+    },
+    {
+      "title": "Race-Tuned Comfortable Seat",
+      "description": "Ride with the comfort and posture of a pro racer.",
+      "group": "Comfort"
+    },
+    {
+      "title": "ISS (On / OFF) Switch",
+      "description": "A tech that auto switches on/off engine and saves fuel",
+      "group": "Convenience"
+    },
+    {
+      "title": "Pass by Switch",
+      "description": "For easy takeover",
+      "group": "Convenience"
+    },
+    {
+      "title": "Type C Charging Port",
+      "description": "Power up on the go",
+      "group": "Convenience"
+    },
+    {
+      "title": "Low Fuel Alert",
+      "description": "Get a heads-up before your tank runs dry",
+      "group": "Convenience"
+    }
+  ],
+  "thirdParty": [
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "48.5 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikewale.com/tvs-bikes/ntorq-125/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "53.4 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikedekho.com/tvs/ntorq-125",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "43 kmpl",
+      "basis": "owner-reported",
+      "source": "https://www.bikewale.com/tvs-bikes/ntorq-125/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Seat height",
+      "value": "770 mm",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/ntorq-125/",
+      "confirmedBy": "https://www.bikedekho.com/tvs/ntorq-125"
+    },
+    {
+      "variant": null,
+      "label": "Under-seat storage",
+      "value": "20 litres",
+      "basis": "unspecified",
+      "source": "https://www.bikewale.com/tvs-bikes/ntorq-125/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Under-seat storage",
+      "value": "21 L",
+      "basis": "unspecified",
+      "source": "https://www.bikedekho.com/tvs/ntorq-125",
+      "confirmedBy": null
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/ntorq-125/price-in-bangalore"
+  ],
+  "notes": [
+    "Seat height, seat length, underseat storage capacity and mileage are not printed on the variant pages or compare page",
+    "Tail lamp and turn signal lamp specification",
+    "Which variant carries which feature (compare page marks them with icons, no text)",
+    "Race XP torque: main and Race XP pages print 11.5 Nm; the compare page prints 10.9 Nm. Both are recorded",
+    "Race XP 0 to 60: the spec table and hero print 7.9 s; the Race XP FAQ prints 8.3 seconds",
+    "Disc, Race Edition and Super Squad pages and the compare page all print the same values (111 Kg, 94 km/h, 8.9 sec, 7 kW, 10.6 Nm); this was verified per variant on 27 Nov 2026, so identical values are what TVS publishes"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/commuter/tvs-ntorq/ntorq-125",
+    "https://www.tvsmotor.com/commuter/tvs-ntorq/ntorq-125/compare-tvs-ntorq-125-variants"
+  ]
+}

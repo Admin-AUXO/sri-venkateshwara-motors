@@ -1,0 +1,86 @@
+[
+  {
+    "id": "iqube",
+    "label": "Weight (iQube 2.3 kWh)",
+    "tvs": "109 kg",
+    "thirdParty": "115 kg (BikeWale); 110 kg (BikeDekho)",
+    "source": "https://www.bikewale.com/tvs-bikes/iqube/"
+  },
+  {
+    "id": "iqube",
+    "label": "IDC range per charge (iQube 3.1 kWh)",
+    "tvs": "123 km",
+    "thirdParty": "121 km (BikeWale; BikeDekho prints 123 km)",
+    "source": "https://www.bikewale.com/tvs-bikes/iqube/"
+  },
+  {
+    "id": "iqube",
+    "label": "Weight (iQube 3.5 kWh)",
+    "tvs": "119.1 kg",
+    "thirdParty": "118.6 kg (BikeWale; BikeDekho and ZigWheels print 119.1 kg)",
+    "source": "https://www.bikewale.com/tvs-bikes/iqube/"
+  },
+  {
+    "id": "iqube",
+    "label": "Weight (iQube ST 5.3 kWh)",
+    "tvs": "132 kg",
+    "thirdParty": "129.7 kg (BikeWale); 128.8 kg (BikeDekho)",
+    "source": "https://www.bikewale.com/tvs-bikes/iqube/"
+  },
+  {
+    "id": "orbiter",
+    "label": "IDC range (TVS Orbiter V1)",
+    "tvs": "92 km",
+    "thirdParty": "86 km (BikeWale, BikeDekho)",
+    "source": "https://www.bikewale.com/tvs-bikes/orbiter/"
+  },
+  {
+    "id": "x",
+    "label": "Top speed",
+    "tvs": "110 kmph",
+    "thirdParty": "105 kmph claimed (BikeWale, ZigWheels, BikeDekho)",
+    "source": "https://www.zigwheels.com/tvs-bikes/x-electric-scooter/specifications/"
+  },
+  {
+    "id": "x",
+    "label": "Range (IDC)",
+    "tvs": "159 km",
+    "thirdParty": "140 km (BikeWale; ZigWheels and BikeDekho print 159 km claimed)",
+    "source": "https://www.bikewale.com/tvs-bikes/x/"
+  },
+  {
+    "id": "zest",
+    "label": "Kerb weight",
+    "tvs": "102 kgs*",
+    "thirdParty": "103 kg (BikeWale, BikeDekho)",
+    "source": "https://www.bikewale.com/tvs-bikes/zest-110/"
+  },
+  {
+    "id": "zest",
+    "label": "Fuel tank capacity",
+    "tvs": "5 LITRES",
+    "thirdParty": "4.9 L (BikeDekho); 5 litres (BikeWale)",
+    "source": "https://www.bikedekho.com/tvs/scooty-zest"
+  },
+  {
+    "id": "xl100",
+    "label": "Max speed (HD Alloy)",
+    "tvs": "58 km/h",
+    "thirdParty": "65 kmph claimed (BikeDekho); 58 kmph (BikeWale)",
+    "source": "https://www.bikedekho.com/tvs/xl-100"
+  },
+  {
+    "id": "xl100",
+    "label": "Ground clearance (HD Alloy)",
+    "tvs": "150 mm",
+    "thirdParty": "145 mm (BikeWale)",
+    "source": "https://www.bikewale.com/tvs-bikes/xl-100-heavy-duty/"
+  },
+  {
+    "id": "ntorq-125",
+    "label": "Top speed",
+    "tvs": "94 km/h",
+    "thirdParty": "95 kmph (BikeWale); 94 kmph (BikeDekho)",
+    "source": "https://www.bikewale.com/tvs-bikes/ntorq-125/"
+  }
+]

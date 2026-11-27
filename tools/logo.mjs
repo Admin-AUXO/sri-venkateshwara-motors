@@ -55,7 +55,6 @@ const lockup = (s, lang) => {
 </svg>`;
 };
 
-writeFileSync(`${out}/mark.svg`, mark(light));
 writeFileSync(`${out}/mark-on-dark.svg`, mark(dark));
 writeFileSync('public/favicon.svg', badge);
 writeFileSync(`${out}/badge.svg`, badge);
@@ -68,6 +67,6 @@ writeFileSync('tools/logo-sheet.html', `<!doctype html><meta charset="utf-8"><st
 <section>
 <div class="l"><img src="../public/brand/logo-en.svg" width="520"></div><div class="d"><img src="../public/brand/logo-en-on-dark.svg" width="520"></div>
 <div class="l"><img src="../public/brand/logo-kn.svg" width="520"></div><div class="d"><img src="../public/brand/logo-ta-on-dark.svg" width="520"></div>
-<div class="l"><img src="../public/brand/mark.svg" width="160"></div><div class="d" style="grid-auto-flow:column;gap:32px"><img src="../public/brand/badge.svg" width="140"><img src="../public/brand/badge.svg" width="64"><img src="../public/brand/badge.svg" width="32"><img src="../public/brand/badge.svg" width="16"></div>
+<div class="d"><img src="../public/brand/mark-on-dark.svg" width="160"></div><div class="d" style="grid-auto-flow:column;gap:32px"><img src="../public/brand/badge.svg" width="140"><img src="../public/brand/badge.svg" width="64"><img src="../public/brand/badge.svg" width="32"><img src="../public/brand/badge.svg" width="16"></div>
 </section>`);
 console.log('logo files written');

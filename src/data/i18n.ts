@@ -100,8 +100,8 @@ export const copy: Record<Lang, Copy> = {
       title: 'The TVS line-up',
       engine: 'Engine / battery',
       economy: 'Typical mileage / range',
-      note: 'Prices are indicative starting ex-showroom prices for Karnataka from tvsmotor.com on 27 November 2026 and change often. On-road price adds registration, road tax and insurance. Range is the figure TVS states; mileage is a typical figure, and TVS lists some as owner-reported. Ask us for today’s full breakup.',
-      premium: 'Also available to order: Apache RTR 310, Apache RR 310, Apache RTX 300, Ntorq 150 and TVS X.'
+      note: 'Prices are indicative starting ex-showroom prices for Bengaluru from public price listings on 27 November 2026 and change often. Specs are from tvsmotor.com. On-road price adds registration, road tax and insurance. Range is the figure TVS states; mileage is a typical figure, and TVS lists some as owner-reported. Ask us for today’s full breakup.',
+      premium: 'Apache RTR 310, Apache RR 310, Apache RTX, Ntorq 150 and TVS X are usually supplied to order. Ask us about delivery time.'
     },
     costs: {
       km: 'Kilometres a day',
@@ -190,8 +190,8 @@ export const copy: Record<Lang, Copy> = {
       title: 'ಟಿವಿಎಸ್ ಮಾಡೆಲ್‌ಗಳು',
       engine: 'ಎಂಜಿನ್ / ಬ್ಯಾಟರಿ',
       economy: 'ಸಾಮಾನ್ಯ ಮೈಲೇಜ್ / ರೇಂಜ್',
-      note: 'ಬೆಲೆಗಳು tvsmotor.comನ 27 ನವೆಂಬರ್ 2026ರ ಕರ್ನಾಟಕ ಆರಂಭಿಕ ಎಕ್ಸ್-ಶೋರೂಂ ಬೆಲೆಗಳು (ಅಂದಾಜು), ಆಗಾಗ ಬದಲಾಗುತ್ತವೆ. ಆನ್-ರೋಡ್ ಬೆಲೆಯಲ್ಲಿ ರಿಜಿಸ್ಟ್ರೇಶನ್, ರೋಡ್ ಟ್ಯಾಕ್ಸ್, ಇನ್ಶೂರೆನ್ಸ್ ಸೇರುತ್ತದೆ. ರೇಂಜ್ TVS ಹೇಳುವ ಅಂಕಿ; ಮೈಲೇಜ್ ಸಾಮಾನ್ಯ ಅಂಕಿ. ಇವತ್ತಿನ ಪೂರ್ತಿ ಲೆಕ್ಕ ಕೇಳಿ.',
-      premium: 'ಆರ್ಡರ್ ಮೇಲೆ ಸಿಗುವವು: Apache RTR 310, Apache RR 310, Apache RTX 300, Ntorq 150, TVS X.'
+      note: 'ಬೆಲೆಗಳು 27 ನವೆಂಬರ್ 2026ರ ಸಾರ್ವಜನಿಕ ಬೆಲೆ ಪಟ್ಟಿಗಳ ಬೆಂಗಳೂರು ಆರಂಭಿಕ ಎಕ್ಸ್-ಶೋರೂಂ ಬೆಲೆಗಳು (ಅಂದಾಜು), ಆಗಾಗ ಬದಲಾಗುತ್ತವೆ. ವಿವರಗಳು tvsmotor.comನಿಂದ. ಆನ್-ರೋಡ್ ಬೆಲೆಯಲ್ಲಿ ರಿಜಿಸ್ಟ್ರೇಶನ್, ರೋಡ್ ಟ್ಯಾಕ್ಸ್, ಇನ್ಶೂರೆನ್ಸ್ ಸೇರುತ್ತದೆ. ರೇಂಜ್ TVS ಹೇಳುವ ಅಂಕಿ; ಮೈಲೇಜ್ ಸಾಮಾನ್ಯ ಅಂಕಿ. ಇವತ್ತಿನ ಪೂರ್ತಿ ಲೆಕ್ಕ ಕೇಳಿ.',
+      premium: 'Apache RTR 310, Apache RR 310, Apache RTX, Ntorq 150, TVS X ಸಾಮಾನ್ಯವಾಗಿ ಆರ್ಡರ್ ಮೇಲೆ ಬರುತ್ತವೆ. ಡೆಲಿವರಿ ಸಮಯ ನಮ್ಮನ್ನು ಕೇಳಿ.'
     },
     costs: {
       km: 'ದಿನಕ್ಕೆ ಎಷ್ಟು km',
@@ -280,8 +280,8 @@ export const copy: Record<Lang, Copy> = {
       title: 'டிவிஎஸ் மாடல்கள்',
       engine: 'எஞ்சின் / பேட்டரி',
       economy: 'சராசரி மைலேஜ் / ரேஞ்ச்',
-      note: 'இவை tvsmotor.com-இல் 27 நவம்பர் 2026 அன்று உள்ள கர்நாடகா ஆரம்ப எக்ஸ்-ஷோரூம் விலைகள் (தோராயம்), அடிக்கடி மாறும். ஆன்-ரோடு விலையில் ரெஜிஸ்ட்ரேஷன், ரோடு டேக்ஸ், இன்சூரன்ஸ் சேரும். ரேஞ்ச் TVS சொல்லும் எண்; மைலேஜ் சராசரி எண். இன்னைக்கு முழு விவரம் கேளுங்க.',
-      premium: 'ஆர்டரின் பேரில் கிடைப்பவை: Apache RTR 310, Apache RR 310, Apache RTX 300, Ntorq 150, TVS X.'
+      note: 'இவை 27 நவம்பர் 2026 அன்று பொது விலைப் பட்டியல்களில் உள்ள பெங்களூரு ஆரம்ப எக்ஸ்-ஷோரூம் விலைகள் (தோராயம்), அடிக்கடி மாறும். விவரங்கள் tvsmotor.com-இல் இருந்து. ஆன்-ரோடு விலையில் ரெஜிஸ்ட்ரேஷன், ரோடு டேக்ஸ், இன்சூரன்ஸ் சேரும். ரேஞ்ச் TVS சொல்லும் எண்; மைலேஜ் சராசரி எண். இன்னைக்கு முழு விவரம் கேளுங்க.',
+      premium: 'Apache RTR 310, Apache RR 310, Apache RTX, Ntorq 150, TVS X பொதுவா ஆர்டர் பண்ணி தான் வரும். டெலிவரி டைம் எங்ககிட்ட கேளுங்க.'
     },
     costs: {
       km: 'ஒரு நாளைக்கு எத்தனை km',

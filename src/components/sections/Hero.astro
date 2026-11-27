@@ -1,14 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
-import Lockup from '../Lockup.astro';
 import { copy, type Lang } from '../../data/i18n';
 import { heroCopy } from '../../data/copy-hero';
-import { site, waHref } from '../../data/site';
+import { waHref } from '../../data/site';
 import { waText } from '../../data/wa';
 import { url } from '../../lib/url';
-import { photo } from '../../lib/photos';
-const storefront = photo('storefront-day');
+import { models } from '../../data/models';
 import '../../styles/sections/hero.css';
 
 interface Props {
@@ -19,27 +17,40 @@ const { lang } = Astro.props;
 const t = copy[lang];
 const h = heroCopy[lang];
 const wt = waText[lang];
+const heroImgs = import.meta.glob<ImageMetadata>('../../assets/hero/*.png', { eager: true, import: 'default' });
+const lineup = ['jupiter-110', 'raider-125', 'apache-rtr-160', 'iqube', 'xl100'].map((id) => models.find((m) => m.id === id)!);
 ---
 <section class="hero band-night" aria-labelledby="hero-title">
-  <div class="hero-photo hero-settle">
-    <Image src={storefront} alt={h.alt} widths={[480, 800, 1200, 1600]} sizes="100vw" loading="eager" fetchpriority="high" quality={70} />
-  </div>
-  <div class="wrap hero-body">
-    <div class="hero-chips">
-      <span data-open class="hero-chip" hidden></span>
-      <a href="#visit" class="hero-chip hero-chip-link"><Icon name="pin" />{h.showrooms}<Icon name="arrow" /></a>
-    </div>
-    <div class="hero-in hero-copy">
-      <div class="hero-logo">
-        <img src={url('/brand/mark-on-dark.svg')} alt="" width="60" height="44" />
-        <h1 id="hero-title" class="text-white"><Lockup class="hero-name" /></h1>
-      </div>
-      <p class="hero-kn" lang="kn">{site.names.kn}{lang === 'ta' && <> · <span lang="ta">{site.names.ta}</span></>}</p>
+  <div class="wrap hero-grid">
+    <div class="hero-text hero-in">
+      <h1 id="hero-title" class="display hero-h">{h.title[0]}<span lang="en">TVS</span>{h.title[1]}</h1>
       <p class="hero-tag">{t.tagline}</p>
-      <div class="hero-actions">
+      <div class="hero-actions" data-primary-cta>
         <a href={waHref(wt.testRideAny)} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="chat" />{t.bookRide}</a>
         <a href="#finder" class="btn btn-line">{t.finder.title}<Icon name="arrow" /></a>
       </div>
+      <div class="hero-chips">
+        <span data-open class="hero-chip" hidden></span>
+        <a href="#visit" class="hero-chip hero-chip-link"><Icon name="pin" />{h.showrooms}<Icon name="arrow" /></a>
+      </div>
     </div>
+    <div class="hero-art" data-hero-art>
+      <div class="hero-slides">
+        <img class="hero-mark" src={url('/brand/mark-on-dark.svg')} alt="" width="60" height="44" />
+        <span class="hero-ring" aria-hidden="true"></span>
+        {lineup.map((m, i) => (
+          <figure class:list={['hero-slide', i === 0 && 'is-on']} data-hero-slide>
+            <Image class="hero-bike" src={heroImgs[`../../assets/hero/${m.id}.png`]} alt="" widths={[360, 560, 800]} sizes="(min-width: 64rem) 40vw, 80vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} quality={80} />
+            <figcaption class="hero-cap" lang="en">TVS {m.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="hero-dots" role="group" aria-label={h.lineup}>
+        {lineup.map((m, i) => (
+          <button type="button" class:list={['hero-dot', i === 0 && 'is-on']} data-hero-dot aria-label={`TVS ${m.name}`} aria-pressed={String(i === 0)}><span></span></button>
+        ))}
+      </div>
+    </div>
+    <script src="../../scripts/hero.ts"></script>
   </div>
 </section>

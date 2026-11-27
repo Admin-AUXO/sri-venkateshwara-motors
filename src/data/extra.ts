@@ -1,15 +1,11 @@
 import type { Lang } from './i18n';
 
-export type FaqCat = 'visit' | 'buy' | 'money' | 'service';
-
 export const extra: Record<Lang, {
   assume: string;
   emiLead: string;
   atRate: string;
   total: string;
   estPrice: string;
-  faqAll: string;
-  cats: Record<FaqCat, string>;
   stillTitle: string;
   stillBody: string;
   copy: string;
@@ -30,10 +26,8 @@ export const extra: Record<Lang, {
     atRate: 'at an example {rate}% a year',
     total: 'Total cost (down payment + EMIs)',
     estPrice: 'Estimated on-road price, ₹',
-    faqAll: 'All',
-    cats: { visit: 'Visiting', buy: 'Buying', money: 'Price and papers', service: 'Service' },
     stillTitle: 'Still have a question?',
-    stillBody: 'Message us on WhatsApp.',
+    stillBody: 'Message us on WhatsApp',
     copy: 'Copy address',
     copied: 'Copied',
     runTab: 'Running cost',
@@ -52,10 +46,8 @@ export const extra: Record<Lang, {
     atRate: 'ಉದಾಹರಣೆ ಬಡ್ಡಿ {rate}% ಪ್ರಕಾರ',
     total: 'ಒಟ್ಟು ಖರ್ಚು (ಡೌನ್ ಪೇಮೆಂಟ್ + EMI)',
     estPrice: 'ಅಂದಾಜು ಆನ್-ರೋಡ್ ಬೆಲೆ, ₹',
-    faqAll: 'ಎಲ್ಲಾ',
-    cats: { visit: 'ಭೇಟಿ', buy: 'ಖರೀದಿ', money: 'ಬೆಲೆ ಮತ್ತು ದಾಖಲೆ', service: 'ಸರ್ವಿಸ್' },
     stillTitle: 'ಇನ್ನೂ ಪ್ರಶ್ನೆ ಇದೆಯೇ?',
-    stillBody: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಮೆಸೇಜ್ ಮಾಡಿ.',
+    stillBody: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಮೆಸೇಜ್ ಮಾಡಿ',
     copy: 'ವಿಳಾಸ ಕಾಪಿ ಮಾಡಿ',
     copied: 'ಕಾಪಿ ಆಯ್ತು',
     runTab: 'ಓಡಾಟದ ಖರ್ಚು',
@@ -74,10 +66,8 @@ export const extra: Record<Lang, {
     atRate: 'உதாரண வட்டி {rate}%-ல',
     total: 'மொத்தச் செலவு (டவுன் பேமெண்ட் + EMI)',
     estPrice: 'தோராயமான ஆன்-ரோடு விலை, ₹',
-    faqAll: 'எல்லாம்',
-    cats: { visit: 'வருகை', buy: 'வாங்க', money: 'விலை, ஆவணங்கள்', service: 'சர்வீஸ்' },
     stillTitle: 'இன்னும் கேள்வி இருக்கா?',
-    stillBody: 'வாட்ஸ்அப்பில் மெசேஜ் பண்ணுங்க.',
+    stillBody: 'வாட்ஸ்அப்பில் மெசேஜ் பண்ணுங்க',
     copy: 'அட்ரஸ் காப்பி பண்ணுங்க',
     copied: 'காப்பி ஆச்சு',
     runTab: 'ஓட்டும் செலவு',

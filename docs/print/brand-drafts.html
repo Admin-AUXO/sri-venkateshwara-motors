@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sri Venkateshwara Motors: stationery and sign drafts</title>
+<link rel="stylesheet" href="print.css">
+<style>
+.page.s{padding:14mm 15mm 12mm;gap:0;display:block;background:#fff}
+.page.dark{background:var(--night);color:#fff}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding-bottom:3mm;border-bottom:.25mm solid var(--line);margin-bottom:7mm}
+.run b{color:var(--ink);letter-spacing:.14em}
+.dark .run{color:var(--mist);border-color:#2a2d35}.dark .run b{color:#fff}
+.fol{position:absolute;left:15mm;right:15mm;bottom:9mm;display:flex;justify-content:space-between;font-size:7pt;color:var(--ink-3);letter-spacing:.06em}
+.dark .fol{color:var(--mist)}
+.kick{font-size:7.4pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 2mm}
+h2.t{margin:0 0 2.4mm;font-size:22pt;line-height:1.02;font-weight:700;font-stretch:115%;letter-spacing:-.02em}
+.lede{font-size:10pt;line-height:1.45;color:var(--ink-2);max-width:150mm;margin:0 0 6mm}
+.dark .lede{color:var(--mist)}
+.spec{width:100%;border-collapse:collapse;font-size:7.8pt}
+.spec td{padding:1.5mm 2mm 1.5mm 0;border-bottom:.2mm solid var(--line);vertical-align:top}
+.spec td.k{width:34mm;font-weight:700;color:var(--ink);white-space:nowrap}
+.spec td:not(.k){color:var(--ink-2)}
+.lab{font-size:6.8pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 2mm}
+.note{font-size:7.4pt;color:var(--ink-3);line-height:1.4}
+.scale{display:inline-block;font-size:6.6pt;font-weight:700;letter-spacing:.1em;border:.25mm solid var(--ink);border-radius:1mm;padding:.4mm 1.4mm;margin-left:2mm;vertical-align:middle}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
+.swatch{display:grid;grid-template-columns:14mm 1fr;gap:3mm;align-items:center;font-size:7.4pt;color:var(--ink-2)}
+.swatch i{height:14mm;border-radius:1.6mm;box-shadow:inset 0 0 0 .25mm rgba(0,0,0,.12)}
+.swatch b{display:block;color:var(--ink);font-size:8.4pt}
+img.lk{display:block;height:auto}
+.tile{border-radius:2mm;display:grid;place-items:center}
+.cardwrap{position:relative;width:90mm;height:54mm}
+.card90{position:absolute;inset:0;overflow:hidden;font-family:'Anek Latin',sans-serif}
+.bleed{position:absolute;inset:-3mm;border:.2mm dashed #e3a1a3;pointer-events:none}
+.safe{position:absolute;inset:4mm;border:.2mm dashed #9cb8ec;pointer-events:none}
+.crop{position:absolute;background:#0e1014}
+.toc{display:grid;grid-template-columns:9mm 1fr 16mm;gap:2.6mm 0;font-size:10pt;align-items:baseline}
+.toc span:nth-child(3n+1){color:var(--red);font-weight:700;font-size:8pt;letter-spacing:.08em}
+.toc span:nth-child(3n){text-align:right;color:var(--ink-3);font-size:8pt}
+.dim{font-size:6.8pt;fill:#1d5fd6;font-weight:700}
+.form{font-family:'Anek Latin',sans-serif;color:var(--ink)}
+.fh{background:var(--night);color:#fff;font-size:6.6pt;font-weight:700;letter-spacing:.14em;padding:1.2mm 2mm;border-radius:.6mm;margin:0 0 1.6mm}
+.fl{display:grid;gap:0 4mm}
+.f{border-bottom:.2mm solid #cfcfc8;padding:1mm 0 1.2mm;min-height:9.4mm}
+.f small{display:block;font-size:5.8pt;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.f b{font-size:8.4pt;font-weight:600}
+.tk{display:inline-flex;align-items:center;gap:1.4mm;margin-right:4mm;font-size:7.6pt;white-space:nowrap}
+.tk i{width:3.2mm;height:3.2mm;border:.3mm solid var(--ink);border-radius:.5mm;display:inline-block;position:relative;flex:none}
+.tk i.on::after{content:'';position:absolute;left:.7mm;top:.35mm;width:1.1mm;height:1.8mm;border-right:.4mm solid var(--ink);border-bottom:.4mm solid var(--ink);transform:rotate(40deg)}
+.lines div{border-bottom:.2mm solid #cfcfc8;padding:1.6mm 0;min-height:7mm}
+table.work{width:100%;border-collapse:collapse;font-size:8.2pt}
+table.work td{border-bottom:.2mm solid #cfcfc8;padding:1.8mm 0;height:7mm}
+table.work tr.hd td{font-size:6pt;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;height:auto;padding:1mm 0}
+.cut{position:absolute;left:0;right:0;top:148.5mm;border-top:.25mm dashed #9a9ea7}
+.cut span{position:absolute;right:8mm;top:-2.4mm;background:#fff;padding:0 1.6mm;font-size:6.4pt;color:var(--ink-3);letter-spacing:.1em}
+</style>
+</head>
+<body data-safe-bottom="297">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mkL" viewBox="2.2 11 59.6 43.8"><rect x="5.2" y="14.2" width="56" height="40" rx="8" fill="#a50f14"/><rect x="2.8" y="11.6" width="56" height="40" rx="8" fill="#0e1014"/><rect x="6.4" y="15.2" width="48.8" height="32.8" rx="4.8" fill="none" stroke="#ffffff" stroke-width="1.2"/><circle cx="11" cy="31.6" r="1.7" fill="#ffffff"/><circle cx="50.6" cy="31.6" r="1.7" fill="#ffffff"/><g transform="translate(30.8 17.6) scale(.7) translate(-32 -5)"><path d="M18 7.5 L25.6 5 C25.6 22 27.8 33.5 32 40.5 C36.2 33.5 38.4 22 38.4 5 L46 7.5 C46 26 40.8 40.4 32 47.6 C23.2 40.4 18 26 18 7.5 Z" fill="#ffffff" stroke="#0e1014" stroke-width="3.4" paint-order="stroke"/><path d="M32 9.5 C34.05 15.11 34.42 22.76 33.98 29.39 Q33.43 34.6 32 35 Q30.57 34.6 30.01 29.39 C29.58 22.76 29.95 15.11 32 9.5 Z" fill="#d3151b"/><path d="M32 9.5 C34.05 15.11 34.42 22.76 33.98 29.39 Q33.43 34.6 32 35 Z" fill="#a50f14"/></g></symbol>
+    <symbol id="mkD" viewBox="2.2 11 59.6 43.8"><rect x="5.2" y="14.2" width="56" height="40" rx="8" fill="#a50f14"/><rect x="2.8" y="11.6" width="56" height="40" rx="8" fill="#ffffff"/><rect x="6.4" y="15.2" width="48.8" height="32.8" rx="4.8" fill="none" stroke="#0b0c10" stroke-width="1.2"/><circle cx="11" cy="31.6" r="1.7" fill="#0b0c10"/><circle cx="50.6" cy="31.6" r="1.7" fill="#0b0c10"/><g transform="translate(30.8 17.6) scale(.7) translate(-32 -5)"><path d="M18 7.5 L25.6 5 C25.6 22 27.8 33.5 32 40.5 C36.2 33.5 38.4 22 38.4 5 L46 7.5 C46 26 40.8 40.4 32 47.6 C23.2 40.4 18 26 18 7.5 Z" fill="#0b0c10" stroke="#ffffff" stroke-width="3.4" paint-order="stroke"/><path d="M32 9.5 C34.05 15.11 34.42 22.76 33.98 29.39 Q33.43 34.6 32 35 Q30.57 34.6 30.01 29.39 C29.58 22.76 29.95 15.11 32 9.5 Z" fill="#d3151b"/><path d="M32 9.5 C34.05 15.11 34.42 22.76 33.98 29.39 Q33.43 34.6 32 35 Z" fill="#a50f14"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- 1 COVER -->
+<section class="page s dark">
+  <div class="run"><b>Sri Venkateshwara Motors</b><span>Draft for owner review · 27 Nov 2026</span></div>
+  <svg style="width:62mm;height:45.5mm;margin:24mm 0 0" viewBox="0 0 59.6 43.8"><use href="#mkD" width="59.6" height="43.8"/></svg>
+  <p class="kick" style="margin-top:26mm">Brand kit · drafts</p>
+  <h1 style="margin:0;font-size:40pt;line-height:.98;font-weight:700;font-stretch:118%;letter-spacing:-.03em;color:#fff">Stationery,<br>forms and signs</h1>
+  <p class="lede" style="margin-top:6mm;font-size:11pt">Every printed and painted item the showroom and workshop use, set in the Namam Plate logo now on the website. Real sizes where the item fits on A4, scaled drawings for signs.</p>
+  <img class="lk" src="../../public/brand/logo-kn-on-dark.svg" style="width:96mm;position:absolute;left:15mm;bottom:28mm" alt="Sri Venkateshwara Motors">
+  <div class="fol"><span>Prepared by AUXO Data Labs for the showroom owner</span><span>Not approved by TVS Motor Company</span></div>
+</section>
+
+<!-- 2 CONTENTS -->
+<section class="page s">
+  <div class="run"><b>Sri Venkateshwara Motors</b><span>Contents</span></div>
+  <p class="kick">In this draft</p>
+  <h2 class="t">What is inside</h2>
+  <p class="lede">Twelve pages. Items marked 1:1 print at their real size when this PDF is printed on A4 at 100% (turn off "fit to page").</p>
+  <div class="toc">
+    <span>01</span><span>The logo: versions, clear space, colours, lettering</span><span>p. 3</span>
+    <span>02</span><span>Visiting cards, sales and service</span><span>p. 4 · 1:1</span>
+    <span>03</span><span>Envelope, compliment slip and letterhead rules</span><span>p. 5</span>
+    <span>04</span><span>Letterhead</span><span>p. 6 · 1:1</span>
+    <span>05</span><span>Service job card</span><span>p. 7 · 1:1</span>
+    <span>06</span><span>Gate pass and booking receipt</span><span>p. 8 · 1:1</span>
+    <span>07</span><span>Name board, banner and workshop signs</span><span>p. 9</span>
+    <span>08</span><span>Small items: tags, stickers, ID card, badge</span><span>p. 10 · 1:1</span>
+    <span>09</span><span>Phone and online</span><span>p. 11</span>
+    <span>10</span><span>Print specifications and Karnataka rules</span><span>p. 12</span>
+  </div>
+  <div class="g2" style="margin-top:12mm">
+    <div><p class="lab">Sample details</p><p class="note">The GSTIN, job and receipt numbers, customer and vehicle details are samples in the correct format. Staff names come from Google reviews and must be confirmed. Real details go in once the owner sends them.</p></div>
+    <div><p class="lab">What TVS controls</p><p class="note">TVS Motor supplies or approves the main fascia, the pylon, the showroom interior and its own logo artwork. This kit covers the dealer's own items. Check each against the TVS dealer brand manual from the area office before ordering.</p></div>
+  </div>
+  <div class="g2" style="margin-top:8mm">
+    <div><p class="lab">Showrooms</p><p class="note">Everything uses the Anekal showroom details. The second and third showrooms get the same layouts with their own address and phone once they open.</p></div>
+    <div><p class="lab">Lettering</p><p class="note">The logo name is set in Archivo. Documents use Anek Latin, Anek Kannada and Anek Tamil, the same faces as the website. All are free for business use under the SIL Open Font License. Tamil name: <span style="font-family:'Anek Tamil'">ஸ்ரீ வெங்கடேஸ்வரா மோட்டார்ஸ்</span>.</p></div>
+  </div>
+  <div class="fol"><span>Sri Venkateshwara Motors · Brand kit drafts</span><span>2</span></div>
+</section>
+
+<!-- 3 LOGO -->
+<section class="page s">
+  <div class="run"><b>Sri Venkateshwara Motors</b><span>01 · The logo</span></div>
+  <p class="kick">Namam Plate</p>
+  <h2 class="t">One logo, four layouts</h2>
+  <p class="lede">The namam of Lord Venkateshwara set into a two-wheeler number plate, with a deep red plate behind it. MOTORS always sits in a red bar exactly as wide as the name.</p>
+  <div class="g2">
+    <div class="tile" style="background:var(--paper);height:38mm;padding:0 9mm"><img class="lk" src="../../public/brand/logo-en.svg" style="width:100%" alt=""></div>
+    <div class="tile" style="background:var(--night);height:38mm;padding:0 9mm"><img class="lk" src="../../public/brand/logo-en-on-dark.svg" style="width:100%" alt=""></div>
+    <div class="tile" style="background:var(--paper);height:44mm;padding:0 9mm"><img class="lk" src="../../public/brand/logo-kn.svg" style="width:100%" alt=""></div>
+    <div class="tile" style="background:var(--night);height:44mm;padding:0 9mm"><img class="lk" src="../../public/brand/logo-ta-on-dark.svg" style="width:100%" alt=""></div>
+  </div>
+  <div class="g3" style="margin-top:6mm;grid-template-columns:1fr 1fr 1.3fr">
+    <div class="tile" style="background:var(--paper);height:34mm"><svg style="width:30mm;height:22mm" viewBox="0 0 59.6 43.8"><use href="#mkL" width="59.6" height="43.8"/></svg></div>
+    <div class="tile" style="background:var(--night);height:34mm"><svg style="width:30mm;height:22mm" viewBox="0 0 59.6 43.8"><use href="#mkD" width="59.6" height="43.8"/></svg></div>
+    <div class="tile" style="background:var(--paper);height:34mm;grid-auto-flow:column;gap:5mm;align-items:end;justify-content:center;padding-bottom:6mm"><img src="../../public/brand/badge.svg" style="width:16mm" alt=""><img src="../../public/brand/badge.svg" style="width:8mm" alt=""><img src="../../public/brand/badge.svg" style="width:5mm" alt=""></div>
+  </div>
+  <div class="g2" style="margin-top:7mm">
+    <div>
+      <p class="lab">Rules</p>
+      <table class="spec">
+        <tr><td class="k">Clear space</td><td>At least the height of the red bar on every side</td></tr>
+        <tr><td class="k">Smallest, full logo</td><td>40 mm wide in print, 160 px on screen</td></tr>
+        <tr><td class="k">Smallest, mark alone</td><td>8 mm in print, 16 px on screen (badge)</td></tr>
+        <tr><td class="k">Kannada boards</td><td>Use the Kannada layout: Kannada first and largest</td></tr>
+        <tr><td class="k">Never</td><td>Stretch, tilt, recolour, outline or add shadows. Never on floor mats, seat covers or footwear</td></tr>
+      </table>
+    </div>
+    <div>
+      <p class="lab">Colours</p>
+      <div style="display:grid;gap:3mm">
+        <div class="swatch"><i style="background:#d3151b"></i><span><b>Showroom red</b>HEX #D3151B · RGB 211 21 27 · CMYK 0 95 90 10 · near Pantone 485 C</span></div>
+        <div class="swatch"><i style="background:#a50f14"></i><span><b>Deep red</b>HEX #A50F14 · RGB 165 15 20 · the back plate only</span></div>
+        <div class="swatch"><i style="background:#0e1014"></i><span><b>Ink</b>HEX #0E1014 · CMYK 60 40 40 100 for large solid areas</span></div>
+        <div class="swatch"><i style="background:#f3f3f0"></i><span><b>Paper</b>HEX #F3F3F0 · print on bright white stock</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="fol"><span>Sri Venkateshwara Motors · Brand kit drafts</span><span>3</span></div>
+</section>
+
+<!-- 4 VISITING CARDS -->
+<section class="page s">
+  <div class="run"><b>Sri Venkateshwara Motors</b><span>02 · Visiting cards</span></div>
+  <p class="kick">Visiting cards <span class="scale">1:1</span></p>
+  <h2 class="t">Front and back, sales and service</h2>
+  <p class="lede">Each card is drawn at its 90 × 54 mm trim. Red dashed line: 3 mm bleed. Blue dashed line: 4 mm safe zone. Top row: light front. Bottom row: dark front, the alternative.</p>
+  <div id="cards" style="display:grid;grid-template-columns:90mm 90mm;gap:12mm 12mm;margin:9mm -6mm 0"></div>
+  <table class="spec" style="margin-top:12mm">
+    <tr><td class="k">Size</td><td>90 × 54 mm trim; artwork 96 × 60 mm with 3 mm bleed; text 4 mm inside the trim</td></tr>
+    <tr><td class="k">Paper and finish</td><td>350 gsm, matt lamination both sides, spot UV on the logo on the front only</td></tr>
+    <tr><td class="k">Type</td><td>Name 11 pt, role 7 pt capitals, phone and address 8 pt minimum. Kannada name 8.5 pt</td></tr>
+    <tr><td class="k">QR code</td><td>20 mm with a 3 mm white border, opening a WhatsApp chat with the showroom</td></tr>
+    <tr><td class="k">To confirm</td><td>Staff names and roles (from Google reviews), and whether each person has a direct number</td></tr>
+  </table>
+  <div class="fol"><span>Sri Venkateshwara Motors · Brand kit drafts</span><span>4</span></div>
+</section>
+
+<!-- 5 ENVELOPE + SLIP -->
+<section class="page s">
+  <div class="run"><b>Sri Venkateshwara Motors</b><span>03 · Envelope and compliment slip</span></div>
+  <p class="kick">Envelope <span class="scale">80%</span></p>
+  <h2 class="t">DL envelope and compliment slip</h2>
+  <p class="lede">The DL envelope (220 × 110 mm) takes an A4 letterhead folded in three. Its window lines up with the recipient's address on the letterhead.</p>
+  <div style="width:176mm;height:88mm;background:#fff;box-shadow:0 0 0 .3mm #cfcfc8;position:relative;margin:0 auto">
+    <img class="lk" src="../../public/brand/logo-en.svg" style="position:absolute;left:8mm;top:7mm;width:46mm" alt="">
+    <div style="position:absolute;left:8mm;top:21mm;font-size:6.2pt;color:var(--ink-2);line-height:1.45">Anekal–Hosur Road, Weaver Colony<br>Anekal 562106 · 082173 06680</div>
+    <div style="position:absolute;left:16mm;top:36mm;width:72mm;height:36mm;border:.3mm solid #c9cac4;border-radius:1.4mm;padding:4mm 5mm;font-size:7.6pt;line-height:1.5;color:var(--ink-3)">Window<br>Recipient's address shows here</div>
+    <div style="position:absolute;right:8mm;top:7mm;width:17mm;height:20mm;border:.3mm dashed #c9cac4;display:grid;place-items:center;font-size:6pt;color:var(--ink-3);text-align:center">Stamp</div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:2.4mm;background:var(--red)"></div>
+  </div>
+  <p class="kick" style="margin-top:9mm">Compliment slip <span class="scale">1:1</span></p>
+  <div style="width:180mm;height:84.9mm;margin:2mm auto 0;box-shadow:0 0 0 .3mm #cfcfc8;position:relative;background:#fff;transform:scale(1);transform-origin:top left">
+    <img class="lk" src="../../public/brand/logo-en.svg" style="position:absolute;left:10mm;top:9mm;width:62mm" alt="">
+    <div style="position:absolute;right:10mm;top:10mm;text-align:right;font-size:7.6pt;line-height:1.55;color:var(--ink-2)">082173 06680 · WhatsApp<br>Mon–Sat 9 am–7 pm · Sun 9 am–5 pm</div>
+    <div style="position:absolute;left:10mm;top:36mm;font-size:13pt;font-weight:700;font-stretch:112%">With compliments</div>
+    <div class="kn" style="position:absolute;left:10mm;top:44mm;font-family:'Anek Kannada','Anek Latin';font-size:9pt;color:var(--ink-2)">ಶುಭಾಶಯಗಳೊಂದಿಗೆ</div>
+    <div style="position:absolute;left:0;right:0;bottom:0;padding:3mm 10mm;border-top:1.2mm solid var(--red);display:flex;justify-content:space-between;font-size:6.6pt;color:var(--ink-2)"><span>Anekal–Hosur Road, Weaver Colony, Anekal 562106</span><span>GSTIN 29ABCDE1234F1Z5 (sample)</span></div>
+  </div>
+  <p class="note" style="margin-top:2mm;text-align:center">Shown at 180 × 85 mm. The printed slip is 210 × 99 mm (DL), a third of an A4 sheet.</p>
+  <div class="fol"><span>Sri Venkateshwara Motors · Brand kit drafts</span><span>5</span></div>
+</section>
+
+<!-- 6 LETTERHEAD 1:1 -->
+<section class="page" style="padding:0;display:block;background:#fff">
+  <div style="position:absolute;left:0;top:99mm;width:4mm;border-top:.25mm solid #9a9ea7"></div>
+  <div style="position:absolute;left:0;top:148.5mm;width:6mm;border-top:.25mm solid #9a9ea7"></div>
+  <div style="position:absolute;left:0;top:198mm;width:4mm;border-top:.25mm solid #9a9ea7"></div>
+  <img class="lk" src="../../public/brand/logo-en.svg" style="position:absolute;left:20mm;top:14mm;width:70mm" alt="Sri Venkateshwara Motors">
+  <div style="position:absolute;right:20mm;top:15mm;text-align:right;font-size:8pt;line-height:1.55;color:var(--ink-2)">082173 06680<br>WhatsApp 082173 06680<br>Mon–Sat 9 am–7 pm · Sun 9 am–5 pm</div>
+  <div style="position:absolute;left:20mm;right:20mm;top:40mm;border-top:.25mm solid var(--line)"></div>
+  <div style="position:absolute;left:20mm;right:20mm;top:44mm;display:flex;justify-content:space-between;font-size:8.6pt;color:var(--ink-2)"><span>Ref: SVM/SRV/2026/118</span><span>27 November 2026</span></div>
+  <div style="position:absolute;left:20mm;top:52mm;width:85mm;font-size:10pt;line-height:1.5">Mr Ravi Kumar<br>14, 3rd Cross, Chandapura<br>Anekal Taluk<br>Bengaluru Urban 562106</div>
+  <div style="position:absolute;left:20mm;right:20mm;top:84mm;font-size:10.5pt;line-height:1.6;color:#22252b;display:grid;gap:4mm">
+    <b style="font-size:10.5pt">Subject: Second free service for your TVS Jupiter, KA 59 EX 4821</b>
+    <span>Dear Mr Kumar,</span>
+    <span>Thank you for choosing Sri Venkateshwara Motors. Your TVS Jupiter has completed 6,000 km and is now due for its second free service.</span>
+    <span>Please bring the vehicle and the service book any day between 9 am and 7 pm, Monday to Saturday. Most free services are ready the same evening.</span>
+    <span>To book a time, call or WhatsApp us on 082173 06680. We reply in Kannada, Tamil or English.</span>
+    <span style="margin-top:6mm">Yours sincerely,</span>
+    <span style="margin-top:10mm">For Sri Venkateshwara Motors<br><b>Service Manager</b></span>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:22mm;border-top:1.2mm solid var(--red);padding:4.5mm 20mm 0;display:grid;grid-template-columns:1fr auto;gap:1mm 8mm;font-size:7.4pt;color:var(--ink-2);line-height:1.5">
+    <span><b style="color:var(--ink)">Sri Venkateshwara Motors</b> · Anekal–Hosur Road, Weaver Colony, Anekal 562106, Karnataka</span>
+    <span style="text-align:right">GSTIN 29ABCDE1234F1Z5 (sample)</span>
+    <span style="font-family:'Anek Kannada','Anek Latin'">ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್ · ಆನೇಕಲ್</span>
+    <span style="text-align:right">Authorised TVS dealer, to confirm</span>
+  </div>
+</section>
+
+<!-- 7 JOB CARD 1:1 -->
+<section class="page form" style="padding:12mm 14mm 10mm;display:flex;flex-direction:column;gap:3mm;background:#fff">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:3mm;border-bottom:1mm solid var(--red)">
+    <img class="lk" src="../../public/brand/logo-en.svg" style="width:62mm" alt="Sri Venkateshwara Motors">
+    <div style="text-align:right"><div style="font-size:18pt;font-weight:700;font-stretch:115%;line-height:1">Service job card</div><div style="font-size:7.6pt;color:var(--ink-2);margin-top:1.4mm">No. JC/2026/04187 · 27 Nov 2026, 10:15 am · GSTIN 29ABCDE1234F1Z5</div></div>
+  </div>
+  <div><div class="fh">CUSTOMER AND VEHICLE</div>
+    <div class="fl" style="grid-template-columns:2fr 1.3fr 1.3fr 1fr">
+      <div class="f"><small>Customer</small><b>Ravi Kumar</b></div><div class="f"><small>Phone</small><b>98450 XXXXX</b></div><div class="f"><small>Reg. no.</small><b>KA 59 EX 4821</b></div><div class="f"><small>Kilometres</small><b>6,240</b></div>
+      <div class="f"><small>Address</small><b>14, 3rd Cross, Chandapura</b></div><div class="f"><small>Model and colour</small><b>TVS Jupiter 110, grey</b></div><div class="f"><small>Chassis (last 6)</small><b>D41872</b></div><div class="f"><small>Date of sale</small><b>12 Jun 2026</b></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm">
+    <div style="display:grid;gap:3mm;align-content:start">
+      <div><div class="fh">SERVICE TYPE</div><div style="padding:1mm 0"><span class="tk"><i class="on"></i>Free (2nd)</span><span class="tk"><i></i>Paid</span><span class="tk"><i></i>Warranty</span><span class="tk"><i></i>Accident</span><span class="tk"><i></i>Repeat</span></div></div>
+      <div><div class="fh">INVENTORY RECEIVED</div><div style="padding:1mm 0;line-height:2"><span class="tk"><i class="on"></i>Mirrors (2)</span><span class="tk"><i class="on"></i>Toolkit</span><span class="tk"><i class="on"></i>Service book</span><span class="tk"><i></i>Helmet</span><span class="tk"><i class="on"></i>Keys (2)</span><span class="tk"><i></i>Documents</span></div></div>
+    </div>
+    <div><div class="fh">FUEL AND BODY CONDITION</div>
+      <div style="display:grid;grid-template-columns:26mm 1fr;gap:4mm;align-items:center;padding-top:1mm">
+        <svg viewBox="0 0 40 26"><path d="M4 21 A16 16 0 0 1 36 21" fill="none" stroke="#d9d9d3" stroke-width="3"/><path d="M4 21 A16 16 0 0 1 20 5" fill="none" stroke="#0e1014" stroke-width="3"/><line x1="20" y1="21" x2="20" y2="8" stroke="#0e1014" stroke-width="1"/><circle cx="20" cy="21" r="1.8" fill="#d3151b"/><text x="2.6" y="25.4" style="font-size:3.6px;fill:#5c616b">E</text><text x="34.6" y="25.4" style="font-size:3.6px;fill:#5c616b">F</text></svg>
+        <svg viewBox="0 0 64 40"><g fill="none" stroke="#9a9ea7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="32" r="5.5"/><circle cx="50" cy="32" r="5.5"/><path d="M5 31 C5 23 11 19.5 20 20.5 L28 21.5"/><path d="M12 18 H28 C30 18 30 21.5 28 21.5"/><path d="M20 28 H39 L45.5 9.5"/><path d="M42 10 H50"/><path d="M45.5 9.5 L48.5 26.5 C52.5 27 56 29 57 32"/><path d="M28 21.5 L39 28"/></g><circle cx="46" cy="18" r="3" fill="none" stroke="#d3151b" stroke-width="1.2"/></svg>
+      </div>
+      <p style="font-size:6.8pt;color:var(--ink-3);margin:1mm 0 0">Mark scratches and dents. Red circle: scratch on front panel.</p>
+    </div>
+  </div>
+  <div><div class="fh">CUSTOMER COMPLAINTS (IN THE CUSTOMER'S WORDS)</div>
+    <div class="lines" style="display:grid;font-size:8.6pt"><div>1. Engine oil change due</div><div>2. Noise from front brake when stopping</div><div>3. Check chain slack and tyre pressure</div><div>4.</div></div>
+  </div>
+  <div><div class="fh">TECHNICIAN'S FINDINGS</div><div class="lines" style="display:grid;font-size:8.6pt"><div>Front brake shoes worn to about 40%. Cleaned and adjusted; replace at next service.</div><div></div></div></div>
+  <div><div class="fh">WORK DONE AND PARTS</div>
+    <table class="work"><tr class="hd"><td style="width:56%">Item</td><td>Part no.</td><td style="width:10%">Qty</td><td style="width:16%;text-align:right">Amount (₹)</td></tr>
+      <tr><td>Engine oil change</td><td></td><td>1</td><td></td></tr>
+      <tr><td>Front brake shoe clean and adjust</td><td></td><td>1</td><td></td></tr>
+      <tr><td>Chain clean, lube and adjust</td><td></td><td>1</td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr>
+    </table>
+  </div>
+  <div class="fl" style="grid-template-columns:repeat(4,1fr)">
+    <div class="f"><small>Estimate given</small><b>₹</b></div><div class="f"><small>Ready by</small><b>27 Nov, 4:30 pm</b></div><div class="f"><small>Service advisor</small><b>Nanjundappa</b></div><div class="f"><small>Technician</small><b></b></div>
+    <div class="f"><small>Next service due</small><b>9,000 km or Feb 2027</b></div><div class="f"><small>Delivered on</small><b></b></div><div class="f"><small>Payment</small><b>Cash · UPI · Card</b></div><div class="f"><small>Gate pass no.</small><b></b></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8mm;margin-top:auto;font-size:7pt;color:var(--ink-3)">
+    <span style="border-top:.25mm solid var(--ink);padding-top:1.4mm">Customer, agreeing to the estimate</span><span style="border-top:.25mm solid var(--ink);padding-top:1.4mm">Service advisor</span><span style="border-top:.25mm solid var(--ink);padding-top:1.4mm">Customer, on delivery</span>
+  </div>
+  <p style="font-size:6.4pt;color:var(--ink-3);line-height:1.45;margin:0">Extra work above the estimate is done only after the customer agrees by phone. Please remove valuables. Vehicles not collected within 3 days of the ready date may attract parking charges, to confirm. Anekal–Hosur Road, Weaver Colony, Anekal 562106 · 082173 06680.</p>
+</section>
+
+<!-- 8 GATE PASS + BOOKING RECEIPT (A5 each) -->
+<section class="page form" style="padding:0;display:block;background:#fff">
+  <div style="position:absolute;left:0;top:0;width:210mm;height:148.5mm;padding:11mm 14mm;display:flex;flex-direction:column;gap:3mm">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:2.4mm;border-bottom:.8mm solid var(--red)">
+      <img class="lk" src="../../public/brand/logo-en.svg" style="width:52mm" alt="">
+      <div style="text-align:right"><div style="font-size:15pt;font-weight:700;font-stretch:115%;line-height:1">Gate pass</div><div style="font-size:7.4pt;color:var(--ink-2);margin-top:1mm">No. GP/2026/02231 · 27 Nov 2026</div></div>
+    </div>
+    <div class="fl" style="grid-template-columns:repeat(3,1fr)">
+      <div class="f"><small>Reg. no.</small><b>KA 59 EX 4821</b></div><div class="f"><small>Model</small><b>TVS Jupiter 110</b></div><div class="f"><small>Job card no.</small><b>JC/2026/04187</b></div>
+      <div class="f"><small>Customer</small><b>Ravi Kumar</b></div><div class="f"><small>Bill no.</small><b>SB/2026/03312</b></div><div class="f"><small>Time out</small><b>4:40 pm</b></div>
+    </div>
+    <div style="padding:1mm 0"><span class="tk"><i class="on"></i>Bill paid</span><span class="tk"><i class="on"></i>Vehicle checked with customer</span><span class="tk"><i class="on"></i>Keys and service book returned</span></div>
+    <div class="fl" style="grid-template-columns:repeat(3,1fr)"><div class="f"><small>Kilometres out</small><b>6,252</b></div><div class="f"><small>Delivered to</small><b>Ravi Kumar (owner)</b></div><div class="f"><small>Next service due</small><b>9,000 km or Feb 2027</b></div></div>
+    <div><div class="fh">REMARKS</div><div class="lines" style="display:grid;font-size:8.4pt"><div>Washed and polished. Customer told about front brake shoes.</div><div></div></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8mm;margin-top:auto;font-size:7pt;color:var(--ink-3)"><span style="border-top:.25mm solid var(--ink);padding-top:1.4mm">Cashier</span><span style="border-top:.25mm solid var(--ink);padding-top:1.4mm">Security, at the gate</span><span style="border-top:.25mm solid var(--ink);padding-top:1.4mm">Customer</span></div>
+    <p style="font-size:6.4pt;color:var(--ink-3);margin:0">Hand this pass to security at the gate. Valid on the day of issue only.</p>
+  </div>
+  <div class="cut"><span>CUT · A5 148 × 210 mm</span></div>
+  <div style="position:absolute;left:0;top:148.5mm;width:210mm;height:148.5mm;padding:11mm 14mm;display:flex;flex-direction:column;gap:3mm">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:2.4mm;border-bottom:.8mm solid var(--red)">
+      <img class="lk" src="../../public/brand/logo-en.svg" style="width:52mm" alt="">
+      <div style="text-align:right"><div style="font-size:15pt;font-weight:700;font-stretch:115%;line-height:1">Booking receipt</div><div style="font-size:7.4pt;color:var(--ink-2);margin-top:1mm">No. BK/2026/00876 · 27 Nov 2026 · GSTIN 29ABCDE1234F1Z5</div></div>
+    </div>
+    <div class="fl" style="grid-template-columns:2fr 1fr 1fr">
+      <div class="f"><small>Received from</small><b>Lakshmi Narayan</b></div><div class="f"><small>Phone</small><b>99001 XXXXX</b></div><div class="f"><small>Language</small><b>Kannada</b></div>
+      <div class="f"><small>Model, variant and colour</small><b>TVS Raider 125, disc, red</b></div><div class="f"><small>Booking amount (₹)</small><b></b></div><div class="f"><small>Mode</small><b>UPI · Cash · Card</b></div>
+      <div class="f"><small>Expected delivery</small><b>To be confirmed by phone</b></div><div class="f"><small>Finance</small><b>Yes · No</b></div><div class="f"><small>Exchange</small><b>Yes · No</b></div>
+    </div>
+    <div class="fl" style="grid-template-columns:2fr 1fr 1fr"><div class="f"><small>Booked by</small><b>Chennaveera Reddy</b></div><div class="f"><small>Test ride taken</small><b>Yes · No</b></div><div class="f"><small>Insurance</small><b>Own · Showroom</b></div></div>
+    <div><div class="fh">DOCUMENTS FOR REGISTRATION, TO BRING BEFORE DELIVERY</div><div style="padding:1.2mm 0;line-height:2.1"><span class="tk"><i></i>Aadhaar or other ID</span><span class="tk"><i></i>Address proof</span><span class="tk"><i></i>PAN or Form 60</span><span class="tk"><i></i>2 passport photos</span><span class="tk"><i></i>Finance papers, if any</span></div></div>
+    <p style="font-size:6.8pt;color:var(--ink-2);line-height:1.45;margin:0">This receipt is for the booking amount only. The final on-road price, offers and delivery date are confirmed in writing before delivery. Refund terms on cancellation as per showroom policy, to confirm.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:auto;font-size:7pt;color:var(--ink-3)"><span style="border-top:.25mm solid var(--ink);padding-top:1.4mm">Customer</span><span style="border-top:.25mm solid var(--ink);padding-top:1.4mm">For Sri Venkateshwara Motors</span></div>
+  </div>
+</section>
+
+<!-- 9 SIGNS -->
+<section class="page s">
+  <div class="run"><b>Sri Venkateshwara Motors</b><span>07 · Signs</span></div>
+  <p class="kick">Signs <span class="scale">Scaled drawings</span></p>
+  <h2 class="t">Name board, banner and workshop</h2>
+  <p class="lede">Letter heights follow the sign trade rule: 1 inch of capital height per 10 ft of reading distance at the limit, about 1 inch per 4 ft for easy reading.</p>
+  <p class="lab">Own name board · 20 × 4 ft · ACP with vinyl or lit letters</p>
+  <div style="position:relative;width:180mm;height:36mm;background:var(--night);display:grid;grid-template-columns:auto 1fr 34mm;align-items:center;gap:6mm;padding:0 7mm">
+    <svg style="width:27mm;height:19.8mm" viewBox="0 0 59.6 43.8"><use href="#mkD" width="59.6" height="43.8"/></svg>
+    <div style="display:grid;gap:1.6mm;color:#fff;min-width:0">
+      <div style="font-family:'Anek Kannada','Anek Latin';font-weight:700;font-size:21pt;line-height:1.25;white-space:nowrap">ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್</div>
+      <div style="background:var(--red);padding:1mm 2.4mm;font-weight:800;font-stretch:118%;font-size:9pt;letter-spacing:.34em;display:flex;justify-content:space-between"><span>SRI VENKATESHWARA MOTORS</span></div>
+    </div>
+    <div style="color:#fff;text-align:right;display:grid;gap:1.2mm;justify-items:end"><div style="width:30mm;height:12mm;border:.25mm dashed #6b707a;display:grid;place-items:center;font-size:5.6pt;color:#9a9ea7;text-align:center;line-height:1.3">TVS logo panel<br>per TVS manual</div><b style="font-size:10pt">082173 06680</b><span style="font-size:5.4pt;letter-spacing:.1em;color:var(--mist)">GSTIN 29ABCDE1234F1Z5</span></div>
+  </div>
+  <svg viewBox="0 0 180 8" style="width:180mm;height:8mm"><line x1="0" y1="3" x2="180" y2="3" stroke="#1d5fd6" stroke-width=".3"/><line x1="0" y1="0.5" x2="0" y2="5.5" stroke="#1d5fd6" stroke-width=".3"/><line x1="180" y1="0.5" x2="180" y2="5.5" stroke="#1d5fd6" stroke-width=".3"/><text x="90" y="7.6" text-anchor="middle" class="dim" style="font-size:2.6px">20 ft (6.1 m) · Kannada on top and larger, about 60% of the lettering. Kannada letters about 18 in: easy to read from 70 ft, legible to 180 ft</text></svg>
+  <div class="g2" style="margin-top:6mm;grid-template-columns:1.4fr 1fr">
+    <div>
+      <p class="lab">Cloth banner · 10 × 4 ft · cloth, not PVC flex</p>
+      <div style="width:100%;aspect-ratio:10/4;background:var(--paper);position:relative;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4mm;padding:0 5mm;box-shadow:inset 0 0 0 .25mm #d9d9d3">
+        <img class="lk" src="../../public/brand/logo-en.svg" style="width:100%" alt="">
+        <div style="display:grid;gap:.8mm"><b style="font-size:11pt;font-stretch:115%;line-height:1">Sales and service</b><span style="font-family:'Anek Kannada','Anek Latin';font-size:7.6pt;font-weight:700">ಮಾರಾಟ ಮತ್ತು ಸೇವೆ</span><b style="font-size:11pt;color:var(--red)">082173 06680</b><span style="font-size:5.6pt;color:var(--ink-2)">Anekal–Hosur Road · open daily</span></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;height:1.6mm;background:var(--red)"></div>
+      </div>
+      <p class="note" style="margin-top:1.6mm">Phone digits about 7 in tall. Needs written permission and a fee from the town council before it goes up.</p>
+    </div>
+    <div>
+      <p class="lab">Service bay sign · 18 × 12 in · ACP</p>
+      <div style="width:100%;aspect-ratio:18/12;background:var(--night);color:#fff;position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 6mm;gap:4mm">
+        <div><div style="font-size:6pt;font-weight:700;letter-spacing:.16em;color:var(--mist)">SERVICE BAY</div><div style="font-size:40pt;font-weight:800;font-stretch:118%;line-height:.85">03</div></div>
+        <svg style="width:16mm;height:12mm" viewBox="0 0 59.6 43.8"><use href="#mkD" width="59.6" height="43.8"/></svg>
+        <div style="position:absolute;left:0;right:0;bottom:0;height:1.8mm;background:var(--red)"></div>
+      </div>
+      <p class="note" style="margin-top:1.6mm">Number about 7 in tall, readable across the workshop.</p>
+    </div>
+  </div>
+  <div class="g3" style="margin-top:6mm">
+    <div><p class="lab">Waiting area · A3</p><div style="aspect-ratio:420/297;background:var(--paper);box-shadow:inset 0 0 0 .25mm #d9d9d3;display:grid;place-content:center;justify-items:center;gap:1mm;text-align:center;padding:3mm"><b style="font-size:10pt;font-stretch:112%">Customer lounge</b><span style="font-family:'Anek Kannada','Anek Latin';font-size:7pt">ಗ್ರಾಹಕರ ವಿಶ್ರಾಂತಿ ಕೊಠಡಿ</span><span style="font-size:6pt;color:var(--ink-2)">Tea · Wi-Fi · Restroom</span></div></div>
+    <div><p class="lab">Parts counter · 6 × 2 ft</p><div style="aspect-ratio:3/1;background:var(--night);display:grid;place-items:center;color:#fff"><b style="font-size:10pt;letter-spacing:.14em">GENUINE PARTS</b></div><p class="note" style="margin-top:1.4mm">TVS may supply this board.</p></div>
+    <div><p class="lab">Safety label · A4</p><div style="aspect-ratio:297/210;background:#fff;box-shadow:inset 0 0 0 .25mm #d9d9d3;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2.4mm;padding:3mm"><div style="width:11mm;height:11mm;border-radius:50%;border:1.4mm solid var(--red);position:relative"><div style="position:absolute;left:50%;top:-1mm;bottom:-1mm;width:1.4mm;background:var(--red);transform:translateX(-50%) rotate(45deg)"></div></div><div><b style="font-size:8pt">No smoking</b><div style="font-family:'Anek Kannada','Anek Latin';font-size:6.6pt">ಧೂಮಪಾನ ನಿಷೇಧ</div><div style="font-size:5.6pt;color:var(--ink-2)">Fuel and oil in use</div></div></div></div>
+  </div>
+  <div class="fol"><span>Sri Venkateshwara Motors · Brand kit drafts</span><span>9</span></div>
+</section>
+
+<!-- 10 SMALL ITEMS 1:1 -->
+<section class="page s">
+  <div class="run"><b>Sri Venkateshwara Motors</b><span>08 · Small items</span></div>
+  <p class="kick">Small items <span class="scale">1:1</span></p>
+  <h2 class="t">Tags, stickers, ID card and badge</h2>
+  <p class="lede">All at real size. Stickers in outdoor vinyl with UV-resistant inks.</p>
+  <div style="display:grid;gap:9mm">
+    <div><p class="lab">Staff ID card · 85.6 × 54 mm (CR80)</p>
+      <div style="display:flex;gap:5mm">
+        <div style="width:54mm;height:85.6mm;background:#fff;box-shadow:0 0 0 .3mm #cfcfc8;border-radius:3mm;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center">
+          <div style="width:100%;height:24mm;background:var(--night);display:grid;align-items:end;justify-items:center;padding-bottom:3.4mm"><img src="../../public/brand/logo-en-on-dark.svg" style="width:42mm" alt=""></div>
+          <div style="position:absolute;top:4mm;left:22.5mm;width:9mm;height:2.4mm;border-radius:1.2mm;background:#fff"></div>
+          <div style="width:24mm;height:28mm;margin-top:5mm;background:var(--paper);border-radius:1.4mm;display:grid;place-items:center;font-size:6pt;color:var(--ink-3)">Photo</div>
+          <b style="margin-top:3mm;font-size:9.4pt">Chennaveera Reddy</b>
+          <span style="font-size:6.4pt;font-weight:700;letter-spacing:.12em;color:var(--red);margin-top:.6mm">SALES EXECUTIVE</span>
+          <span style="font-size:6pt;color:var(--ink-3);margin-top:1mm">ID SVM-014</span>
+          <div style="position:absolute;left:0;right:0;bottom:0;height:2mm;background:var(--red)"></div>
+        </div>
+        <div style="width:54mm;height:85.6mm;background:var(--paper);box-shadow:0 0 0 .3mm #cfcfc8;border-radius:3mm;padding:7mm 5mm;font-size:6.6pt;line-height:1.5;color:var(--ink-2);display:flex;flex-direction:column;gap:2mm">
+          <b style="color:var(--ink);font-size:7.4pt">If found, please return to</b>
+          <span>Sri Venkateshwara Motors<br>Anekal–Hosur Road, Weaver Colony<br>Anekal 562106<br>082173 06680</span>
+          <span style="font-family:'Anek Kannada','Anek Latin'">ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್</span>
+          <span style="margin-top:auto">Blood group: ____<br>Emergency contact: ____</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:76mm 50mm;gap:8mm 10mm;align-items:start">
+      <div><p class="lab">Name badge · 76 × 25 mm (3 × 1 in)</p>
+        <div style="width:76mm;height:25mm;background:var(--night);border-radius:2mm;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3mm;padding:0 4mm;color:#fff"><svg style="width:14mm;height:10.3mm" viewBox="0 0 59.6 43.8"><use href="#mkD" width="59.6" height="43.8"/></svg><div><b style="font-size:10pt;display:block;line-height:1.1">Nanjundappa</b><span style="font-size:6pt;letter-spacing:.14em;color:var(--mist)">SERVICE</span></div></div></div>
+      <div><p class="lab">Key tag · 50 × 30 mm</p>
+        <div style="width:50mm;height:30mm;background:var(--night);border-radius:4mm;position:relative;display:grid;place-items:center"><div style="position:absolute;left:3mm;top:50%;width:5mm;height:5mm;border-radius:50%;background:#fff;transform:translateY(-50%)"></div><svg style="width:24mm;height:17.6mm;margin-left:6mm" viewBox="0 0 59.6 43.8"><use href="#mkD" width="59.6" height="43.8"/></svg></div></div>
+      <div><p class="lab">Next-service sticker · 50 × 25 mm</p>
+        <div style="width:50mm;height:25mm;background:#fff;box-shadow:0 0 0 .3mm #cfcfc8;border-radius:1.6mm;overflow:hidden;display:grid;grid-template-rows:7mm 1fr"><div style="background:var(--red);color:#fff;font-size:6.4pt;font-weight:700;letter-spacing:.12em;display:flex;align-items:center;padding:0 2.4mm">NEXT SERVICE DUE</div><div style="padding:1.4mm 2.4mm;display:grid;grid-template-columns:1fr 1fr;font-size:6pt;color:var(--ink-3)"><span>Km<br><b style="font-size:9pt;color:var(--ink)">9,000</b></span><span>Date<br><b style="font-size:9pt;color:var(--ink)">Feb 2027</b></span></div></div></div>
+    </div>
+  </div>
+  <div style="margin-top:8mm"><p class="lab">Dealer sticker for the rear mudguard · 100 × 25 mm</p>
+    <div style="width:100mm;height:25mm;background:var(--night);border-radius:2mm;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3mm;padding:0 4mm"><img src="../../public/brand/logo-en-on-dark.svg" style="width:62mm" alt=""><b style="color:#fff;font-size:8pt">082173 06680</b></div>
+    <p class="note" style="margin-top:1.6mm">Keep it on the body panel, never on or around the number plate. Karnataka removes names and emblems from plates.</p>
+  </div>
+  <div class="fol"><span>Sri Venkateshwara Motors · Brand kit drafts</span><span>10</span></div>
+</section>
+
+<!-- 11 DIGITAL -->
+<section class="page s">
+  <div class="run"><b>Sri Venkateshwara Motors</b><span>09 · Phone and online</span></div>
+  <p class="kick">Phone and online</p>
+  <h2 class="t">Profiles, posts and messages</h2>
+  <p class="lede">Square images keep the mark inside the middle 70–80%, so nothing is cut off by a circle crop. Every mark is checked at 28 px.</p>
+  <div class="g3" style="align-items:end">
+    <div><p class="lab">WhatsApp Business · 640 × 640</p><div style="width:44mm;height:44mm;border-radius:50%;background:var(--night);display:grid;place-items:center;position:relative"><div style="position:absolute;inset:5mm;border-radius:50%;border:.25mm dashed #5aa2ff"></div><svg style="width:28mm;height:20.6mm" viewBox="0 0 59.6 43.8"><use href="#mkD" width="59.6" height="43.8"/></svg></div></div>
+    <div><p class="lab">Google profile · 720 × 720</p><div style="width:44mm;height:44mm;border-radius:5mm;background:var(--red);display:grid;place-items:center"><img src="../../public/brand/badge.svg" style="width:30mm;border-radius:3mm" alt=""></div></div>
+    <div><p class="lab">At 28 px and 16 px</p><div style="display:flex;gap:4mm;align-items:end"><img src="../../public/brand/badge.svg" style="width:7.4mm" alt=""><img src="../../public/brand/badge.svg" style="width:4.2mm" alt=""></div></div>
+  </div>
+  <div class="g2" style="margin-top:8mm">
+    <div><p class="lab">Post · 1080 × 1080</p>
+      <div style="width:78mm;height:78mm;background:var(--night);position:relative;color:#fff;padding:7mm;display:flex;flex-direction:column">
+        <span style="font-size:6.4pt;font-weight:700;letter-spacing:.16em;color:var(--red)">NEW DELIVERY</span>
+        <b style="font-size:17pt;font-stretch:115%;line-height:1;margin-top:2mm">Congratulations,<br>Lakshmi!</b>
+        <span style="font-size:8pt;color:var(--mist);margin-top:2mm">Your TVS Raider 125 is home.</span>
+        <div style="margin-top:auto;height:26mm;border-radius:1.6mm;background:#1d2027;display:grid;place-items:center;font-size:6pt;color:#6b707a">Delivery photo, with consent</div>
+        <img src="../../public/brand/logo-en-on-dark.svg" style="width:40mm;margin-top:4mm" alt="">
+      </div></div>
+    <div><p class="lab">Service reminder on WhatsApp</p>
+      <div style="background:#e9e4dc;border-radius:2mm;padding:5mm;display:grid;gap:2mm;font-size:7.6pt;line-height:1.45">
+        <div style="background:#fff;border-radius:1.6mm;padding:2.6mm 3mm;max-width:72mm;box-shadow:0 .3mm 0 rgba(0,0,0,.08)">Namaskara Ravi, your TVS Jupiter KA 59 EX 4821 is due for its second free service. Reply 1 to book a time, or call 082173 06680.<br><span style="color:var(--ink-3);font-size:6.4pt">Sri Venkateshwara Motors, Anekal</span></div>
+        <div style="background:#fff;border-radius:1.6mm;padding:2.6mm 3mm;max-width:72mm;font-family:'Anek Kannada','Anek Latin';box-shadow:0 .3mm 0 rgba(0,0,0,.08)">ನಮಸ್ಕಾರ ರವಿ, ನಿಮ್ಮ TVS Jupiter ಎರಡನೇ ಉಚಿತ ಸರ್ವೀಸ್‌ಗೆ ಸಿದ್ಧವಾಗಿದೆ. ಸಮಯ ಬುಕ್ ಮಾಡಲು 1 ಒತ್ತಿ.</div>
+        <div style="background:#d9fdd3;border-radius:1.6mm;padding:2.6mm 3mm;justify-self:end">1</div>
+      </div>
+      <p class="note" style="margin-top:1.6mm">Sent only to customers who agreed to WhatsApp messages. Kannada text to be checked by a native reader.</p>
+      <p class="lab" style="margin-top:5mm">Email signature · 600 px wide</p>
+      <div style="border-top:.25mm solid var(--line);padding-top:3mm;display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:center"><svg style="width:12mm;height:8.8mm" viewBox="0 0 59.6 43.8"><use href="#mkL" width="59.6" height="43.8"/></svg><div style="font-size:7.4pt;line-height:1.45"><b>Chennaveera Reddy</b> · Sales Executive<br><span style="color:var(--ink-2)">Sri Venkateshwara Motors, Anekal · 082173 06680</span></div></div>
+    </div>
+  </div>
+  <div class="fol"><span>Sri Venkateshwara Motors · Brand kit drafts</span><span>11</span></div>
+</section>
+
+<!-- 12 SPECS + RULES -->
+<section class="page s">
+  <div class="run"><b>Sri Venkateshwara Motors</b><span>10 · Print specifications</span></div>
+  <p class="kick">For the printer and sign maker</p>
+  <h2 class="t">Sizes, materials and rules</h2>
+  <table class="spec" style="margin-top:2mm">
+    <tr style="font-size:6.4pt;letter-spacing:.1em;text-transform:uppercase"><td class="k" style="color:var(--ink-3)">Item</td><td style="color:var(--ink-3)">Size</td><td style="color:var(--ink-3)">Material and finish</td><td style="color:var(--ink-3)">Made by</td></tr>
+    <tr><td class="k">Visiting card</td><td>90 × 54 mm, 3 mm bleed</td><td>350 gsm, matt, spot UV front</td><td>Dealer</td></tr>
+    <tr><td class="k">Letterhead</td><td>A4, 20 mm margins</td><td>100 gsm bond, offset or laser</td><td>Dealer</td></tr>
+    <tr><td class="k">Envelope, slip</td><td>DL 220 × 110 mm, slip 210 × 99 mm</td><td>Window envelope, 100 gsm</td><td>Dealer</td></tr>
+    <tr><td class="k">Job card</td><td>A4</td><td>Billing system print or 2-ply carbonless book</td><td>Dealer, TVS format if required</td></tr>
+    <tr><td class="k">Gate pass, receipt</td><td>A5, numbered</td><td>2-ply carbonless book</td><td>Dealer</td></tr>
+    <tr><td class="k">Own name board</td><td>About 20 × 4 ft</td><td>ACP with vinyl or lit letters, not flex</td><td>Dealer, TVS approval</td></tr>
+    <tr><td class="k">Cloth banner</td><td>6 × 3 to 10 × 4 ft</td><td>Cloth, printed date and permission no.</td><td>Dealer</td></tr>
+    <tr><td class="k">Bay and area signs</td><td>18 × 12 in, A3, A4</td><td>ACP or sunboard</td><td>Dealer</td></tr>
+    <tr><td class="k">ID card, badge</td><td>85.6 × 54 mm, 76 × 25 mm</td><td>PVC card, metal or acrylic badge</td><td>Dealer</td></tr>
+    <tr><td class="k">Stickers, key tag</td><td>100 × 25, 50 × 25, 50 × 30 mm</td><td>Outdoor vinyl, acrylic tag</td><td>Dealer</td></tr>
+    <tr><td class="k">Fascia, pylon, interior</td><td>Set by TVS</td><td>TVS corporate identity</td><td>TVS</td></tr>
+  </table>
+  <div class="g2" style="margin-top:7mm">
+    <div><p class="lab">Files we hand over</p><p class="note">Print PDFs with 3 mm bleed and crop marks, text converted to outlines, CMYK. SVG and PNG logos for screens. Sign drawings with sizes and colour codes. Editable form layouts for the billing system.</p></div>
+    <div><p class="lab">Before any printing</p><p class="note">Proof one sheet on the real paper. Match the red on vinyl and paint to a printed swatch. Check every Kannada line with a native reader.</p></div>
+  </div>
+  <p class="lab" style="margin-top:7mm">Karnataka rules that shape these designs</p>
+  <div class="g2" style="gap:5mm 8mm">
+    <p class="note"><b style="color:var(--ink)">Kannada on name boards.</b> Kannada in the upper half and at least 60% of the board (Kannada Language Comprehensive Development Act, 2024 amendment). The High Court paused penalties in March 2024.</p>
+    <p class="note"><b style="color:var(--ink)">GSTIN on the board.</b> CGST Rule 18: GSTIN on the name board at the entrance, certificate displayed inside. Tax invoices carry the Rule 46 fields.</p>
+    <p class="note"><b style="color:var(--ink)">No plastic flex.</b> PVC flex banners are banned in Karnataka. Use cloth for banners and ACP or metal for boards; hoardings need council permission.</p>
+    <p class="note"><b style="color:var(--ink)">Number plates.</b> HSRP plates carry the registration mark only. Dealer branding stays on the frame strip or the body sticker.</p>
+  </div>
+  <p class="note" style="margin-top:6mm">From public sources, November 2026. A design guide, not legal advice; confirm with your accountant and the Anekal Town Municipal Council.</p>
+  <div class="fol"><span>Prepared by AUXO Data Labs, Dubai · TVS is a trademark of TVS Motor Company</span><span>12</span></div>
+</section>
+
+<script>
+(function(){
+  const qr=()=>{const n=25;let s=11;const r=()=>{s=(s*9301+49297)%233280;return s/233280};let o='';const f=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#0e1014"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#0e1014"/>`;for(let y=0;y<n;y++)for(let x=0;x<n;x++){if((x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9))continue;if(r()>.52)o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#0e1014"/>`}return `<svg viewBox="0 0 ${n} ${n}" style="width:20mm;height:20mm;display:block">${f(0,0)}${f(n-7,0)}${f(0,n-7)}${o}</svg>`};
+  const crops='<i class="crop" style="left:-8mm;top:0;width:5mm;height:.2mm"></i><i class="crop" style="left:0;top:-8mm;width:.2mm;height:5mm"></i><i class="crop" style="right:-8mm;top:0;width:5mm;height:.2mm"></i><i class="crop" style="right:0;top:-8mm;width:.2mm;height:5mm"></i><i class="crop" style="left:-8mm;bottom:0;width:5mm;height:.2mm"></i><i class="crop" style="left:0;bottom:-8mm;width:.2mm;height:5mm"></i><i class="crop" style="right:-8mm;bottom:0;width:5mm;height:.2mm"></i><i class="crop" style="right:0;bottom:-8mm;width:.2mm;height:5mm"></i>';
+  const front=`<div class="cardwrap"><div class="card90" style="background:#f3f3f0"><img src="../../public/brand/logo-en.svg" style="position:absolute;left:9mm;top:16.5mm;width:62mm" alt=""><div style="position:absolute;left:0;right:0;bottom:0;height:2.2mm;background:#d3151b"></div></div><i class="bleed"></i><i class="safe"></i></div>`;
+  const back=(name,role)=>`<div class="cardwrap"><div class="card90" style="background:#0e1014;color:#fff"><div style="position:absolute;left:5mm;top:5mm;right:31mm;bottom:5mm;display:flex;flex-direction:column"><b style="font-size:11pt;font-weight:700;font-stretch:112%;line-height:1.1">${name}</b><span style="font-size:7pt;font-weight:700;letter-spacing:.14em;color:#ff4d52;margin-top:1mm">${role}</span><div style="margin-top:auto;display:grid;gap:.9mm;font-size:8pt;line-height:1.25"><span><span style="color:#9a9ea7;font-size:6.6pt;letter-spacing:.08em">CALL </span>082173 06680</span><span><span style="color:#9a9ea7;font-size:6.6pt;letter-spacing:.08em">WHATSAPP </span>082173 06680</span><span style="color:#c3c6cc;font-size:7.4pt">Anekal–Hosur Road, Weaver Colony<br>Anekal 562106</span><span style="font-family:'Anek Kannada','Anek Latin';font-size:8.5pt">ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್</span></div></div><div style="position:absolute;right:5mm;bottom:5mm;display:grid;justify-items:center;gap:1mm"><div style="background:#fff;padding:1.6mm;border-radius:.8mm">${qr()}</div><span style="font-size:5.6pt;letter-spacing:.1em;color:#9a9ea7">SCAN TO CHAT</span></div></div><i class="bleed"></i><i class="safe"></i></div>`;
+  const frontDark=`<div class="cardwrap"><div class="card90" style="background:#0e1014"><img src="../../public/brand/logo-en-on-dark.svg" style="position:absolute;left:9mm;top:16.5mm;width:62mm" alt=""><div style="position:absolute;left:0;right:0;bottom:0;height:2.2mm;background:#d3151b"></div></div><i class="bleed"></i><i class="safe"></i></div>`;
+  document.getElementById('cards').innerHTML=front+back('Chennaveera Reddy','SALES EXECUTIVE')+frontDark+back('Nanjundappa','SERVICE ADVISOR');
+})();
+</script>
+</body>
+</html>

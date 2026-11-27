@@ -1,0 +1,341 @@
+{
+  "id": "apache-rtr-310",
+  "name": "TVS Apache RTR 310",
+  "segment": "motorcycle",
+  "official": "https://www.tvsmotor.com/tvs-apache/apache-rtr-310",
+  "tagline": "One racing gene. Two expressions. The #Freestyler",
+  "highlights": {
+    "Displacement": "312.2 cc",
+    "Max Power": "35.6 PS @ 9700 rpm",
+    "0-60 km/h": "2.81 s"
+  },
+  "variants": [
+    {
+      "name": "Apache RTR 310 Arsenal Black Base without QuickShifter",
+      "priceBengaluru": 229990,
+      "priceDelhi": 229990
+    },
+    {
+      "name": "Apache RTR 310 Fury Yellow Base",
+      "priceBengaluru": 246990,
+      "priceDelhi": 246990
+    },
+    {
+      "name": "Apache RTR 310 Arsenal Black Base",
+      "priceBengaluru": 247990,
+      "priceDelhi": 247990
+    },
+    {
+      "name": "RTR 310 Black Diamond Edition Base",
+      "priceBengaluru": 248990,
+      "priceDelhi": 249990
+    },
+    {
+      "name": "Apache RTR 310 Fiery Red Base",
+      "priceBengaluru": 252990,
+      "priceDelhi": 252990
+    },
+    {
+      "name": "Apache RTR 310 Sepang Blue Base",
+      "priceBengaluru": 252990,
+      "priceDelhi": 253990
+    },
+    {
+      "name": "Apache RTR 310 Anniversary Edition",
+      "priceBengaluru": 298290,
+      "priceDelhi": 298290
+    }
+  ],
+  "colours": [
+    {
+      "name": "Fiery Red",
+      "image": "fiery-red.webp",
+      "variants": [],
+      "kind": "bike"
+    },
+    {
+      "name": "Arsenal Black",
+      "image": "arsenal-black.webp",
+      "variants": [],
+      "kind": "bike"
+    },
+    {
+      "name": "Fury Yellow",
+      "image": "fury-yellow.webp",
+      "variants": [],
+      "kind": "bike"
+    },
+    {
+      "name": "Sepang Blue",
+      "image": "sepang-blue.webp",
+      "variants": [],
+      "kind": "bike"
+    }
+  ],
+  "specs": {
+    "Engine & performance": {
+      "Type": "Single Cylinder,4 Stroke, Fuel Injected, Liquid Cooled, Spark Ignited Engine",
+      "Engine capacity": "312.12 cc",
+      "Maximum power": "Sport, Track and SuperMoto mode- 35.6 PS @ 9700 rpm ; Urban and Rain mode - 27.1 PS @ 7500 rpm",
+      "Maximum torque": "Sport, Track and SuperMoto mode- 28.7 Nm @6650 rpm ; Urban and Rain mode - 27.3 Nm @6600 rpm",
+      "Bore": "80 mm",
+      "Stroke": "62.1 mm",
+      "Fuel injection": "Closed loop EFI System",
+      "Throttle control": "Electronic throttle control (ETC)",
+      "Bore to stroke ratio": "1.29",
+      "Starting": "Electric start",
+      "Idle speed": "1600 ± 200rpm",
+      "Ignition": "Dynamically controlled - high energy integrated ignition system",
+      "Power to weight Ratio": "0.15 kW/kg",
+      "Compression ratio": "12.17 ± 0.35:1",
+      "Air filter": "Dry Paper Type",
+      "Cooling system": "Liquid Cooled",
+      "Muffler": "Single pipe and single body design",
+      "Clutch": "Wet multi plate - 7 plate design, RT slipper clutch",
+      "Gear box": "6 speed",
+      "Max speed": "150 km/h",
+      "Acceleration 0-2sec (Speed in Km/h)": "45.6Km/h",
+      "0-60km/h (time in sec)": "2.81 s",
+      "0-100km/h (time in sec)": "7.19 s"
+    },
+    "Chassis, suspension & electrical": {
+      "Frame": "Hybrid with Trellis and cast frames, split chassis",
+      "Front Suspension": "USD fork 43 mm diameter",
+      "Rear Suspension": "Solid Die cast Aluminium swing arm directly hinged monoshox, pre-load adjustable",
+      "Battery": "12V, 8AH MF Lead Acid",
+      "Headlamp": "12V, LED Head Lamp",
+      "Tail Lamp": "LED 4W",
+      "Instrument cluster": "5 inch TFT"
+    },
+    "Wheel, tyre & brake": {
+      "Rim Size (Front)": "MT 3.0x17",
+      "Rim Size (Rear)": "MT 4.0x17",
+      "Tyre Size (Front)": "110/70-R17 Tubeless",
+      "Tyre Size (Rear)": "150/60-R17",
+      "Front (brake)": "300mm Disc",
+      "Rear (brake)": "240mm Disc",
+      "ABS": "Dual Channel",
+      "Brake Fluid": "DOT 4"
+    },
+    "Dimensions, weight & fuel tank capacity": {
+      "Height": "1154 ± 10 mm",
+      "Length": "1991 ± 20 mm",
+      "Width": "831 ± 5 mm",
+      "Wheelbase": "1358 ± 12 mm",
+      "Ground Clearance": "180 ± 5 mm (Unladen)",
+      "Saddle Height": "800 ± 10 mm",
+      "Kerb Weight": "169 kg",
+      "Max payload": "130 kg",
+      "Fuel tank capacity (Full)": "11 ± 0.5 L"
+    }
+  },
+  "features": [
+    {
+      "title": "Adaptive Bi-LED Cyborg Headlamp with sequential TSL",
+      "description": "Cyborg-inspired split headlamp with intelligent beam control adapts to speed and ambient light for optimal visibility. New 5-LED sequential TSL adds a bionic edge and sharper turn signal clarity — all wrapped in a premium look.",
+      "group": "Style"
+    },
+    {
+      "title": "Design Philosophy",
+      "description": "Fluid lines meet sharp, angular contours. Inspired by the cyborg aesthetic, its aggressive stance—marked by a raked tail and forward-biased mass—gives it a distinctly menacing presence.",
+      "group": "Style"
+    },
+    {
+      "title": "Transparent Clutch Cover",
+      "description": "The Transparent Anti-fog Clutch Cover gives the #Freestyler an unmissable presence on the road, and you, ample street cred.",
+      "group": "Performance"
+    },
+    {
+      "title": "Race Tuned Dynamic Stability Control",
+      "description": "The first-in-class technology optimises braking even while cornering via an advanced system that uses a 6D inertial measurement unit. It adjusts braking and power input to assist riders during critical lowsiding situations and counters righting up when braking in bends.",
+      "group": "Safety"
+    },
+    {
+      "title": "Liquid-Cooled Oil-Coolant Technology",
+      "description": "The ALL NEW TVS APACHE RTR 310 features a 23-row radiator for optimized cooling, keeping the high-revving engine at ideal temperatures to deliver peak performance.",
+      "group": "Performance"
+    },
+    {
+      "title": "Unique Reverse Inclined DOHC Engine",
+      "description": "At the heart of the Apache The ALL NEW TVS APACHE RTR 310 is a 312.2 cc engine with a compact layout for optimal mass centralization. Forged aluminium pistons — 5% lighter — contribute to a best-in-class power-to-weight ratio, with tuning that delivers higher peak torque across the rev range.",
+      "group": "Performance"
+    },
+    {
+      "title": "Race Tuned Linear Stability Control - Cruise Control",
+      "description": "The Apache The ALL NEW TVS APACHE RTR 310's Cruise Control lets you settle into the ride. Maintain a steady speed without throttle or clutch input, so you can cover more miles with less effort.",
+      "group": "Convenience"
+    },
+    {
+      "title": "6-Speed Gearbox with Bidirectional Quickshifter",
+      "description": "Precision shifts and rapid launches are effortless, thanks to the bottom-mounted shift lever and negative back-rack angle machined in all gears lug to lug. Take the thrill of racing up a gear, reducing shift times to the millisecond.",
+      "group": "Performance"
+    },
+    {
+      "title": "Throttle-By-Wire",
+      "description": "Pinpoint precision in the grip of your palm. The ALL NEW TVS APACHE RTR 310 features an advanced intelligent throttle body with a turbulence system and a sharper throttle grip with reverse blip, delivering instant power with every twist.",
+      "group": "Performance"
+    },
+    {
+      "title": "Engine Coolant Jacket Optimization",
+      "description": "The ALL NEW TVS APACHE RTR 310's cylinder head is engineered for best-in-class heat dissipation, keeping engine temperatures low. The result: greater performance, higher revs.",
+      "group": "Performance"
+    },
+    {
+      "title": "GTT-Glide Through Technology",
+      "description": "The ALL NEW TVS APACHE RTR 310's Glide Through Technology gets you moving with just a slow release of the clutch — no throttle needed. It eliminates the need to coordinate clutch and throttle inputs, making low-speed riding smooth and stall-free.",
+      "group": "Performance"
+    },
+    {
+      "title": "Sporty Steel Tapered Handlebars",
+      "description": "Engineered for performance-focused riding, the tapered handlebars offer precise control and enhanced rider feedback.",
+      "group": "Performance"
+    },
+    {
+      "title": "The Freestyler Frame",
+      "description": "The Hyper-Spec trellis frame with a lightweight aluminium sub-frame forms the core of the freestyler, giving the The ALL NEW TVS APACHE RTR 310 dynamic response at high speeds and agile handling.",
+      "group": "Performance"
+    },
+    {
+      "title": "Race-tuned Linear Stability Control - Linear Traction Control",
+      "description": "A segment-first feature that controls the torque to ensure optimised delivery of power on to the road for maximum grip, preventing rear wheel spin during acceleration on slippery surfaces.",
+      "group": "Safety"
+    },
+    {
+      "title": "Responsive KYB Suspension",
+      "description": "Tuned by experts at KYB, the monoshock with monotube floating piston technology delivers precise damping and smooth dynamic response — enabling best-in-class lateral acceleration and cornering performance.",
+      "group": "Performance"
+    },
+    {
+      "title": "TVS SmartXonnect",
+      "description": "Seek a deeper connection with your Freestyler: Once paired with your smartphone, the The ALL NEW TVS APACHE RTR 310 delivers advanced telemetry — including post-ride analytics like gear shift points, ride pattern analysis and more — transforming every ride into intelligent data.",
+      "group": "Technology"
+    },
+    {
+      "title": "what3words",
+      "description": "Get precise navigation with What3words. Now find, share and navigate to precise locations using precise grids with just three words.",
+      "group": "Technology"
+    },
+    {
+      "title": "Race Telemetry",
+      "description": "During the course of the race, the Smartxonnect app records a number of race parameters, and the racer can easily scroll through the telemetry and pick out specific data. The app also summarises essential data at the end of every track session.",
+      "group": "Technology"
+    },
+    {
+      "title": "Telephony",
+      "description": "Accept or reject calls on the go with the control cubes, set DND for incoming calls, SMS notification and auto-reply SMS.",
+      "group": "Technology"
+    },
+    {
+      "title": "Digi Docs",
+      "description": "This is an intelligent feature on the The ALL NEW TVS APACHE RTR 310 to store and transfer images as well as documents from the TVS Connect App to Cluster. You can now store and view up to 3 documents like RC card, Driving licence etc. on your cluster.",
+      "group": "Technology"
+    },
+    {
+      "title": "Crash alert",
+      "description": "This unique safety feature is triggered when the machine senses a fall. The system enters Crash Alert mode and notifies the rider's emergency contacts with the crash location within 180 seconds.",
+      "group": "Safety"
+    },
+    {
+      "title": "Music Playback",
+      "description": "Cycle through your favourite freestyle playlist using the toggle switches with the track name being displayed on the TFT screen.",
+      "group": "Technology"
+    },
+    {
+      "title": "GoPro Control",
+      "description": "Record your freestyle ride experience on the The ALL NEW TVS APACHE RTR 310 with ease. Pair your GoPro with the freestyler and control the camera from the toggle switches.",
+      "group": "Technology"
+    },
+    {
+      "title": "Smart Helmet Connectivity",
+      "description": "Pair your smart helmet to the The ALL NEW TVS APACHE RTR 310 and always stay connected with your fellow freestylers.",
+      "group": "Technology"
+    },
+    {
+      "title": "Multi-Information Race Computer",
+      "description": "The digital command centre of the freestyler. The 5\" horizontal TFT race computer puts you in control—letting you adjust traction control, cruise control, headlamp brightness, and even manage music via Bluetooth.",
+      "group": "Technology"
+    },
+    {
+      "title": "Ride Modes",
+      "description": "With 5 ride modes on offer, the The ALL NEW TVS APACHE RTR 310 enables you to adapt seamlessly and deliver uncompromised performance across a variety of conditions.",
+      "group": "Performance"
+    },
+    {
+      "title": "Urban mode",
+      "description": "Tame the streets with the freestyler. The power delivery is tuned to provide quick bursts of acceleration. The dual-channel ABS is primed for a quick response with a mild pulsation feel.",
+      "group": "Performance"
+    },
+    {
+      "title": "Rain mode",
+      "description": "Let rain never interfere with play. The engine in Rain Mode limits the speed to 120km/h but provides linear acceleration for plenty of grunt. The ABS comes into its own in this mode with strong lever pulsation and rear lift protection to prevent aquaplaning.",
+      "group": "Performance"
+    },
+    {
+      "title": "Sport mode",
+      "description": "In Sport mode, the engine is calibrated to deliver maximum acceleration across all operating conditions while the race-mapped fuel injection provides consistent delivery of power. The engine also enables smooth deceleration for optimized engine braking.",
+      "group": "Performance"
+    },
+    {
+      "title": "Track mode",
+      "description": "Access the complete power of the 312.2 cc powerplant in Sport mode. The ride by wire throttle provides instant delivery power on the straights. With minimal ABS interference, the freestyler can truly test the limits of performance.",
+      "group": "Performance"
+    },
+    {
+      "title": "Supermoto mode",
+      "description": "Flair to the freestyler, the all-new Supermoto mode in The ALL NEW TVS APACHE RTR 310 disengages the rear ABS while maximising the power. It's the perfect recipe to keep you drifting with style.",
+      "group": "Performance"
+    },
+    {
+      "title": "Built to Order kits",
+      "description": "Dynamic Kit: fully adjustable front and rear suspension (front with preload, compression and rebound damping; rear with preload and rebound damping), Tyre Pressure Monitoring System and a brass coated chain. Dynamic Pro Kit and a Color Kit (Sepang Blue) are also offered.",
+      "group": "Style"
+    },
+    {
+      "title": "Keyless Ride System",
+      "description": "Where others fumble with keys, you freestyle! Unlock convenience with first-in-segment Keyless Ride System. The ALL NEW TVS APACHE RTR 310 detects the fob in your pocket, letting you start the bike, and lock or unlock the handlebar electronically.",
+      "group": "Convenience"
+    },
+    {
+      "title": "Dynamic Pro Kit rider aids",
+      "description": "Race Tuned Dynamic Stability Control (6D inertial measurement unit), Cornering ABS, Launch Control, Drag Torque Control, Cornering Traction Control, Wheelie Control, Slope Dependent Control, Rear Wheel Lift-off Protection and Cornering Cruise Control.",
+      "group": "Safety"
+    }
+  ],
+  "thirdParty": [
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "30 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikewale.com/tvs-bikes/apache-rtr-310/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "35 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikedekho.com/tvs/apache-rtr-310",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "32 kmpl",
+      "basis": "owner-reported",
+      "source": "https://www.bikewale.com/tvs-bikes/apache-rtr-310/",
+      "confirmedBy": null
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/apache-rtr-310/price-in-bangalore"
+  ],
+  "notes": [
+    "Mileage / fuel economy figure (not printed on the page)",
+    "On-road price depends on city and is not recorded",
+    "Colour Kit price and Dynamic Kit prices"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/tvs-apache/apache-rtr-310"
+  ]
+}

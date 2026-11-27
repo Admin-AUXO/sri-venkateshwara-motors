@@ -1,0 +1,261 @@
+{
+  "id": "apache-rtr-160",
+  "name": "TVS Apache RTR 160 2V",
+  "segment": "motorcycle",
+  "official": "https://www.tvsmotor.com/tvs-apache/apache-rtr-160-2v",
+  "tagline": "Enhanced control",
+  "highlights": {
+    "Displacement": "159.7 cc",
+    "Max Power": "16.04 PS @8750 rpm",
+    "0-60 km/h": "5.3 s"
+  },
+  "variants": [
+    {
+      "name": "RM Drum (Black Edition)",
+      "priceBengaluru": 102840,
+      "priceDelhi": 102840
+    },
+    {
+      "name": "RM Drum",
+      "priceBengaluru": 116990,
+      "priceDelhi": 116990
+    },
+    {
+      "name": "RM Disc",
+      "priceBengaluru": 120190,
+      "priceDelhi": 120190
+    },
+    {
+      "name": "RM Disc BT",
+      "priceBengaluru": 123290,
+      "priceDelhi": 123290
+    },
+    {
+      "name": "Racing Edition",
+      "priceBengaluru": 124590,
+      "priceDelhi": 124590
+    },
+    {
+      "name": "Dual Channel ABS",
+      "priceBengaluru": 126790,
+      "priceDelhi": 126790
+    },
+    {
+      "name": "Dual Channel ABS with TCS",
+      "priceBengaluru": 128490,
+      "priceDelhi": 128490
+    }
+  ],
+  "colours": [
+    {
+      "name": "Matte Blue",
+      "image": "matte-blue.webp",
+      "variants": [],
+      "kind": "bike"
+    },
+    {
+      "name": "Arctic Teal",
+      "image": "arctic-teal.webp",
+      "variants": [
+        "TCS"
+      ],
+      "kind": "detail"
+    },
+    {
+      "name": "Granite Grey",
+      "image": "granite-grey.webp",
+      "variants": [
+        "TCS"
+      ],
+      "kind": "detail"
+    },
+    {
+      "name": "Matte Black",
+      "image": "matte-black.webp",
+      "variants": [
+        "TCS, Racing Edition"
+      ],
+      "kind": "bike"
+    },
+    {
+      "name": "Pearl White",
+      "image": "pearl-white.webp",
+      "variants": [],
+      "kind": "detail"
+    },
+    {
+      "name": "Glossy Black",
+      "image": "glossy-black.webp",
+      "variants": [
+        "Black Edition"
+      ],
+      "kind": "detail"
+    },
+    {
+      "name": "Gloss Black",
+      "image": "gloss-black.webp",
+      "variants": [],
+      "kind": "detail"
+    },
+    {
+      "name": "Racing Red",
+      "image": "racing-red.webp",
+      "variants": [],
+      "kind": "detail"
+    }
+  ],
+  "specs": {
+    "Engine & performance": {
+      "Type": "SI, 4 stroke, Air cooled, SOHC, Fuel Injection",
+      "Engine Capacity": "159.7 cm3",
+      "Maximum Power": "Sport : 11.8 kW (16.04 PS) @ 8750 rpm, Urban/ Rain : 9.8 kW (13.32 PS) @ 8200 rpm",
+      "Max speed": "Sport : 107 km/h, Urban/ Rain : 98 km/h",
+      "Max. Torque (Nm @ rpm)": "Sport : 13.85 Nm @ 7000 rpm, Urban/ Rain : 12.7 Nm @ 6500 rpm",
+      "Fuel supply system": "Fuel Injection",
+      "Valve per cylinder": "2 Valves",
+      "Starting": "Electric start",
+      "Cooling System": "Air cooled",
+      "Muffler": "Conventional design",
+      "Gear box": "5 speed gear box"
+    },
+    "Chassis, suspension & electrical": {
+      "Frame": "Double Cradle Synchro STIFF",
+      "Battery": "12V, 6Ah MF",
+      "Front Suspension": "Telescopic forks",
+      "Headlamp": "AHO, LED Headlamp with all time ON LED position lamp",
+      "Rear Suspension": "Monotube Inverted Gas filled shox (MIG) with spring aid",
+      "TSL and Tail lamp": "LED"
+    },
+    "Wheel, tyre & brake": {
+      "Tyre (front)": "90/90-17 Tubeless",
+      "Tyre (rear)": "110/80-17 Tubeless, 120/70-17 Tubeless",
+      "ABS": "Dual Channel ABS (TCS) | Single Channel Super-Moto ABS",
+      "Front (brake)": "270mm dia Petal Disc",
+      "Rear (brake)": "Disc - 240mm dia Petal Disc | Drum - 130mm dia Drum"
+    },
+    "Dimensions, weight & fuel tank capacity": {
+      "Fuel Tank Capacity": "12 L",
+      "Ground Clearance": "180 mm",
+      "Height": "1105 mm",
+      "Length": "2085 mm",
+      "Width": "730 mm",
+      "Kerb Weight (with 90% fuel & tool kit)": "Top variant - 139 kg | Disc version - 138 kg | Drum version - 137 kg",
+      "Saddle Height": "790 mm",
+      "Wheelbase": "1300 mm"
+    }
+  },
+  "features": [
+    {
+      "title": "SmartXonnect",
+      "description": "The TVS SmartXonnect app is enabled with Bluetooth connectivity and Voice assist . The navigation system displays directions on the console and the system is pre-programmed with essential stops such as fuel stations, hospitals and restaurants. The fuel warning system, senses when your fuel is low and redirects you to the nearest fuel station. The system also provides specific riding telemetry that the rider can easily analyse. It also features call and SMS alert, so that you don’t miss a thing. While the crash alert feature notifies your selected contacts in the event of a crash.",
+      "group": "Technology"
+    },
+    {
+      "title": "Race-inspired Digital Display",
+      "description": "The console features a lap timer, top speed indicator and displays other essential information that a rider would look for. It is white backlit for visiblity in any condition and features a stylish racing stripe.",
+      "group": "Technology"
+    },
+    {
+      "title": "MIG Suspension",
+      "description": "The rear monotube inverted gas filled 5 step adjustable shocks with a rectangular swingarm, enables the perfect synergy of cornering aggression and agility",
+      "group": "Performance"
+    },
+    {
+      "title": "RTR Over Square Engine with RT - FI Technology",
+      "description": "The TVS Apache RTR 160 is powered by the BS-VI Race Tuned Fuel Injection (RT-Fi) technology with an improved power to 16.04PS. The intelligent system has optimized the engine, so that racers can experience the ultimate performance from the engine in any race condition. The race derived engine is developed with a short stroke set up for lightning fast acceleration. The engine delivers intense torque and the high revving nature at the top end translates to greater racing speeds.",
+      "group": "Performance"
+    },
+    {
+      "title": "Ride Modes",
+      "description": "The TVS Apache RTR 160 series features three unique ride modes that enable your race machine to adapt to any condition with the press of a button. Be it the Elements or variable conditions, your race machine's ABS and engine prime themselves to deliver optimum performance in every mode. i. URBAN MODE -The urban mode delivers smooth and controlled movement, enabling you to cut through the urban jungle with ease. ii. Rain Mode- Power through any storm with this mode, which ensures a sharp ABS response with a strong lever pulsation feel. iii. Sport Mode- This mode unleashes the full power of your race machine, to take on the track.",
+      "group": "Performance"
+    },
+    {
+      "title": "Dual Channel ABS With RLP Control",
+      "description": "Advanced braking technology engineered for maximum safety and rider confidence. Built to racing standards, it delivers precise brake modulation while preventing wheel lock-up during emergency stops. From city traffic to highway cruising, experience braking performance that keeps you in complete control, ensuring every journey ends as planned. * Available only on the TCS variant",
+      "group": "Safety"
+    },
+    {
+      "title": "Tank Scoops",
+      "description": "In the heat of the race, the TVS Apache RTR is kept cool with the help of tank scoops. These are designed to channel cool air to the engine and circulate the warm air out",
+      "group": "Style"
+    },
+    {
+      "title": "Beast-inspired LED Headlamps",
+      "description": "The LED Headlamp has been designed to deliver maximum luminosity.The intimidating design of the ‘Beast Eyes’ gets a contemporary twist. The always-on LED position lamp is ready to take on the track.",
+      "group": "Style"
+    },
+    {
+      "title": "LED Tail Lamp",
+      "description": "The LED tail lamp has an imposing design, engineered to intimidate as you take the lead on the race track.",
+      "group": "Style"
+    },
+    {
+      "title": "LED Turn Signal Lamps",
+      "description": "Sharper, sleeker and clearer. The LED turn signal lamps deliver enhanced visibility while complementing the Apache’s racing stance. * Available only on the top variant",
+      "group": "Style"
+    },
+    {
+      "title": "Synchronized Stiff Chassis",
+      "description": "The Synchro Stiff Chassis provides the perfect balance of stiffness for optimised straight-line performance, while delivering flex for aggressive cornering. This gives the racer the confidence to push the limits on the track",
+      "group": "Performance"
+    },
+    {
+      "title": "Muscled Engine Cowl",
+      "description": "The engine cowl is sculpted to be sharp, and angular to slice through the air while making a statement on the track",
+      "group": "Performance"
+    },
+    {
+      "title": "GTT - Glide Through Technology",
+      "description": "This first-in-segment feature which allows to start moving the vehicle with the slow release of the clutch, with no throttle operation. The maximum speed with GTT: In 1st gear is up to 7 km/h In 2nd Gear is up to 12 km/h In 3rd Gear is up to 17 km/h",
+      "group": "Performance"
+    },
+    {
+      "title": "Traction Control System",
+      "description": "Unleash performance with precision. The advanced Traction Control System regulates torque to help prevent wheel spin, giving you greater confidence across riding conditions. * Available only on the TCS variant",
+      "group": "Safety"
+    },
+    {
+      "title": "Hazard Lamps",
+      "description": "Stay visible when it matters most. The hazard lamps alert fellow road users to your presence, enhancing visibility and awareness in challenging situations. * Available only on the TCS variant",
+      "group": "Safety"
+    }
+  ],
+  "thirdParty": [
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "61 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikewale.com/tvs-bikes/apache-160/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "47 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikedekho.com/tvs/apache-rtr-160",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "45 kmpl",
+      "basis": "owner-reported",
+      "source": "https://www.bikewale.com/tvs-bikes/apache-160/",
+      "confirmedBy": null
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/apache-rtr-160/price-in-bangalore"
+  ],
+  "notes": [
+    "Mileage / fuel economy figure (not printed on the page)",
+    "On-road price depends on city and is not recorded",
+    "Full-bike renders only for Matte Blue (550x330, online booking vehicle list) and Matte Black (750x536, price section, matching the page Matte Black styling shot); Arctic Teal, Granite Grey, Pearl White, Gloss Black, Glossy Black and Racing Red remain tank close-ups because the site publishes no full-bike render per colour"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/tvs-apache/apache-rtr-160-2v"
+  ]
+}

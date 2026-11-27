@@ -6,11 +6,18 @@ import { copy, type Lang } from '../../data/i18n';
 import { models, economyOf, engineOf } from '../../data/models';
 import { stories } from '../../data/stories';
 import { waHref } from '../../data/site';
-import { waText, ctaText, fillWa } from '../../data/wa';
+import { waText, ctaText } from '../../data/wa';
+import { fillWa } from '../../lib/wa';
 import { extra } from '../../data/extra';
 import { chooseCopy } from '../../data/copy-choose';
-import { inr, buildPics, storyImages, storyModel, defaultModel } from '../../lib/page-helpers';
-import '../../styles/sections/choose.css';
+import { inr } from '../../lib/format';
+import { specHtml } from '../../lib/spec-html';
+import { buildPics, storyImages } from '../../lib/images';
+import { modelExtras } from '../../lib/model-extras';
+import { storyModel, defaultModel } from '../../data/stories';
+import '../../styles/sections/choose-finder.css';
+import '../../styles/sections/choose-detail.css';
+import '../../styles/sections/choose-calc.css';
 
 interface Props {
   lang: Lang;
@@ -30,11 +37,12 @@ const downs = [10, 20, 30, 40];
 const monthsList = [12, 24, 36, 48, 60];
 const kmList = [10, 20, 30, 40, 60, 80];
 const en = lang === 'en' ? undefined : 'en';
+const sx = modelExtras(start.id, start.power, lang, pics.colours[start.id] ?? []);
 const startOnRoad = Math.round((start.from * 1.15) / 500) * 500;
 ---
 <section id="choose" class="ch band-paper" aria-labelledby="choose-title" data-choose data-default={defaultModel}>
   <div class="wrap">
-    <div class="reveal ch-head">
+    <div class="ch-head">
       <h2 id="choose-title" class="display h-section">{c.title}</h2>
       <p class="lede">{c.lede}</p>
     </div>
@@ -98,7 +106,8 @@ const startOnRoad = Math.round((start.from * 1.15) / 500) * 500;
             <span class="ch-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
           </span>
           <span class="ch-card-name" lang={en}>TVS {m.name}</span>
-          <span class="ch-card-meta"><span class="num ch-card-price">{inr(m.from)}</span><span class="num">{economyOf(m, lang)}</span></span>
+          <span class="ch-card-meta"><span class="num ch-card-price">{inr(m.from)}</span><span class="num ch-card-eco" set:html={specHtml(economyOf(m, lang))} /></span>
+          {(pics.colours[m.id]?.length ?? 0) > 1 && <span class="ch-card-colours">{c.colourCount.replace('{n}', String(pics.colours[m.id].length))}</span>}
         </button>
       </li>
     ))}
@@ -106,10 +115,21 @@ const startOnRoad = Math.round((start.from * 1.15) / 500) * 500;
 
   <div class="wrap">
     <article class="ch-detail" data-detail data-model={start.name} aria-label={c.detail}>
+      <div class="ch-media">
       <div class="ch-stage">
         <span class="ch-badge ch-badge-lg" data-d="fit" hidden>{c.bestFit}</span>
         <img data-d="img" class="ch-pic" src={pics.big[start.id]} alt={c.picAlt.replace('{model}', start.name)} data-tpl={c.picAlt} width="900" height="600" decoding="async" hidden={!pics.big[start.id]} />
         <span class="ch-ghost ch-ghost-lg" data-d="ghost" aria-hidden="true" hidden={!!pics.big[start.id]}>{start.name}</span>
+      </div>
+      <fieldset class="ch-colours" data-d="colours-wrap" hidden={sx.colours.length < 2}>
+        <legend class="label">{c.colours} <span class="ch-colour-name" data-d="colour-name" lang={en}></span></legend>
+        <div class="ch-swatches" data-d="swatches">
+          {sx.colours.map((s, i) => (
+            <label class="ch-swatch"><input type="radio" name="colour" value={i} /><img src={s.thumb} alt="" width="64" height="44" loading="lazy" decoding="async" /><span class="sr-only" lang={en}>{s.name}</span></label>
+          ))}
+        </div>
+        <p class="ch-fine" data-d="closeup" hidden>{c.closeUp}</p>
+      </fieldset>
       </div>
       <div class="ch-info">
         <h3 class="display ch-name" data-d="name" lang={en}>TVS {start.name}</h3>
@@ -119,20 +139,37 @@ const startOnRoad = Math.round((start.from * 1.15) / 500) * 500;
           <p class="num ch-price" data-d="price">{inr(start.from)}</p>
         </div>
         <dl class="ch-specs">
-          <div><dt class="label" data-d="economyLabel">{label(t.range.economy, start.power === 'electric')}</dt><dd class="num" data-d="economy">{economyOf(start, lang)}</dd></div>
-          <div><dt class="label" data-d="engineLabel">{label(t.range.engine, start.power === 'electric')}</dt><dd class="num" data-d="engine">{engineOf(start, lang)}</dd></div>
+          <div><dt class="label" data-d="economyLabel">{label(t.range.economy, start.power === 'electric')}</dt><dd class="num" data-d="economy" set:html={specHtml(economyOf(start, lang))} /></div>
+          <div><dt class="label" data-d="engineLabel">{label(t.range.engine, start.power === 'electric')}</dt><dd class="num" data-d="engine" set:html={specHtml(engineOf(start, lang))} /></div>
         </dl>
-        <div class="ch-actions">
+        <dl class="ch-keyspecs" data-d="specs">
+          {sx.specs.map((k) => <div><dt class="label">{k.l}</dt><dd class="num" lang={en}><span set:html={specHtml(k.v)} />{k.n && <small>{k.n}</small>}{k.s && <small>{k.s}</small>}</dd></div>)}
+        </dl>
+        <div class="ch-actions" data-primary-cta>
           <a class="btn btn-primary" data-d="price-link" href={waHref(fillWa(wt.price, { model: start.name }))} target="_blank" rel="noopener"><Icon name="chat" />{ct.getPrice}</a>
-          <a class="link-arrow" data-d="ride-link" href={waHref(fillWa(wt.testRide, { model: start.name }))} target="_blank" rel="noopener">{ct.myTestRide}</a>
+          <a class="btn btn-line" data-d="ride-link" href={waHref(fillWa(wt.testRide, { model: start.name }))} target="_blank" rel="noopener">{ct.myTestRide}</a>
+        </div>
+        <div class="ch-links">
           <a class="link-arrow ch-official" data-d="official" href={start.official} target="_blank" rel="noopener">{c.officialSpecs}<Icon name="link" /></a>
           <a class="link-arrow" data-d="share" data-tpl={c.shareText} href="#" target="_blank" rel="noopener"><Icon name="chat" />{c.share}</a>
         </div>
         <a hidden href="#costs" class="ch-emiline" data-d="emiline" data-tpl={c.emiTeaser}><span data-d="emitext">{c.emiTeaser.replace('{emi}', '—')}</span><span class="ch-emiline-go">{c.adjust}<Icon name="arrow" /></span></a>
-        <div class="ch-similar" data-similar-wrap>
-          <p class="label">{c.similar}</p>
-          <div class="ch-similar-row" data-similar></div>
-        </div>
+      </div>
+      <div class="ch-morerow">
+      <details class="ch-more" data-d="vars-wrap" hidden={!sx.vars.length}>
+        <summary>{c.variantsTitle}</summary>
+        <table class="ch-vars"><tbody data-d="vars">{sx.vars.map((v) => <tr><th scope="row" lang={en}>{v.name}</th><td class="num">{inr(v.price)}</td></tr>)}</tbody></table>
+        <p class="ch-fine">{c.variantsNote}</p>
+      </details>
+      <details class="ch-more" data-d="full-wrap" hidden={!sx.full.length}>
+        <summary>{c.allSpecs}</summary>
+        <div class="ch-full" data-d="full">{sx.full.map((g) => <section><h4 lang={g.g === c.byVariant || g.g === c.otherSites ? undefined : en}>{g.g}</h4><dl lang={en}>{g.rows.map(([l, v]) => <div><dt>{l}</dt><dd set:html={specHtml(v)} /></div>)}</dl></section>)}</div>
+        <p class="ch-fine">{c.specNote}</p>
+      </details>
+      </div>
+      <div class="ch-similar" data-similar-wrap>
+        <p class="label">{c.similar}</p>
+        <div class="ch-similar-row" data-similar></div>
       </div>
     </article>
     <details class="ch-note"><summary>{c.priceNotes}</summary><p>{t.range.note} {t.range.premium}</p></details>
@@ -140,6 +177,7 @@ const startOnRoad = Math.round((start.from * 1.15) / 500) * 500;
     <div id="costs" data-track-from="costs" class="ch-costs">
       <h3 class="display h-col ch-costs-title">{c.calcTitle}</h3>
       <form data-budget onsubmit="return false">
+        <div class="ch-mini night" data-mini aria-hidden="true"><span class="num ch-mini-fig" data-mini-fig>—</span><span class="ch-mini-lab">{t.costs.perMonth}</span></div>
         <div class="ch-tabs" role="tablist" aria-label={c.calcTitle}>
           <button type="button" role="tab" id="tab-emi" aria-controls="panel-emi" aria-selected="true" class="tab">{t.costs.emi}</button>
           <button type="button" role="tab" id="tab-run" aria-controls="panel-run" aria-selected="false" class="tab" tabindex="-1">{x.runTab}</button>
@@ -163,7 +201,7 @@ const startOnRoad = Math.round((start.from * 1.15) / 500) * 500;
               <div class="ch-monthly"><dt>{c.monthly}</dt><dd class="num" data-out="monthly">—</dd></div>
             </dl>
             <span class="ch-bar" aria-hidden="true"><span data-bar="principal" class="bar"></span></span>
-            <a href={waHref(fillWa(wt.emiPlan, { model: start.name, price: '', down: '', months: '36' }))} data-wa-plan class="btn btn-primary" target="_blank" rel="noopener"><Icon name="chat" />{ct.sendPlan}</a>
+            <a href={waHref(fillWa(wt.emiPlan, { model: start.name, price: '', down: '', months: '36' }))} data-wa-plan data-primary-cta class="btn btn-primary" target="_blank" rel="noopener"><Icon name="chat" />{ct.sendPlan}</a>
           </div>
           <div class="ch-inputs">
             <div class="ch-pair">
@@ -187,7 +225,7 @@ const startOnRoad = Math.round((start.from * 1.15) / 500) * 500;
           </div>
         </div>
 
-        <div id="panel-run" role="tabpanel" aria-labelledby="tab-run" class="ch-calc" hidden>
+        <div id="panel-run" role="tabpanel" aria-labelledby="tab-run" class="ch-calc" data-off>
           <div class="result night band ch-result">
             <div class="ch-who">
               <span class="ch-who-pic"><img data-who-img src={pics.card[start.id]} alt="" width="76" height="48" hidden={!pics.card[start.id]} /></span>
@@ -198,7 +236,7 @@ const startOnRoad = Math.round((start.from * 1.15) / 500) * 500;
             <p class="num ch-big" data-out="run">—</p>
             <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-status="run" data-tpl={c.runStatus}></p>
             <p class="ch-per">{t.costs.perMonth} · <span class="num" data-out="perkm">—</span> {x.perKm}</p>
-            <div class="ch-compare" data-compare-block hidden>
+            <div class="ch-compare" data-compare-block>
               <div><p><span data-model-name lang={en}>{start.name}</span><span class="num" data-out="runA">—</span></p><span class="ch-bar ch-bar-thin"><span data-bar="a" class="bar"></span></span></div>
               <div><p><span data-compare-name lang={en}></span><span class="num" data-out="runB">—</span></p><span class="ch-bar ch-bar-thin"><span data-bar="b" class="bar ch-bar-alt"></span></span></div>
               <p class="ch-fine" data-out="diff"></p>

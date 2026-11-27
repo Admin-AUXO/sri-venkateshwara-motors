@@ -1,0 +1,232 @@
+{
+  "id": "apache-rtr-200-4v",
+  "name": "TVS Apache RTR 200 4V",
+  "segment": "motorcycle",
+  "official": "https://www.tvsmotor.com/tvs-apache/apache-rtr-200-4v",
+  "tagline": "Engineered to stand out",
+  "highlights": {
+    "Displacement": "197.75 cc",
+    "Max Power": "20.8 PS",
+    "0-60 km/h": "3.9 s"
+  },
+  "variants": [
+    {
+      "name": "TFT with Map Mirroring",
+      "priceBengaluru": 149990,
+      "priceDelhi": 150190
+    }
+  ],
+  "colours": [
+    {
+      "name": "Granite Grey",
+      "image": "granite-grey.webp",
+      "variants": [
+        "TFT"
+      ],
+      "kind": "detail"
+    },
+    {
+      "name": "Sepang Blue",
+      "image": "sepang-blue.webp",
+      "variants": [
+        "TFT with Map Mirroring"
+      ],
+      "kind": "detail"
+    },
+    {
+      "name": "Matte Black",
+      "image": "matte-black.webp",
+      "variants": [
+        "TFT, TFT with Map Mirroring"
+      ],
+      "kind": "detail"
+    },
+    {
+      "name": "Armoury Green",
+      "image": "armoury-green.webp",
+      "variants": [
+        "TFT with Map Mirroring"
+      ],
+      "kind": "detail"
+    },
+    {
+      "name": "Racing Red",
+      "image": "racing-red.webp",
+      "variants": [
+        "TFT with Map Mirroring"
+      ],
+      "kind": "detail"
+    }
+  ],
+  "specs": {
+    "Engine & performance": {
+      "Type": "SI, 4 stroke, Oil cooled, SOHC, Fuel Injection",
+      "Displacement": "197.75 cm3",
+      "Maximum Power": "Sport : 15.32 kW @ 9000 rpm (20.82 PS) | Urban/ Rain : 12.74 kW @7800 rpm (17.32 PS)",
+      "Maximum Torque": "Sport Mode : 17.25 Nm @ 7250 rpm | Urban/ Rain Mode : 16.51 Nm @5750 rpm",
+      "Fuel supply system": "Fuel Injection: Bosch- Closed loop",
+      "Number of Valves": "4 valves",
+      "Starting": "Electric Start",
+      "Clutch": "Wet multi plate- slipper clutch with 5 plate",
+      "Cooling System": "Oil Cooler with Ram Air Assist",
+      "Muffler": "Twin Pipe and Twin Barrel Design",
+      "Max Speed": "Sports Mode: 127 Km/h | Urban / Rain Mode: 105 Km/h"
+    },
+    "Chassis, suspension & electrical": {
+      "Frame": "Double Cradle Split Synchro Stiff Frame",
+      "Battery rating (Ah)": "12V, 6Ah",
+      "Front Suspension": "37mm Upside down suspension with Pre-load adjuster",
+      "Rear Suspension": "Mono Shock",
+      "Brake and Clutch Levers": "Adjustable with 3 step position",
+      "Headlamp": "Projector Headlamp with Signature DRL",
+      "TSL & Tail Lamp": "LED",
+      "Gearbox": "5 Speed Gearbox"
+    },
+    "Wheel, tyre & brake": {
+      "Tyre (front)": "90/90-17 49P Tubeless",
+      "Tyre (rear)": "130/70 R17 M/C 62P Tubeless (Radial tyre)",
+      "ABS": "Dual-Channel ABS with RLP Control",
+      "Front (brake)": "270 mm dia Petal Disc",
+      "Rear (brake)": "240 mm dia Petal Disc"
+    },
+    "Dimensions, weight & fuel tank capacity": {
+      "Fuel Tank Capacity": "12 L",
+      "Ground Clearance": "180 mm",
+      "Height": "1050 mm",
+      "Length": "2020 mm",
+      "Width": "820 mm",
+      "Kerb weight": "151 kg",
+      "Saddle Height": "800 mm",
+      "Wheelbase": "1353 mm"
+    }
+  },
+  "features": [
+    {
+      "title": "Advanced 5” TFT Cluster",
+      "description": "All the information you need, right when you need it. The intuitive 5” TFT cluster offers race telemetry, turn-by-turn navigation, ride analytics, and smartphone connectivity, putting control, customization, and clarity at your fingertips — whether on the track or the street.",
+      "group": "Technology"
+    },
+    {
+      "title": "Google Map Mirroring",
+      "description": "Seamlessly mirror the navigation from your device for directions on the go while displaying rider-essential information clearly, keeping you connected. *Available only on the top variant",
+      "group": "Technology"
+    },
+    {
+      "title": "Adjustable Levers",
+      "description": "Three-step adjustable brake and clutch levers gives precise control and optimal comfort providing effortless adjustability without the use of tools.",
+      "group": "Convenience"
+    },
+    {
+      "title": "Race-Derived O3C Engine",
+      "description": "The oil-cooled, 197.75cc 4-valve engine with ram-air assist delivers 20.82 PS, reduced heat, and lightning-fast throttle response, built for relentless power and uncompromised durability.",
+      "group": "Performance"
+    },
+    {
+      "title": "Ride Modes",
+      "description": "Switch between Sport, Urban, and Rain modes at the press of a button. Each mode uniquely primes the engine and ABS response, providing unmatched performance in any race condition.",
+      "group": "Performance"
+    },
+    {
+      "title": "Adjustable Front Suspension",
+      "description": "The race-tuned adjustable USD suspension enables a stiffer preload setup meant for aggressive track racing, or a softer setup for comfort riding. These adjustments can be easily done without the need for additional tools. *Available only on the top variant",
+      "group": "Performance"
+    },
+    {
+      "title": "Dual Channel ABS With RLP Control",
+      "description": "Developed on the track, the dual-channel ABS lets you brake later, corner sharper, and stop with pinpoint accuracy for total race control. The Rear wheel Lift-off Protection ensures enhanced stability by preventing rear-wheel lift during hard braking.",
+      "group": "Safety"
+    },
+    {
+      "title": "Racing Double-Barrel Exhaust",
+      "description": "The double barrel exhaust is tuned for rapid outflow from combustion chamber boosting power while unleashing the RTR’s signature race-bred note. It is aggressive and impossible to ignore.",
+      "group": "Performance"
+    },
+    {
+      "title": "Race-Inspired Graphics",
+      "description": "Aggressive race graphics, gold-finished front forks, and coloured alloy wheels amplify its dynamic stance - a bold presence that mirrors the machine’s performance.",
+      "group": "Style"
+    },
+    {
+      "title": "Class-D Projector Headlamps",
+      "description": "Engineered for unmatched illumination. The all-new Class-D projector headlamps deliver a wider, brighter beam for superior night visibility. Flanked by signature LED light blades, they don’t just light the streets — they command it.",
+      "group": "Style"
+    },
+    {
+      "title": "LED Turn Signal Lamps",
+      "description": "Sharper, sleeker and clear. The LED turn indicators ensure crystal-clear visibility while perfectly complementing Apache’s aggressive stance.",
+      "group": "Style"
+    },
+    {
+      "title": "Hydroformed Handlebar",
+      "description": "Engineered for precision, the hydroformed handlebar keeps you locked in control. Its race-bred ergonomics cut fatigue and sharpen confidence through every corner.",
+      "group": "Comfort"
+    },
+    {
+      "title": "Racing Origin Split Cradle Chasis",
+      "description": "TVSM patented Double Cradle Split Synchro Stiff Chassis engineered using Multi-Body Dynamics Analysis gives optimized vehicle layout, thereby increasing the stability by 25% and setting the benchmark in its class for excellent riding dynamics.",
+      "group": "Other"
+    },
+    {
+      "title": "GTT – Glide Through Technology",
+      "description": "In-built First in segment feature for low speed urban riding which enables an extremely smooth and controlled ride. With this feature, one can start moving the vehicle with a slow release of the clutch lever, without the throttle operation. This is a convenient feature while riding in heavy traffic. The requirement of the synchronization of the clutch lever and throttle lever is eliminated & engine stalling can be eliminated. The maximum speed with GTT feature without throttle In First gear is upto 7 km/h In Second gear is upto 12 km/h In Third gear, is upto 17km/h",
+      "group": "Performance"
+    },
+    {
+      "title": "Panic Brake Alert",
+      "description": "Help others stay alert when it matters most. The panic brake alert automatically flashes the rear brake light during sudden braking, warning those behind you adding an extra layer of safety. *Available only on the top variant",
+      "group": "Safety"
+    },
+    {
+      "title": "Type-C Charger",
+      "description": "Keep your essentials powered on the go. The Type-C charging port lets you conveniently charge your devices while you ride, keeping you connected throughout your journey. *Available only on the top variant",
+      "group": "Convenience"
+    },
+    {
+      "title": "Traction Control System",
+      "description": "Unleash performance with precision. The advanced traction control system regulates torque to prevent wheel spin, giving you confidence in every condition.",
+      "group": "Safety"
+    },
+    {
+      "title": "Race-Tuned Slipper Clutch",
+      "description": "Engineered for precision, it ensures smooth downshifts, prevents rear-wheel hop during aggressive braking, enhances cornering control, and delivers seamless performance, giving riders confidence on the track and streets alike.",
+      "group": "Performance"
+    }
+  ],
+  "thirdParty": [
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "41.9 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikewale.com/tvs-bikes/apache-rtr-200-4v/",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "37 kmpl",
+      "basis": "ARAI",
+      "source": "https://www.bikedekho.com/tvs/apache-rtr-200-4v",
+      "confirmedBy": null
+    },
+    {
+      "variant": null,
+      "label": "Mileage",
+      "value": "38 kmpl",
+      "basis": "owner-reported",
+      "source": "https://www.bikewale.com/tvs-bikes/apache-rtr-200-4v/",
+      "confirmedBy": null
+    }
+  ],
+  "priceSources": [
+    "https://www.bikedekho.com/tvs/apache-rtr-200-4v/price-in-bangalore"
+  ],
+  "notes": [
+    "Mileage / fuel economy figure (not printed on the page)",
+    "On-road price depends on city and is not recorded",
+    "Only one variant price is listed on the page; Peak torque and 0-60 figures differ by mode as printed"
+  ],
+  "sources": [
+    "https://www.tvsmotor.com/tvs-apache/apache-rtr-200-4v"
+  ]
+}
