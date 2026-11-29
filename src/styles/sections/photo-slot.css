@@ -149,3 +149,33 @@
   width: 1.5rem;
   height: 1.5rem;
 }
+
+.pslot-use {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.pslot-bg.is-band::after {
+  background: rgb(11 12 16 / 0.86);
+}
+
+.pslot {
+  grid-template-columns: minmax(0, 1fr);
+  place-content: center stretch;
+}
+
+.pslot-brief,
+.pslot-name {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 47.99rem) {
+  .b-photos,
+  .u-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -116,7 +116,7 @@ const more = [
           <a href={url(tvsPath(lang, 'showrooms'))} class="link-arrow mb-6">{v.all}</a>
           <div class="b-hero">
             <figure>
-              {storefront ? <Image src={storefront} alt={t.visit.photo} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 55vw, 100vw" loading="eager" quality={70} /> : <PhotoSlot slot="storefront-day" brief="Storefront from across the road: whole signboard, entrance, new vehicles lined up in front" size="2400 × 1600" ratio="auto" alt={t.visit.photo} />}
+              {storefront ? <Image src={storefront} alt={t.visit.photo} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 55vw, 100vw" loading="eager" quality={70} /> : <PhotoSlot slot="storefront-day" use="Main photo" brief="Storefront from across the road: whole signboard, entrance, new vehicles lined up in front" size="2400 × 1600" ratio="auto" alt={t.visit.photo} />}
             </figure>
             <div class="v-info !p-0">
               <h1 id="branch-title" class="display h-col">{v.branchLead.replace('{area}', area)}</h1>
@@ -158,8 +158,10 @@ const more = [
             <p class="lede">{mc.body}</p>
           </div>
           <div class="b-photos">
-            <PhotoSlot slot="tvs-floor" brief="Showroom floor, wide: vehicles in neat rows, all lights on" size="1600 × 1200" alt={t.visit.photo} />
-            <PhotoSlot slot="tvs-desk" brief="Service desk and waiting area, tidy, no customers" size="1600 × 1200" alt={t.visit.photo} />
+            <PhotoSlot slot="tvs-floor" use="Gallery 1 of 4" brief="Showroom floor, wide: vehicles in neat rows, all lights on" size="1600 × 1200" alt={t.visit.photo} />
+            <PhotoSlot slot="tvs-desk" use="Gallery 2 of 4" brief="Service desk and waiting area, tidy, no customers" size="1600 × 1200" alt={t.visit.photo} />
+            <PhotoSlot slot="tvs-lineup" use="Gallery 3 of 4" brief="One popular model, three-quarter front, kneeling height, plain background" size="1600 × 1200" alt={t.visit.photo} />
+            <PhotoSlot slot="storefront-evening" use="Gallery 4 of 4" brief="Storefront just after sunset, sign and showroom lights on" size="1600 × 1200" alt={t.visit.photo} />
           </div>
           <AreaMap lang={lang} r={r} map={false} />
           <h2 class="display mt-[var(--space-head)] text-[clamp(1.5rem,2.6vw,2rem)]">{v.moreTitle}</h2>

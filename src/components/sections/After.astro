@@ -116,7 +116,7 @@ const choices = gd.festivals.map((label) => ({ label, href: waHref(withChoice(la
       </div>
 
       <div class="plan" id="day-panel" data-delivery>
-        {festive ? <div class="plan-photo"><Image src={festive} alt={gd.photo} widths={[400, 640]} sizes="(min-width: 896px) 40vw, 100vw" loading="lazy" quality={65} /></div> : <div class="plan-photo plan-fill"><PhotoSlot slot="delivery" brief="Delivery moment: keys handed over beside the new vehicle, with consent" size="1600 × 1067" ratio="auto" alt={gd.photo} /></div>}
+        {festive ? <div class="plan-photo"><Image src={festive} alt={gd.photo} widths={[400, 640]} sizes="(min-width: 896px) 40vw, 100vw" loading="lazy" quality={65} /></div> : <div class="plan-photo plan-fill"><PhotoSlot slot="delivery" use="Card photo" brief="Delivery moment: keys handed over beside the new vehicle, with consent" size="1600 × 1067" ratio="auto" alt={gd.photo} /></div>}
         <div class="plan-body">
           <h3 class="plan-h display">{gd.title}</h3>
           <p class="plan-p">{gd.body}</p>

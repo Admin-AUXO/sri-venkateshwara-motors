@@ -1,5 +1,6 @@
 ---
 import Icon from '../Icon.astro';
+import PhotoSlot from '../PhotoSlot.astro';
 import type { Lang } from '../../data/i18n';
 import { trustCopy } from '../../data/trust';
 
@@ -11,7 +12,8 @@ const { lang } = Astro.props;
 const tc = trustCopy[lang];
 const icons = ['chat', 'key', 'doc', 'check'] as const;
 ---
-<section id="how" class="band-night py-[var(--space-section)]" aria-labelledby="how-title">
+<section id="how" class="band-night has-bg py-[var(--space-section)]" aria-labelledby="how-title">
+  <PhotoSlot slot="trust-buying" bg band brief="A rider looking over a bike on the forecourt, seen from behind" size="2400 × 1200" />
   <div class="wrap">
     <div class="u-head">
       <h2 id="how-title" class="display h-section">{tc.howTitle}</h2>

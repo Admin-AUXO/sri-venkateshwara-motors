@@ -35,12 +35,12 @@
   font-weight: 700;
 }
 
-.f-col ul {
+.f-grid .f-col ul {
   display: grid;
   gap: 0.15rem;
 }
 
-.f-col a {
+.f-grid .f-col a {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
@@ -50,7 +50,7 @@
 }
 
 @media (hover: hover) {
-  .f-col a:hover {
+  .f-grid .f-col a:hover {
     color: var(--color-white);
     text-decoration: underline;
   }
@@ -66,12 +66,12 @@
   font-size: 0.95rem;
 }
 
-.f-col .f-shop-name {
+.f-grid .f-col .f-shop-name {
   color: var(--color-white);
   font-weight: 700;
 }
 
-.f-col .f-dir {
+.f-grid .f-col .f-dir {
   gap: 0.4rem;
   justify-self: start;
   color: var(--color-white);

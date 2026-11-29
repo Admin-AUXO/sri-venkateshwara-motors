@@ -37,7 +37,7 @@ const soon = showrooms.filter((r) => r.status !== 'open');
       {open.map((r) => (
         <article class="v-main">
           <a href={r.brand === 'trust' ? trustHref(tPath(lang, 'visit')) : url(branchPath(lang, r.id))} class="v-photo" tabindex="-1" aria-label={r.area[lang]}>
-            {r.brand === 'trust' ? <PhotoSlot slot="trust-storefront" brief="Storefront with the Trama Club sign" size="1600 × 1200" ratio="auto" class="v-slot" /> : storefront ? <Image src={storefront} alt="" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 34vw, 100vw" loading="lazy" quality={68} /> : <PhotoSlot slot="storefront-day" brief="Storefront with the whole signboard" size="2400 × 1600" ratio="auto" class="v-slot" />}
+            {r.brand === 'trust' ? <PhotoSlot slot="trust-storefront" use="Card photo" brief="Storefront with the Trama Club sign" size="1600 × 1200" ratio="auto" class="v-slot" /> : storefront ? <Image src={storefront} alt="" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 34vw, 100vw" loading="lazy" quality={68} /> : <PhotoSlot slot="storefront-day" use="Card photo" brief="Storefront with the whole signboard" size="2400 × 1600" ratio="auto" class="v-slot" />}
           </a>
           <div class="v-info">
             <div class="v-top">

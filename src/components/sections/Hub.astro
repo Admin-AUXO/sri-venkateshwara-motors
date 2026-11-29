@@ -1,5 +1,6 @@
 ---
 import Icon from '../Icon.astro';
+import PhotoSlot from '../PhotoSlot.astro';
 import { copy, type Lang } from '../../data/i18n';
 import { site, waHref, showrooms } from '../../data/site';
 import { waText } from '../../data/wa';
@@ -22,7 +23,8 @@ const open = showrooms.filter((r) => r.status === 'open');
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const pageOf = (r: (typeof showrooms)[number]) => (r.brand === 'trust' ? trustHref(tPath(lang, 'visit')) : url(branchPath(lang, r.id)));
 ---
-<section id="visit" class="band-night py-[var(--space-section)]" aria-labelledby="hub-title">
+<section id="visit" class="band-night has-bg py-[var(--space-section)]" aria-labelledby="hub-title">
+  <PhotoSlot slot="tvs-hub" bg band brief="Showroom front at dusk, wide, sign lit, quiet road" size="2400 × 1200" />
   <div class="wrap">
     <h2 id="hub-title" class="display h-section hub-title">{h.title}</h2>
     <div class="hub">

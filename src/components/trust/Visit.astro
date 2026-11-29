@@ -58,8 +58,10 @@ const H = full ? 'h1' : 'h2';
     </div>
     {full && (
       <div class="u-gallery">
-        <PhotoSlot slot="trust-storefront" brief="Storefront from across the road: shutter open, Trama Club sign above, bikes on the forecourt" size="1600 × 1200" alt={r.name} />
-        <PhotoSlot slot="trust-floor" brief="Inside the showroom: bikes and scooters in rows, price tags visible" size="1600 × 1200" alt={r.name} />
+        <PhotoSlot slot="trust-storefront" use="Gallery 1 of 4" brief="Storefront from across the road: shutter open, Trama Club sign above, bikes on the forecourt" size="1600 × 1200" alt={r.name} />
+        <PhotoSlot slot="trust-floor" use="Gallery 2 of 4" brief="Inside the showroom: bikes and scooters in rows, price tags visible" size="1600 × 1200" alt={r.name} />
+        <PhotoSlot slot="trust-row" use="Gallery 3 of 4" brief="Four or five bikes in a line outside, front wheels turned the same way" size="1600 × 1200" alt={r.name} />
+        <PhotoSlot slot="trust-counter" use="Gallery 4 of 4" brief="Counter with RC, insurance and keys laid out, numbers hidden" size="1600 × 1200" alt={r.name} />
       </div>
     )}
     {full && <div class="mt-[var(--space-head)]"><AreaMap lang={lang} r={r} map={false} /></div>}
