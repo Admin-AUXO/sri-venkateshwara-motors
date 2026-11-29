@@ -229,43 +229,10 @@
 
 .area-map {
   position: relative;
-  display: none;
-  min-height: 22rem;
+  display: block;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background-color: var(--color-paper);
-  background-image: linear-gradient(rgb(14 16 20 / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(14 16 20 / 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.area-map-ph {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 0.4rem;
-  text-align: center;
-  text-decoration: none;
-}
-
-.area-pin {
-  display: grid;
-  width: 3rem;
-  height: 3rem;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--color-accent);
-  color: var(--color-white);
-}
-
-.area-map iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
 }
 
 .area-towns-title {
@@ -558,11 +525,6 @@
   text-align: left;
 }
 
-.f-kn {
-  margin-top: 0.6rem;
-  color: var(--color-mist);
-  font-size: 0.95rem;
-}
 
 .f-lang.lang-seg {
   display: inline-flex;
@@ -574,52 +536,6 @@
 .f-lang.lang-seg a {
   min-height: 2.75rem;
   padding-inline: 1rem;
-}
-
-.f-branches {
-  display: grid;
-  gap: 0.75rem;
-  margin-top: 2rem;
-}
-
-.f-branch {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 1rem;
-  row-gap: 0.15rem;
-  padding: 0.75rem 1.25rem;
-  border: 1px solid var(--line-night);
-  border-radius: 4px;
-}
-
-.f-branch-name {
-  color: var(--color-white);
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-
-.f-branch-addr {
-  grid-column: 1 / -1;
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-.f-branch-call {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  grid-row: 1;
-  grid-column: 2;
-  min-height: 2.75rem;
-  color: var(--color-white);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.f-branch-call svg {
-  width: 1rem;
-  height: 1rem;
 }
 
 .f-legal {
@@ -653,9 +569,6 @@
     justify-self: end;
   }
 
-  .f-branches {
-    grid-template-columns: minmax(0, 26rem);
-  }
 }
 
 .abar {
@@ -1106,6 +1019,5 @@ body[data-showroom] h2 + .lede {
 }
 
 .f-lockup .lk-tag {
-  flex-wrap: wrap;
-  column-gap: 0.5em;
+  flex-wrap: nowrap;
 }

@@ -1,0 +1,10 @@
+---
+import Landing from '../../../../src/components/trust/Landing.astro';
+import type { Lang } from '../../../../src/data/i18n';
+import { firstBikeCopy, firstBikeFilter } from '../../../../src/data/landing';
+import { langPaths } from '../../langs';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+---
+<Landing lang={lang} page="first" c={firstBikeCopy[lang]} filter={firstBikeFilter} icons={['key', 'card', 'doc', 'check']} />

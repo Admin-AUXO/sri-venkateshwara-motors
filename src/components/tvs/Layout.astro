@@ -1,0 +1,67 @@
+---
+import anekLatin from '@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2?url';
+import Analytics from '../Analytics.astro';
+import '../../styles/global.css';
+import Header from '../sections/Header.astro';
+import Footer from '../sections/Footer.astro';
+import ActionBar from '../sections/ActionBar.astro';
+import { copy, langs, type Lang } from '../../data/i18n';
+import { site } from '../../data/site';
+import { abs, url, noindex } from '../../lib/url';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  paths: Record<Lang, string>;
+  crumb: string;
+}
+
+const { lang, title, description, paths, crumb } = Astro.props;
+const t = copy[lang];
+const here = langs.find((l) => l.code === lang)!;
+const canonical = abs(paths[lang]);
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': canonical, url: canonical, name: title, description, inLanguage: here.hreflang, about: { '@id': abs('/#org') }, isPartOf: { '@id': abs('/#website') } },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: site.names[lang], item: abs(here.path) }, { '@type': 'ListItem', position: 2, name: crumb, item: canonical }] }
+  ]
+};
+const visitData = { hours: site.hours, t: { open: t.open, closed: t.closed, opensAt: t.opensAt, closesAt: t.closesAt } };
+---
+<!doctype html>
+<html lang={here.hreflang}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preload" href={anekLatin} as="font" type="font/woff2" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    {langs.map((l) => <link rel="alternate" hreflang={l.hreflang} href={abs(paths[l.code])} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(paths.en)} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#0b0c10" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={abs('/brand/og.png')} />
+    <meta property="og:locale" content={here.hreflang.replace('-', '_')} />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <Analytics />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn btn-primary">{({ en: 'Skip to content', kn: 'ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ', ta: 'முக்கிய உள்ளடக்கத்துக்குச் செல்லவும்' })[lang]}</a>
+    <Header lang={lang} paths={paths} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} paths={paths} />
+    <ActionBar lang={lang} />
+    <script type="application/json" id="visit-data" set:html={JSON.stringify(visitData)} />
+    <script src="../../scripts/visit.ts"></script>
+  </body>
+</html>

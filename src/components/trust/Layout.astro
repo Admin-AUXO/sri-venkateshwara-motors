@@ -1,0 +1,97 @@
+---
+import anekLatin from '@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2?url';
+import Analytics from '../Analytics.astro';
+import '../../styles/global.css';
+import '../../styles/sections/visit.css';
+import '../../styles/sections/used.css';
+import Header from '../sections/Header.astro';
+import Footer from '../sections/Footer.astro';
+import ActionBar from '../sections/ActionBar.astro';
+import { copy, langs, type Lang } from '../../data/i18n';
+import { site, showrooms } from '../../data/site';
+import { usedCopy } from '../../data/used';
+import { abs, url, noindex } from '../../lib/url';
+import { tvsSite } from '../../lib/sites';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  paths: Record<Lang, string>;
+  ld?: Record<string, unknown>[];
+  image?: string;
+  crumbs?: { name: string; path: string }[];
+}
+
+const { lang, title, description, paths, ld = [], image, crumbs = [] } = Astro.props;
+const t = copy[lang];
+const here = langs.find((l) => l.code === lang)!;
+const r = showrooms.find((s) => s.brand === 'trust')!;
+const geo = r.geo ?? site.geo;
+const canonical = abs(paths[lang]);
+const dealer = {
+  '@type': 'AutoDealer',
+  '@id': abs('/#dealer'),
+  name: r.name,
+  alternateName: ['TSV Motors', usedCopy.kn.brand.split(' · ')[0], usedCopy.ta.brand.split(' · ')[0]],
+  url: abs('/'),
+  logo: abs('/brand/badge.svg'),
+  image: abs('/brand/og-trust.png'),
+  telephone: site.phoneE164,
+  address: { '@type': 'PostalAddress', streetAddress: r.street, addressLocality: site.locality, addressRegion: site.region, postalCode: site.postcode, addressCountry: site.country },
+  geo: { '@type': 'GeoCoordinates', latitude: geo.lat, longitude: geo.lng },
+  hasMap: r.mapsUrl,
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '19:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '09:00', closes: '17:00' }
+  ],
+  areaServed: site.areas.map((name) => ({ '@type': 'Place', name })),
+  currenciesAccepted: 'INR',
+  parentOrganization: { '@type': 'Organization', '@id': `${tvsSite}/#org`, name: site.name, url: `${tvsSite}/` }
+};
+const home = here.code === 'en' ? '/' : `/${here.code}/`;
+const breadcrumb = crumbs.length ? [{ '@type': 'BreadcrumbList', itemListElement: [{ name: r.name, path: home }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })) }] : [];
+const graph = { '@context': 'https://schema.org', '@graph': [dealer, ...breadcrumb, { '@type': 'WebPage', '@id': canonical, url: canonical, name: title, description, inLanguage: here.hreflang, about: { '@id': abs('/#dealer') } }, ...ld] };
+const visitData = { hours: site.hours, t: { open: t.open, closed: t.closed, opensAt: t.opensAt, closesAt: t.closesAt } };
+---
+<!doctype html>
+<html lang={here.hreflang}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preload" href={anekLatin} as="font" type="font/woff2" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    {langs.map((l) => <link rel="alternate" hreflang={l.hreflang} href={abs(paths[l.code])} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(paths.en)} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#0b0c10" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={r.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image ?? abs('/brand/og-trust.png')} />
+    <meta property="og:locale" content={here.hreflang.replace('-', '_')} />
+    <link rel="alternate" type="text/markdown" href={url('/index.md')} />
+    <meta name="geo.region" content="IN-KA" />
+    <meta name="geo.placename" content="Anekal" />
+    <meta name="geo.position" content={`${geo.lat};${geo.lng}`} />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+    <Analytics />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn btn-primary">{({ en: 'Skip to content', kn: 'ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ', ta: 'முக்கிய உள்ளடக்கத்துக்குச் செல்லவும்' })[lang]}</a>
+    <Header lang={lang} paths={paths} trust />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} paths={paths} trust />
+    <ActionBar lang={lang} directionsUrl={r.directionsUrl} />
+    <script type="application/json" id="visit-data" set:html={JSON.stringify(visitData)} />
+    <script src="../../scripts/visit.ts"></script>
+    <script src="../../scripts/used.ts"></script>
+  </body>
+</html>

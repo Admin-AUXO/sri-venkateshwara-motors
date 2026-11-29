@@ -14,7 +14,7 @@ import { copy, langs, type Lang } from '../data/i18n';
 import { site, waHref, showrooms } from '../data/site';
 import { extra } from '../data/extra';
 import { mapCopy } from '../data/places';
-import { visitCopy, branchPath } from '../data/copy-visit';
+import { visitCopy, branchPath, tvsPath } from '../data/copy-visit';
 import { weekDays, inr } from '../lib/format';
 import { buildPics } from '../lib/images';
 import { models, economyOf } from '../data/models';
@@ -49,8 +49,7 @@ const canonical = abs(branchPath(lang, id));
 const home = (hash: string) => `${url(here.path)}${hash}`;
 const paths = { en: branchPath('en', id), kn: branchPath('kn', id), ta: branchPath('ta', id) };
 const ogSrc = storefront ? (await getImage({ src: storefront, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src : url('/brand/og.png');
-const ld = {
-  '@context': 'https://schema.org',
+const dealer = {
   '@type': 'MotorcycleDealer',
   '@id': abs(`/showrooms/${r.id}/#dealer`),
   name: `${site.name}, ${r.area.en}`,
@@ -72,11 +71,18 @@ const ld = {
   currenciesAccepted: 'INR',
   makesOffer: ['Test ride', 'Two-wheeler finance', 'Vehicle exchange', 'Two-wheeler service and repair'].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } }))
 };
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    dealer,
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: site.names[lang], item: abs(here.path) }, { '@type': 'ListItem', position: 2, name: t.nav.visit, item: abs(tvsPath(lang, 'showrooms')) }, { '@type': 'ListItem', position: 3, name: area, item: canonical }] }
+  ]
+};
 const visitData = { hours: site.hours, t: { open: t.open, closed: t.closed, opensAt: t.opensAt, closesAt: t.closesAt } };
 const more = [
   { label: t.nav.finder, href: home('#finder') },
   { label: t.nav.costs, href: home('#costs') },
-  { label: t.nav.service, href: home('#service') }
+  { label: t.nav.service, href: url(tvsPath(lang, 'service')) }
 ];
 ---
 <!doctype html>
@@ -107,7 +113,7 @@ const more = [
     <main>
       <section id="visit" class="band-white py-[var(--space-section)]" aria-labelledby="branch-title">
         <div class="wrap">
-          <a href={home('#visit')} class="link-arrow mb-6">{v.all}</a>
+          <a href={url(tvsPath(lang, 'showrooms'))} class="link-arrow mb-6">{v.all}</a>
           <div class="b-hero">
             <figure>
               {storefront ? <Image src={storefront} alt={t.visit.photo} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 55vw, 100vw" loading="eager" quality={70} /> : <Ph />}

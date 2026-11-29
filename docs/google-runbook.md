@@ -14,7 +14,7 @@ Step-by-step for the dealer (who signs in) and AUXO (who prepares the text). Ran
 3. **Verification.** Google picks the method. In India it is usually a one-take video: the road and a landmark, the signboard, the showroom floor with vehicles, then proof of control (unlocking the shutter, the billing counter). Unedited, 30 to 60 seconds. Review takes a few working days.
 4. **Name:** exactly as on the signboard and GST registration. Google allows a dealer to show the brand it sells only as its own name reads (for example "Sri Venkateshwara TVS"), never "TVS Motor" alone and never extra words like "best showroom Anekal". Name, signboard and video must match or the profile risks suspension.
 5. **Categories:** primary Motorcycle dealer. Additional: Motor scooter dealer, Electric motor scooter dealer, Moped dealer. Add Motorcycle repair shop only if the workshop is at this address. Search the category box for a TVS-specific category; use it as primary if it exists.
-6. **Website:** `https://svmotorsanekal.in/showrooms/anekal/?utm_source=google&utm_medium=organic&utm_campaign=gbp-anekal`
+6. **Website:** `https://tsvmotors.in/showrooms/anekal/?utm_source=google&utm_medium=organic&utm_campaign=gbp-anekal`
 7. **Chat:** Google's own chat was retired in 2024. If Edit profile → Contact shows a "Chat" field, add the WhatsApp link `https://wa.me/<assistant number>`; WhatsApp messages from it arrive in the leads app with the source WhatsApp (no web tag).
 8. **Hours** and holiday hours before every festival.
 9. **Description (750 characters):** what is sold, service, languages spoken, areas served. Questions customers ask most go here and on the site FAQ, since profile Q&A is being replaced by Google's AI answers drawn from the profile, site, reviews and posts.
@@ -32,9 +32,9 @@ Create each profile only when it has a real address and signage. Info → Openin
 
 ## 2. Search Console
 
-1. search.google.com/search-console → Add property → **Domain** → `svmotorsanekal.in`.
+1. search.google.com/search-console → Add property → **Domain** → `tsvmotors.in`.
 2. Add the TXT record it shows at the domain's DNS host; wait, then Verify.
-3. Sitemaps → submit `https://svmotorsanekal.in/sitemap-index.xml`.
+3. Sitemaps → submit `https://tsvmotors.in/sitemap-index.xml`.
 4. URL Inspection → Request indexing for `/`, `/showrooms/anekal/`, `/kn/`, `/ta/`.
 5. Add AUXO and the dealer as users (Full).
 6. Monthly: Performance → queries and pages; Page indexing for errors.

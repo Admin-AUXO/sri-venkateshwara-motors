@@ -20,6 +20,20 @@ Everything the dealer must confirm, decide or do before the site goes live. Unti
 | 12 | EV road-tax exemption (Karnataka) and the Tamil Nadu buyer address-proof rule | FAQ answers say "ask us" |
 | 13 | Kannada and Tamil copy | Needs a native speaker's read |
 
+## 1b. Confirm for Trust Sri Venkateshwara Motors (second-hand showroom)
+
+| # | Item | What the site uses now |
+|---|---|---|
+| 14 | Address: ground floor, 502/1, Chandapura–Anekal Road, Kavalahosahalli, below Trama Club | From the owner and the Trama Club Google listing (first floor of the same building); pin 12.72119, 77.70273 |
+| 15 | Phone, WhatsApp and hours for the second-hand showroom | Same as the TVS showroom |
+| 16 | Legal or trading name, and whether "Trust" is registered | "Trust Sri Venkateshwara Motors" |
+| 17 | Whether the TVS dealer or DriveX agreement allows a separately branded used business, and whether DriveX stock can be shown under Trust | Not stated (`research/used-vehicles-market.md`) |
+| 18 | Real stock list (make, model, year, km, owners, registration state, asking price) | Ten sample bikes in `src/data/used.ts`, labelled as samples; set `stockIsSample` to false when real |
+| 19 | Makes sold (all makes or mostly TVS), test rides, warranty, free services, return window | FAQ says "ask us"; no promise shown |
+| 20 | Who files the RC transfer and insurance change, and typical time | "Ask us to write down who files the transfer and by which date" |
+| 21 | Lenders for second-hand bikes | "Ask us which lenders work with us" |
+| 22 | Headlines "See it. Ride it. Take it home." and "Second-hand bikes. Papers shown first." (en, kn, ta) | `research/used-headlines.md`; Kannada and Tamil need a native read |
+
 ## 2. Supply
 
 - Addresses, phones, WhatsApp numbers, hours and photos for the **other two showrooms** (fill `src/data/site.ts` `showrooms`, set `status: 'open'`; a showroom page is generated automatically).
@@ -32,7 +46,7 @@ Everything the dealer must confirm, decide or do before the site goes live. Unti
 
 | Decision | Recommendation |
 |---|---|
-| Domain | `svmotorsanekal.in` (about ₹1,061/yr incl. GST); `.com` and `srivenkateshwaramotors.in` as optional redirects. Prices and next steps: `costs-and-domain.md` |
+| Domain | Chosen 29 Nov 2026: `tsvmotors.in` primary, `tsvmotors.com` redirect. Read "TSV" out loud as "Trust Sri Venkateshwara" (it sits one letter-swap from TVS). Prices and next steps: `costs-and-domain.md` |
 | Analytics | Umami Cloud free to start, or Plausible (about ₹800/month) for the simplest dashboard |
 | Live hosting | Cloudflare Pages (free); GitHub Pages is for the preview only |
 | Live petrol price | Keep updating `src/data/fuel.json` by hand; automatic daily updates need a price source's written permission |

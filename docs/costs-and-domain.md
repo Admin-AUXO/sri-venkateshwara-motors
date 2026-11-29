@@ -6,10 +6,9 @@ Checked 27 Nov 2026. Prices in INR; "incl. GST" adds 18%. Registry checks are no
 
 | Domain | Available? | Use |
 |---|---|---|
-| **svmotorsanekal.in** | yes | **Primary.** Short to say ("S V Motors Anekal"), local, no TVS trademark risk |
-| svmotorsanekal.com | yes | Protective redirect to the primary |
-| srivenkateshwaramotors.in | yes | Protective redirect (full name; too long to print) |
-| srivenkateshwaramotors.com, svmotorsanekal.co.in, anekalmotors.in | yes | Not needed |
+| **tsvmotors.in** | yes (registry and DNS check, 29 Nov 2026) | **Primary, chosen 29 Nov 2026.** Short, local, covers both showrooms (Trust Sri Venkateshwara Motors) |
+| **tsvmotors.com** | yes (same check) | **Chosen.** Protective redirect to the primary |
+| svmotorsanekal.in, srivenkateshwaramotors.in | yes (27 Nov) | Earlier shortlist, no longer needed |
 | svmotors.in, svtvs.in | taken | `svtvs` also carries TVS trademark risk |
 
 ## Price for 1 and 3 years
@@ -46,7 +45,7 @@ Hosting: the preview is on GitHub Pages, whose terms say it is not meant as free
 
 ## What to get next, in order
 
-1. **Domain** `svmotorsanekal.in` (about ₹1,061/yr). Everything below needs it.
+1. **Domains** `tsvmotors.in` (about ₹1,061/yr) and `tsvmotors.com` as a redirect. Everything below needs it.
 2. **Google Business Profile** verified, one per showroom (free). Biggest source of local enquiries; see `local-seo.md`.
 3. **Live hosting** on Cloudflare Pages with the domain, `PUBLIC_INDEX=true` (free).
 4. **Search Console and Bing Webmaster** (free); submit the sitemap.

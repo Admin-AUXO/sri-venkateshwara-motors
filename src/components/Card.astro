@@ -43,6 +43,7 @@ const quick = [
     <meta property="og:title" content={c.title} />
     <meta property="og:description" content={t.tagline} />
     <meta property="og:url" content={self} />
+    <meta property="og:image" content={abs('/brand/og.png')} />
     <Analytics />
   </head>
   <body class="card-page night">
@@ -53,7 +54,7 @@ const quick = [
 
       <header class="vc-card">
         <h1 class="vc-brand">
-          <img src={url('/brand/mark-on-dark.svg')} alt="" width="60" height="44" />
+          <img src={url('/brand/mark-on-dark.svg')} alt="" width="44" height="44" />
           <Lockup />
         </h1>
         {lang !== 'en' && <p class="vc-local">{site.names[lang]}</p>}

@@ -18,6 +18,10 @@ People in and around Anekal (Bengaluru Urban, Karnataka) buying or servicing a T
 
 A one-page site for Sri Venkateshwara Motors, the TVS showroom on Anekal–Hosur Road. It helps a visitor pick the right TVS for their life, see what owning one involves (down payment, EMI, exchange, insurance, RTO and number plate, service), and act: call, WhatsApp, book a test ride or a service, or get directions. Success is more calls and walk-ins with a model already in mind.
 
+## Second-hand: Trust Sri Venkateshwara Motors
+
+The dealer's second-hand showroom on Chandapura–Anekal Road sells used two-wheelers of every make under the Trust brand (`/second-hand-bikes/`, `/showrooms/trust-anekal/`). Buyers spend about ₹20,000–90,000; their fears are a loan left on the bike, an RC transfer that never happens, unpaid challans and tampered numbers. The page leads with the papers ("See it. Ride it. Take it home."), shows stock by budget, and turns interest into a WhatsApp message about one bike or a sell-your-bike quote. It promises nothing the dealer has not confirmed. Research: `research/used-vehicles-audience.md`, `used-vehicles-market.md`, `used-headlines.md`.
+
 ## Positioning
 
 The local TVS showroom that explains the whole journey plainly, in Kannada, Tamil and English, from choosing a vehicle to collecting the number plate, with named people to talk to.

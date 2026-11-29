@@ -1,19 +1,22 @@
 ---
 import '../styles/sections/visit.css';
 import Icon from './Icon.astro';
+import RouteMap from './RouteMap.astro';
 import { places, mapCopy } from '../data/places';
 import { visitCopy } from '../data/copy-visit';
-import { site } from '../data/site';
+import { site, showrooms, type Showroom } from '../data/site';
 import type { Lang } from '../data/i18n';
 
 interface Props {
   lang: Lang;
+  r?: Showroom;
+  map?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, r = showrooms[0], map = true } = Astro.props;
 const c = mapCopy[lang];
 const v = visitCopy[lang];
-const { lat: lat0, lng: lng0 } = site.geo;
+const { lat: lat0, lng: lng0 } = r.geo ?? site.geo;
 const km = (lat: number, lng: number) => {
   const r = Math.PI / 180;
   const a = Math.sin(((lat - lat0) * r) / 2) ** 2 + Math.cos(lat0 * r) * Math.cos(lat * r) * Math.sin(((lng - lng0) * r) / 2) ** 2;
@@ -23,16 +26,11 @@ const dest = `${lat0},${lng0}`;
 const rows = places
   .map((p) => ({ label: p.name[lang], d: Math.round(km(p.lat, p.lng)), href: `https://www.google.com/maps/dir/?api=1&origin=${p.lat},${p.lng}&destination=${dest}&travelmode=driving` }))
   .sort((a, b) => a.d - b.d);
-const embed = `https://maps.google.com/maps?q=${lat0},${lng0}&z=14&output=embed`;
 ---
-<div class="area">
-  <div class="area-map" data-map data-src={embed} data-title={`Google Maps: ${site.name}, ${site.locality}`}>
-    <a href={site.mapsUrl} target="_blank" rel="noopener" class="area-map-ph">
-      <span class="area-pin"><Icon name="pin" /></span>
-      <span class="font-semibold">{v.mapOpen}</span>
-      <span class="text-[0.9rem] text-ink-3" lang="en">{site.street}</span>
-    </a>
-  </div>
+<div class:list={['area', !map && 'is-towns']}>
+  {map && <div class="area-map">
+    <RouteMap lang={lang} focus={r.brand} href={r.mapsUrl ?? site.mapsUrl} />
+  </div>}
   <div class="area-towns night">
     <p class="area-towns-title">{c.from}</p>
     <ul class="towns">

@@ -6,6 +6,9 @@ import { waHref } from '../../data/site';
 import { waText } from '../../data/wa';
 import { extra } from '../../data/extra';
 import { faqCopy, faqJumps } from '../../data/copy-faq';
+import { tvsPath } from '../../data/copy-visit';
+import { url } from '../../lib/url';
+const jumpHref = (lang: Lang, k: string) => (k === 'costs' ? `#${k}` : `${url(tvsPath(lang, k === 'service' || k === 'firstyear' ? 'service' : 'after-you-choose'))}#${k}`);
 
 interface Props {
   lang: Lang;
@@ -32,7 +35,7 @@ const fc = faqCopy[lang];
               </summary>
               <div class="faq-a">
                 <p>{f.a}</p>
-                {faqJumps[i] && <a class="link-arrow f-jump" href={`#${faqJumps[i]}`}>{fc.jump[faqJumps[i]]}<Icon name="arrow" /></a>}
+                {faqJumps[i] && <a class="link-arrow f-jump" href={jumpHref(lang, faqJumps[i])}>{fc.jump[faqJumps[i]]}<Icon name="arrow" /></a>}
               </div>
             </details>
           </li>

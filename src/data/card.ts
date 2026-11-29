@@ -40,7 +40,7 @@ export const cardCopy: Record<Lang, {
     hours: 'Hours',
     hoursText: 'Mon–Sat 9:00–19:00 · Sun 9:00–17:00',
     review: 'Find us on Google Maps',
-    more: 'Two more showrooms coming soon'
+    more: 'One more showroom coming soon'
   },
   kn: {
     title: 'ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್ | ಸಂಪರ್ಕ ಕಾರ್ಡ್',
@@ -61,7 +61,7 @@ export const cardCopy: Record<Lang, {
     hours: 'ಸಮಯ',
     hoursText: 'ಸೋಮ–ಶನಿ 9:00–19:00 · ಭಾನು 9:00–17:00',
     review: 'ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ನೋಡಿ',
-    more: 'ಇನ್ನೆರಡು ಶೋರೂಂಗಳು ಶೀಘ್ರದಲ್ಲೇ'
+    more: 'ಇನ್ನೊಂದು ಶೋರೂಂ ಶೀಘ್ರದಲ್ಲೇ'
   },
   ta: {
     title: 'ஸ்ரீ வெங்கடேஸ்வரா மோட்டார்ஸ் | தொடர்பு அட்டை',
@@ -82,6 +82,6 @@ export const cardCopy: Record<Lang, {
     hours: 'நேரம்',
     hoursText: 'திங்கள்–சனி 9:00–19:00 · ஞாயிறு 9:00–17:00',
     review: 'கூகுள் மேப்ஸில் பாருங்க',
-    more: 'இன்னும் இரண்டு ஷோரூம்கள் விரைவில்'
+    more: 'இன்னும் ஒரு ஷோரூம் விரைவில்'
   }
 };

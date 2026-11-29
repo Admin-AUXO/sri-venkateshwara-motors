@@ -1,0 +1,33 @@
+---
+import type { Kind } from '../../data/used';
+
+interface Props {
+  kind: Kind;
+}
+
+const { kind } = Astro.props;
+const art: Record<Kind, { wheels: [number, number, number][]; line: string; fill: string }> = {
+  bike: {
+    wheels: [[28, 54, 15], [98, 54, 15]],
+    line: 'M28 54 50 49M50 49l-6-12M44 37l30-9M74 28l-9 21M80 21l18 33M75 20h11M17 42c6-8 13-11 21-11',
+    fill: 'M29 28h25l3 4H33ZM56 30c7-9 18-9 24-3l-3 6H58ZM47 40h17l3 9H50Z'
+  },
+  scooter: {
+    wheels: [[30, 58, 11], [98, 58, 11]],
+    line: 'M45 52h32M78 52l7-27M83 22h12M89 25l9 33M90 47c5-3 11-3 16 2',
+    fill: 'M15 54c0-15 8-21 22-21h20c5 0 7 3 7 7v12H41c-6-9-17-9-21 2ZM30 29h28l2 4H31Z'
+  },
+  moped: {
+    wheels: [[28, 56, 14], [98, 56, 14]],
+    line: 'M28 56 48 42h26l14-16M88 26l10 30M84 22h10M16 37h22M22 37l6 19',
+    fill: 'M38 33h18l2 4H40ZM52 44h11v9H52Z'
+  }
+};
+const a = art[kind];
+---
+<svg class="u-sil" viewBox="0 0 124 76" aria-hidden="true">
+  <line x1="4" y1="71.5" x2="120" y2="71.5" class="u-sil-ground" />
+  {a.wheels.map(([cx, cy, r]) => <><circle cx={cx} cy={cy} r={r} /><circle cx={cx} cy={cy} r={r * 0.62} class="u-sil-rim" /><circle cx={cx} cy={cy} r="1.6" class="u-sil-hub" /></>)}
+  <path d={a.line} />
+  <path d={a.fill} class="u-sil-body" />
+</svg>

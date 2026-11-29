@@ -1,0 +1,61 @@
+---
+import Icon from '../Icon.astro';
+import type { Lang } from '../../data/i18n';
+import { waHref } from '../../data/site';
+import { usedCopy } from '../../data/used';
+import { trustCopy } from '../../data/trust';
+import { tvsHref } from '../../lib/sites';
+import { tvsPath } from '../../data/copy-visit';
+import { url } from '../../lib/url';
+
+interface Props {
+  lang: Lang;
+  h1?: boolean;
+  steps?: boolean;
+}
+
+const { lang, h1 = false, steps = false } = Astro.props;
+const u = usedCopy[lang];
+const tc = trustCopy[lang];
+const H = h1 ? 'h1' : 'h2';
+const lines = u.wa.sell.split('\n').filter((l) => !l.startsWith('(web'));
+---
+<section id="sell" class="band-night u-sellband" aria-labelledby="sell-title">
+  <div class="wrap u-sell2">
+    <div class="u-sell2-copy">
+      <H id="sell-title" class:list={['display', h1 ? 'u-h1' : 'h-section']}>{u.sellTitle}</H>
+      <p class="lede">{u.sellLede}</p>
+      <div class="u-actions">
+        <a href={waHref(u.wa.sell)} class="btn btn-primary" target="_blank" rel="noopener" data-ev="Used Sell"><Icon name="chat" />{u.sellCta}</a>
+        <a href={tvsHref(`${tvsPath(lang, 'after-you-choose')}#exchange`)} class="link-arrow">{u.newTvs}<Icon name="arrow" /></a>
+      </div>
+    </div>
+    <div class="u-phone" aria-hidden="true">
+      <div class="u-phone-top"><span class="u-phone-av"><img src={url('/brand/mark-on-dark.svg')} alt="" width="28" height="28" /></span><span>Trust Sri Venkateshwara Motors</span></div>
+      <div class="u-chat">
+        <div class="u-bub is-out">
+          {lines.map((l) => <p>{l}</p>)}
+        </div>
+        <div class="u-attach is-out">
+          <span><Icon name="card" />{tc.sellAttach[1]}</span>
+          <span><Icon name="pin" />{tc.sellAttach[0]}</span>
+        </div>
+        <div class="u-bub is-in"><p>{tc.sellReply}</p><span class="u-dots"><i></i><i></i><i></i></span></div>
+      </div>
+    </div>
+  </div>
+  {steps && (
+    <div class="wrap">
+      <h2 class="u-rail-t">{tc.stepsTitle}</h2>
+      <ol class="u-rail">
+        {tc.steps.map((s, i) => (
+          <li>
+            <span class="u-rail-n num" aria-hidden="true">{i + 1}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+</section>

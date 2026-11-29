@@ -1,6 +1,6 @@
 # UTM link sheet
 
-Ready-to-paste tagged links for every place the dealership puts a link. Base domain is the planned `https://svmotorsanekal.in`; the site is not live yet, so swap the domain only if it changes. Background and event list: `analytics.md`.
+Ready-to-paste tagged links for every place the dealership puts a link. Base domain is the planned `https://tsvmotors.in`; the site is not live yet, so swap the domain only if it changes. Background and event list: `analytics.md`.
 
 ## What the site actually uses
 
@@ -42,26 +42,26 @@ Instagram allows up to five native bio links on any account, set under Edit prof
 
 | Placement | Link |
 |---|---|
-| Bio link 1, English home | `https://svmotorsanekal.in/?utm_source=instagram&utm_medium=social&utm_campaign=ig-bio-en&utm_content=bio-link-1` |
-| Bio link 2, Kannada home | `https://svmotorsanekal.in/kn/?utm_source=instagram&utm_medium=social&utm_campaign=ig-bio-kn&utm_content=bio-link-2` |
-| Bio link 3, Tamil home | `https://svmotorsanekal.in/ta/?utm_source=instagram&utm_medium=social&utm_campaign=ig-bio-ta&utm_content=bio-link-3` |
-| Bio link 4, showroom and directions | `https://svmotorsanekal.in/showrooms/anekal/?utm_source=instagram&utm_medium=social&utm_campaign=ig-bio-visit&utm_content=bio-link-4` |
-| Bio link 5, test ride | `https://svmotorsanekal.in/?utm_source=instagram&utm_medium=social&utm_campaign=ig-bio-ride&utm_content=bio-link-5#choose` |
-| Story link sticker (general) | `https://svmotorsanekal.in/?utm_source=instagram&utm_medium=social&utm_campaign=ig-story&utm_content=story-link` |
-| Story sticker, service | `https://svmotorsanekal.in/?utm_source=instagram&utm_medium=social&utm_campaign=ig-story-service&utm_content=story-service#service` |
-| Story sticker, test ride | `https://svmotorsanekal.in/?utm_source=instagram&utm_medium=social&utm_campaign=ig-story-ride&utm_content=story-ride#choose` |
-| Highlight "Visit" (link sticker in the saved story) | `https://svmotorsanekal.in/showrooms/anekal/?utm_source=instagram&utm_medium=social&utm_campaign=ig-highlight&utm_content=highlight-visit` |
+| Bio link 1, English home | `https://tsvmotors.in/?utm_source=instagram&utm_medium=social&utm_campaign=ig-bio-en&utm_content=bio-link-1` |
+| Bio link 2, Kannada home | `https://tsvmotors.in/kn/?utm_source=instagram&utm_medium=social&utm_campaign=ig-bio-kn&utm_content=bio-link-2` |
+| Bio link 3, Tamil home | `https://tsvmotors.in/ta/?utm_source=instagram&utm_medium=social&utm_campaign=ig-bio-ta&utm_content=bio-link-3` |
+| Bio link 4, showroom and directions | `https://tsvmotors.in/showrooms/anekal/?utm_source=instagram&utm_medium=social&utm_campaign=ig-bio-visit&utm_content=bio-link-4` |
+| Bio link 5, test ride | `https://tsvmotors.in/?utm_source=instagram&utm_medium=social&utm_campaign=ig-bio-ride&utm_content=bio-link-5#choose` |
+| Story link sticker (general) | `https://tsvmotors.in/?utm_source=instagram&utm_medium=social&utm_campaign=ig-story&utm_content=story-link` |
+| Story sticker, service | `https://tsvmotors.in/?utm_source=instagram&utm_medium=social&utm_campaign=ig-story-service&utm_content=story-service#service` |
+| Story sticker, test ride | `https://tsvmotors.in/?utm_source=instagram&utm_medium=social&utm_campaign=ig-story-ride&utm_content=story-ride#choose` |
+| Highlight "Visit" (link sticker in the saved story) | `https://tsvmotors.in/showrooms/anekal/?utm_source=instagram&utm_medium=social&utm_campaign=ig-highlight&utm_content=highlight-visit` |
 | Reel or post CTA ("link in bio") | Use bio link 1. Reel and post captions are not clickable, so tag nothing in the caption. |
 | Reel shared to Story with link sticker | Use the Story sticker rows above. |
-| DM or auto-reply (comment-to-DM) | `https://svmotorsanekal.in/?utm_source=instagram&utm_medium=social&utm_campaign=ig-dm&utm_content=dm-reply` |
+| DM or auto-reply (comment-to-DM) | `https://tsvmotors.in/?utm_source=instagram&utm_medium=social&utm_campaign=ig-dm&utm_content=dm-reply` |
 
 Instagram does not strip or block parameterised URLs, per the sources above. Check that a Reel link sticker or link button is available to the account in the app before promising it, since the sources conflict on eligibility: [Inro](https://www.inro.social/blog/meta-verified-clickable-links-instagram-reels-pricing).
 
 ## Instagram personal profiles (owner and staff)
 
-Pattern: `https://svmotorsanekal.in/?utm_source=instagram&utm_medium=social&utm_campaign=ig-<name>&utm_content=personal-bio`
+Pattern: `https://tsvmotors.in/?utm_source=instagram&utm_medium=social&utm_campaign=ig-<name>&utm_content=personal-bio`
 
-Example, for a first name `ravi` (placeholder only): `https://svmotorsanekal.in/?utm_source=instagram&utm_medium=social&utm_campaign=ig-ravi&utm_content=personal-bio`
+Example, for a first name `ravi` (placeholder only): `https://tsvmotors.in/?utm_source=instagram&utm_medium=social&utm_campaign=ig-ravi&utm_content=personal-bio`
 
 For the owner use `ig-owner`. For a Story sticker on a personal account add `utm_content=personal-story` and keep the same campaign.
 
@@ -69,10 +69,10 @@ For the owner use `ig-owner`. For a Story sticker on a personal account add `utm
 
 | Placement | Link |
 |---|---|
-| Page website field and Visit website button | `https://svmotorsanekal.in/?utm_source=linkedin&utm_medium=social&utm_campaign=li-company&utm_content=page-button` |
-| Showroom page link in the About text | `https://svmotorsanekal.in/showrooms/anekal/?utm_source=linkedin&utm_medium=social&utm_campaign=li-company-visit&utm_content=page-about` |
-| Company post with a link | `https://svmotorsanekal.in/?utm_source=linkedin&utm_medium=social&utm_campaign=li-company-post&utm_content=post-<yymm>` |
-| Comment link under a post | `https://svmotorsanekal.in/?utm_source=linkedin&utm_medium=social&utm_campaign=li-company-post&utm_content=comment` |
+| Page website field and Visit website button | `https://tsvmotors.in/?utm_source=linkedin&utm_medium=social&utm_campaign=li-company&utm_content=page-button` |
+| Showroom page link in the About text | `https://tsvmotors.in/showrooms/anekal/?utm_source=linkedin&utm_medium=social&utm_campaign=li-company-visit&utm_content=page-about` |
+| Company post with a link | `https://tsvmotors.in/?utm_source=linkedin&utm_medium=social&utm_campaign=li-company-post&utm_content=post-<yymm>` |
+| Comment link under a post | `https://tsvmotors.in/?utm_source=linkedin&utm_medium=social&utm_campaign=li-company-post&utm_content=comment` |
 
 Company pages get custom buttons free and show button clicks under Visitor analytics, but a tagged link still carries the visit through to WhatsApp leads. Sources: [gettrack.link](https://gettrack.link/utm-parameters-for-linkedin), [HyperClapper](https://www.hyperclapper.com/blog-posts/linkedin-custom-buttons-setup-guide).
 
@@ -80,11 +80,11 @@ Company pages get custom buttons free and show button clicks under Visitor analy
 
 | Placement | Link |
 |---|---|
-| Contact info, Website field | `https://svmotorsanekal.in/?utm_source=linkedin&utm_medium=social&utm_campaign=li-<name>&utm_content=profile-website` |
-| Featured section link (up to three) | `https://svmotorsanekal.in/showrooms/anekal/?utm_source=linkedin&utm_medium=social&utm_campaign=li-<name>&utm_content=profile-featured` |
-| Personal post or comment | `https://svmotorsanekal.in/?utm_source=linkedin&utm_medium=social&utm_campaign=li-<name>&utm_content=post` |
+| Contact info, Website field | `https://tsvmotors.in/?utm_source=linkedin&utm_medium=social&utm_campaign=li-<name>&utm_content=profile-website` |
+| Featured section link (up to three) | `https://tsvmotors.in/showrooms/anekal/?utm_source=linkedin&utm_medium=social&utm_campaign=li-<name>&utm_content=profile-featured` |
+| Personal post or comment | `https://tsvmotors.in/?utm_source=linkedin&utm_medium=social&utm_campaign=li-<name>&utm_content=post` |
 
-For the owner use `li-owner`. Example for `ravi` (placeholder): `https://svmotorsanekal.in/?utm_source=linkedin&utm_medium=social&utm_campaign=li-ravi&utm_content=profile-website`.
+For the owner use `li-owner`. Example for `ravi` (placeholder): `https://tsvmotors.in/?utm_source=linkedin&utm_medium=social&utm_campaign=li-ravi&utm_content=profile-website`.
 
 Whether LinkedIn strips UTMs in feed posts is disputed: [gettrack.link](https://gettrack.link/track-link-from-linkedin) says it keeps them; [Neil Patel](https://neilpatel.com/blog/the-ultimate-guide-to-using-utm-parameters/) says it seemed to strip them in status updates. Open the published post on a phone and check the address after tapping the link. Profile website and Featured links are not in dispute. If an edited post loses the tag, re-add it.
 
@@ -92,17 +92,17 @@ Whether LinkedIn strips UTMs in feed posts is disputed: [gettrack.link](https://
 
 | Placement | Link |
 |---|---|
-| Google Business Profile, Anekal (existing, unchanged) | `https://svmotorsanekal.in/showrooms/anekal/?utm_source=google&utm_medium=organic&utm_campaign=gbp-anekal` |
-| GBP appointment or booking link, if the profile gets one | `https://svmotorsanekal.in/?utm_source=google&utm_medium=organic&utm_campaign=gbp-anekal-book#choose` |
-| WhatsApp status or broadcast (existing pattern) | `https://svmotorsanekal.in/?utm_source=whatsapp&utm_medium=share&utm_campaign=wa-<month>` e.g. `wa-dec` |
-| WhatsApp status, Kannada audience | `https://svmotorsanekal.in/kn/?utm_source=whatsapp&utm_medium=share&utm_campaign=wa-kn-<month>` |
-| WhatsApp status, Tamil audience | `https://svmotorsanekal.in/ta/?utm_source=whatsapp&utm_medium=share&utm_campaign=wa-ta-<month>` |
-| Printed QR at the counter (existing) | `https://svmotorsanekal.in/card/?utm_source=qr&utm_medium=print&utm_campaign=qr-counter` |
-| Staff visiting card (existing) | `https://svmotorsanekal.in/card/?utm_source=card&utm_medium=offline&utm_campaign=card-<name>` |
-| Facebook page (only if the dealer creates one), website button | `https://svmotorsanekal.in/?utm_source=facebook&utm_medium=social&utm_campaign=fb-page&utm_content=page-button` |
-| Facebook page post | `https://svmotorsanekal.in/?utm_source=facebook&utm_medium=social&utm_campaign=fb-post&utm_content=post-<yymm>` |
-| YouTube channel About link, if a channel exists | `https://svmotorsanekal.in/?utm_source=youtube&utm_medium=social&utm_campaign=yt-channel&utm_content=about` |
-| YouTube video description | `https://svmotorsanekal.in/?utm_source=youtube&utm_medium=social&utm_campaign=yt-video&utm_content=<video-slug>` |
+| Google Business Profile, Anekal (existing, unchanged) | `https://tsvmotors.in/showrooms/anekal/?utm_source=google&utm_medium=organic&utm_campaign=gbp-anekal` |
+| GBP appointment or booking link, if the profile gets one | `https://tsvmotors.in/?utm_source=google&utm_medium=organic&utm_campaign=gbp-anekal-book#choose` |
+| WhatsApp status or broadcast (existing pattern) | `https://tsvmotors.in/?utm_source=whatsapp&utm_medium=share&utm_campaign=wa-<month>` e.g. `wa-dec` |
+| WhatsApp status, Kannada audience | `https://tsvmotors.in/kn/?utm_source=whatsapp&utm_medium=share&utm_campaign=wa-kn-<month>` |
+| WhatsApp status, Tamil audience | `https://tsvmotors.in/ta/?utm_source=whatsapp&utm_medium=share&utm_campaign=wa-ta-<month>` |
+| Printed QR at the counter (existing) | `https://tsvmotors.in/card/?utm_source=qr&utm_medium=print&utm_campaign=qr-counter` |
+| Staff visiting card (existing) | `https://tsvmotors.in/card/?utm_source=card&utm_medium=offline&utm_campaign=card-<name>` |
+| Facebook page (only if the dealer creates one), website button | `https://tsvmotors.in/?utm_source=facebook&utm_medium=social&utm_campaign=fb-page&utm_content=page-button` |
+| Facebook page post | `https://tsvmotors.in/?utm_source=facebook&utm_medium=social&utm_campaign=fb-post&utm_content=post-<yymm>` |
+| YouTube channel About link, if a channel exists | `https://tsvmotors.in/?utm_source=youtube&utm_medium=social&utm_campaign=yt-channel&utm_content=about` |
+| YouTube video description | `https://tsvmotors.in/?utm_source=youtube&utm_medium=social&utm_campaign=yt-video&utm_content=<video-slug>` |
 
 The dealer has no confirmed Facebook page or YouTube channel in `AGENTS.md` or `dealer-checklist.md`. Treat those rows as ready for later.
 
@@ -115,7 +115,7 @@ The dealer has no confirmed Facebook page or YouTube channel in `AGENTS.md` or `
 | `utm_campaign` | `<channel>-<placement>` | `ad-<channel>-<offer>-<yymm>`, for example `ad-ig-ride-2612` (keep under 32 characters) |
 | `utm_content` | placement variant | creative variant, for example `video-a`, `video-b` |
 
-Example paid link: `https://svmotorsanekal.in/?utm_source=instagram&utm_medium=paid-social&utm_campaign=ad-ig-ride-2612&utm_content=video-a#choose`. Paid and organic from the same platform share `utm_source` and differ in `utm_medium`, which is the common convention ([Plausible](https://plausible.io/docs/top-referrers), [Plausible blog](https://plausible.io/blog/utm-tracking-tags)). Do not use a campaign that duplicates an intent word, and do not reuse an organic campaign for an ad.
+Example paid link: `https://tsvmotors.in/?utm_source=instagram&utm_medium=paid-social&utm_campaign=ad-ig-ride-2612&utm_content=video-a#choose`. Paid and organic from the same platform share `utm_source` and differ in `utm_medium`, which is the common convention ([Plausible](https://plausible.io/docs/top-referrers), [Plausible blog](https://plausible.io/blog/utm-tracking-tags)). Do not use a campaign that duplicates an intent word, and do not reuse an organic campaign for an ad.
 
 ## Shorteners and QR codes
 

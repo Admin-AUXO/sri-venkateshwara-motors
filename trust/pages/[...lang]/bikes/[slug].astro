@@ -1,0 +1,14 @@
+---
+import BikeDetail from '../../../../src/components/trust/BikeDetail.astro';
+import type { Lang } from '../../../../src/data/i18n';
+import { bikeSlug, type UsedBike } from '../../../../src/data/used';
+import { getStock } from '../../../../src/lib/stock';
+
+export async function getStaticPaths() {
+  const { bikes } = await getStock();
+  return (['en', 'kn', 'ta'] as Lang[]).flatMap((lang) => bikes.map((b) => ({ params: { lang: lang === 'en' ? undefined : lang, slug: bikeSlug(b) }, props: { lang, b, bikes } })));
+}
+
+const { lang, b, bikes } = Astro.props as { lang: Lang; b: UsedBike; bikes: UsedBike[] };
+---
+<BikeDetail lang={lang} b={b} bikes={bikes} />

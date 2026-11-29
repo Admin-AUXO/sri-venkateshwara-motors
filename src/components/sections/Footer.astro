@@ -1,47 +1,91 @@
 ---
 import Lockup from '../Lockup.astro';
 import '../../styles/sections/visit.css';
+import '../../styles/sections/footer.css';
 import Icon from '../Icon.astro';
 import { copy, langs, type Lang } from '../../data/i18n';
-import { site, showrooms, showroomCopy } from '../../data/site';
-import { visitCopy } from '../../data/copy-visit';
-import { url } from '../../lib/url';
+import { site, showrooms, telHref, waHref } from '../../data/site';
+import { visitCopy, tvsPath, branchPath } from '../../data/copy-visit';
 import { faqCopy } from '../../data/copy-faq';
+import { trustCopy } from '../../data/trust';
+import { usedCopy, tPath } from '../../data/used';
+import { waText } from '../../data/wa';
+import { trustHref, tvsHref } from '../../lib/sites';
+import { url } from '../../lib/url';
 
 interface Props {
   lang: Lang;
   paths?: Record<Lang, string>;
+  trust?: boolean;
 }
 
-const { lang, paths } = Astro.props;
+const { lang, paths, trust = false } = Astro.props;
 const t = copy[lang];
 const v = visitCopy[lang];
-const shc = showroomCopy[lang];
 const fc = faqCopy[lang];
+const tc = trustCopy[lang];
+const u = usedCopy[lang];
+const tag = trust ? tc.footTag : fc.brandTag;
+const alt = (['kn', 'ta'] as const).filter((l) => l !== lang).map((l) => ({ l, name: `${trust ? { kn: 'ಟ್ರಸ್ಟ್ ', ta: 'டிரஸ்ட் ' }[l] : ''}${site.names[l]}` }));
+const home = langs.find((l) => l.code === lang)!.path;
+const cols: { title: string; links: [string, string][] }[] = trust
+  ? [
+      { title: tc.foot.buy, links: [[trustHref(tPath(lang, 'bikes')), tc.nav.bikes], ...(['u30', 'b30', 'o60'] as const).map((b) => [`${trustHref(tPath(lang, 'bikes'))}?budget=${b}`, u.bands[b]] as [string, string]), [trustHref(tPath(lang, 'first')), tc.nav.first], [trustHref(tPath(lang, 'work')), tc.nav.work]] },
+      { title: tc.foot.sell, links: [[trustHref(tPath(lang, 'sell')), tc.nav.sell], [trustHref(tPath(lang, 'papers')), tc.nav.papers], [trustHref(tPath(lang, 'loan')), tc.nav.loan]] }
+    ]
+  : [
+      { title: t.nav.finder, links: [[tvsHref(`${home}#finder`), t.nav.finder], [tvsHref(`${home}#costs`), t.nav.costs], [tvsHref(tvsPath(lang, 'after-you-choose')), t.nav.after], [tvsHref(`${home}#faq`), t.nav.faq]] },
+      { title: t.nav.service, links: [[tvsHref(tvsPath(lang, 'service')), t.service.title], [waHref(waText[lang].service), t.service.book], [`tel:${site.roadsideTel}`, `${site.roadside}`]] }
+    ];
+const shops = showrooms.filter((r) => r.status === 'open' && r.brand === (trust ? 'trust' : 'tvs'));
+const sister = trust
+  ? { title: tc.tvsTitle, body: tc.tvsBody, href: tvsHref(home), cta: tc.nav.tvs }
+  : { title: u.teaserTitle, body: u.teaserBody, href: trustHref(tPath(lang, 'home')), cta: u.teaserAll };
+const pageOf = (r: (typeof showrooms)[number]) => (r.brand === 'trust' ? trustHref(tPath(lang, 'visit')) : tvsHref(branchPath(lang, r.id)));
 ---
 <footer class="night band-night band-top pt-12 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] text-mist md:pb-12">
   <div class="wrap">
     <div class="f-top">
       <div class="f-brand">
-        <div class="f-logo">
-          <img src={url('/brand/mark-on-dark.svg')} alt="" width="60" height="44" />
-          <span class="f-lockup"><Lockup tag={fc.brandTag} tagLang={lang === 'en' ? 'en' : lang} /></span>
-        </div>
-        <p class="f-kn" lang="kn">{fc.brandKn}</p>
+        <a href={trust ? trustHref(tPath(lang, 'home')) : tvsHref(home)} class="f-logo no-underline">
+          <img src={url('/brand/mark-on-dark.svg')} alt="" width="44" height="44" />
+          <span class="f-lockup"><Lockup trust={trust} tag={tag} tagLang={lang === 'en' ? 'en' : lang} /></span>
+        </a>
+        <p class="f-alt" data-fit>{alt.map((a, i) => <>{i > 0 && <span class="f-alt-sep" aria-hidden="true">·</span>}<span lang={a.l}>{a.name}</span></>)}</p>
       </div>
-      <nav class="f-lang lang-seg" aria-label={v.langLabel}>
-        {langs.map((l) => <a href={url(paths ? paths[l.code] : l.path)} lang={l.hreflang} hreflang={l.hreflang} aria-current={l.code === lang ? 'page' : undefined}>{l.label}</a>)}
-      </nav>
+      <div class="f-act">
+        <a href={telHref} class="btn btn-line btn-sm"><Icon name="phone" /><span class="num">{site.phoneDisplay}</span></a>
+        <a href={waHref(trust ? u.wa.stock : waText[lang].hello)} class="btn btn-primary btn-sm" target="_blank" rel="noopener"><Icon name="chat" />{t.whatsapp}</a>
+        <nav class="f-lang lang-seg" aria-label={v.langLabel}>
+          {langs.map((l) => <a href={url(paths ? paths[l.code] : l.path)} lang={l.hreflang} hreflang={l.hreflang} aria-current={l.code === lang ? 'page' : undefined}>{l.label}</a>)}
+        </nav>
+      </div>
     </div>
-    <ul class="f-branches" aria-label={shc.title}>
-      {showrooms.filter((r) => r.status === 'open').map((r) => (
-        <li class="f-branch">
-          <p class="f-branch-name">{r.area[lang]}</p>
-          <p class="f-branch-addr" lang="en">{`${r.street}, ${site.locality} ${site.postcode}`}</p>
-          <a href={r.tel} class="f-branch-call"><Icon name="phone" /><span class="num">{r.phoneDisplay}</span></a>
-        </li>
+    <div class="f-grid">
+      {cols.map((c) => (
+        <nav class="f-col" aria-label={c.title}>
+          <p class="f-col-t">{c.title}</p>
+          <ul>{c.links.map(([h, l]) => <li><a href={h}>{l}</a></li>)}</ul>
+        </nav>
       ))}
-    </ul>
+      <div class="f-col">
+        <p class="f-col-t">{trust ? tc.foot.visit : t.nav.visit}</p>
+        <ul class="f-shops">
+          {shops.map((r) => (
+            <li>
+              <a href={pageOf(r)} class="f-shop-name">{r.area[lang]}</a>
+              <span lang="en">{`${r.street}, ${site.locality} ${site.postcode}`}</span>
+              <a href={r.directionsUrl} class="f-dir" target="_blank" rel="noopener"><Icon name="pin" />{trust ? tc.foot.directions : t.directions}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <a href={sister.href} class="f-sister">
+        <span class="f-sister-t">{sister.title}</span>
+        <span class="f-sister-b">{sister.body}</span>
+        <span class="f-sister-cta">{sister.cta}<Icon name="arrow" /></span>
+      </a>
+    </div>
     <div class="f-legal">
       <p>{t.footer.trademark}</p>
       <p>{t.footer.preview}</p>

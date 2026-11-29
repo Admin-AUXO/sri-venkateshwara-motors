@@ -1,0 +1,15 @@
+---
+import Layout from '../../../../src/components/trust/Layout.astro';
+import Visit from '../../../../src/components/trust/Visit.astro';
+import type { Lang } from '../../../../src/data/i18n';
+import { trustCopy } from '../../../../src/data/trust';
+import { tPath } from '../../../../src/data/used';
+import { langPaths, pathsFor } from '../../langs';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const tc = trustCopy[lang];
+---
+<Layout lang={lang} title={tc.meta.visit.title} description={tc.meta.visit.description} paths={pathsFor('visit')} crumbs={[{ name: tc.nav.visit, path: tPath(lang, 'visit') }]}>
+  <Visit lang={lang} full />
+</Layout>

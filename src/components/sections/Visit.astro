@@ -7,7 +7,10 @@ import Ph from '../Ph.astro';
 import AreaMap from '../AreaMap.astro';
 import ShowroomRows from '../ShowroomRows.astro';
 import { copy, type Lang } from '../../data/i18n';
-import { waHref, showrooms, showroomCopy } from '../../data/site';
+import { waHref, showrooms, showroomCopy, site } from '../../data/site';
+import { usedCopy, tPath } from '../../data/used';
+import { trustHref } from '../../lib/sites';
+import '../../styles/sections/used.css';
 import { visitCopy, branchPath } from '../../data/copy-visit';
 import { url } from '../../lib/url';
 import { photo } from '../../lib/photos';
@@ -33,14 +36,15 @@ const soon = showrooms.filter((r) => r.status !== 'open');
     <div class="v-grid">
       {open.map((r) => (
         <article class="v-main">
-          <a href={url(branchPath(lang, r.id))} class="v-photo" tabindex="-1" aria-label={r.area[lang]}>
-            {storefront ? <Image src={storefront} alt="" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 34vw, 100vw" loading="lazy" quality={68} /> : <Ph class="ph-compact" />}
+          <a href={r.brand === 'trust' ? trustHref(tPath(lang, 'visit')) : url(branchPath(lang, r.id))} class="v-photo" tabindex="-1" aria-label={r.area[lang]}>
+            {r.brand === 'trust' ? <div class="u-ph"><img src={url('/brand/mark-on-dark.svg')} alt="" width="96" height="96" /><span>{usedCopy[lang].photoSoon}</span></div> : storefront ? <Image src={storefront} alt="" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 34vw, 100vw" loading="lazy" quality={68} /> : <Ph class="ph-compact" />}
           </a>
           <div class="v-info">
             <div class="v-top">
-              <h3 class="v-name"><a href={url(branchPath(lang, r.id))} aria-label={`${r.area[lang]}, ${v.details}`}>{r.area[lang]}<Icon name="arrow" /></a></h3>
+              <h3 class="v-name"><a href={r.brand === 'trust' ? trustHref(tPath(lang, 'visit')) : url(branchPath(lang, r.id))} aria-label={`${r.area[lang]}, ${v.details}`}>{r.area[lang]}<Icon name="arrow" /></a></h3>
               <p data-open class="v-status" hidden></p>
             </div>
+            <p class="v-kind">{r.brand === 'trust' ? usedCopy[lang].brand : `${site.names[lang]} · TVS`}</p>
             <ShowroomRows lang={lang} r={r} hoursText />
             <div class="v-actions" data-primary-cta>
               <a href={r.directionsUrl} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="pin" />{t.directions}</a>

@@ -17,12 +17,12 @@ const { lang, r, withName = false, hoursText = false } = Astro.props;
 const t = copy[lang];
 const x = extra[lang];
 const days = weekDays(lang);
-const full = `${site.names.en}, ${r.street}, ${site.locality}, ${site.region} ${site.postcode}`;
+const full = `${r.name}, ${r.street}, ${site.locality}, ${site.region} ${site.postcode}`;
 ---
 <ul class="v-rows">
   <li class="v-row">
     <span class="v-ico"><Icon name="pin" /></span>
-    <address class="v-address" lang="en">{withName && <><b>{site.names.en}</b><br /></>}{r.street}<br />{site.locality}, {site.region} {site.postcode}</address>
+    <address class="v-address" lang="en">{withName && <><b>{r.name}</b><br /></>}{r.landmark && <span lang={lang}>{r.landmark[lang]}<br /></span>}{r.street}<br />{site.locality}, {site.region} {site.postcode}</address>
     <button type="button" class="v-copy" data-copy={full} data-copied={x.copied}>{x.copy}</button>
   </li>
   <li class="v-row">

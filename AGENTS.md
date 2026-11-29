@@ -4,11 +4,12 @@ Rules and context for any coding agent working in this repo. Read this first, th
 
 ## What this is
 
-A spec website built by AUXO Data Labs for **Sri Venkateshwara Motors**, a TVS two-wheeler dealer with three showrooms near Bengaluru. Only the **Anekal** showroom has known details; the other two show "coming soon". It is a **design preview** until the dealer approves it and owns a domain.
+A spec website built by AUXO Data Labs for **Sri Venkateshwara Motors**, a TVS two-wheeler dealer in Anekal with two showrooms (TVS, and the Trust second-hand showroom). The **Anekal** TVS showroom has known details; the other two show "coming soon". It is a **design preview** until the dealer approves it and owns a domain.
 
 - English `/`, Kannada `/kn/`, Tamil `/ta/`. Showroom pages `/showrooms/<id>/` (and `/kn/…`, `/ta/…`), visiting card `/card/`, vCard `/contact.vcf`, branded 404.
 - Preview: https://admin-auxo.github.io/sri-venkateshwara-motors/ (every push to `main` deploys it). Noindex until `PUBLIC_INDEX=true`.
-- Planned domain: `svmotorsanekal.in` (not bought).
+- Domains: `tsvmotors.in` (primary) and `tsvmotors.com` (redirect), chosen 29 Nov 2026, not bought yet.
+- Two brands: **Sri Venkateshwara Motors** (TVS showroom, `/showrooms/anekal/`, lockup without TRUST) and **Trust Sri Venkateshwara Motors** (second-hand two-wheelers, its own site at tsvmotors.in built from `trust/pages/` with `npm run build:trust`, lockup with TRUST; see `docs/trust-site.md`). Set by `brand` on each showroom in `src/data/site.ts`; pass `trust` to `Header`, `Footer` and `Lockup` on Trust pages.
 
 ## Key facts (only these are confirmed enough to show)
 
@@ -49,6 +50,10 @@ node tools/logo.mjs              # regenerate public/brand/ after logo changes
 | `src/data/models.ts` | 21 models: price, mileage, uses, pitch, official tvsmotor.com page, image |
 | `src/data/tvs.ts`, `src/data/tvs/*.json` | Full TVS data per model: variants, prices, specs, colours (`docs/tvs-data.md`); colour images in `src/assets/tvs/colours/` |
 | `src/data/i18n.ts`, `copy-*.ts`, `wa.ts`, `extra.ts` | All copy in en/kn/ta; WhatsApp message templates |
+| `src/pages/{,kn/,ta/}showrooms/`, `after-you-choose/`, `service/`, `src/components/tvs/Layout.astro`, `sections/Hub.astro` | TVS pages for showrooms, buying steps and service; the home page shows a compact hub linking to them |
+| `src/components/RouteMap.astro` | Drawn route map of both showrooms (no iframe), used on both sites |
+| `src/data/used.ts` | Second-hand stock (sample until `stockIsSample` is false), budget bands, all used-page copy and WhatsApp texts in en/kn/ta |
+| `trust/pages/`, `src/components/trust/`, `src/data/trust.ts`, `src/lib/stock.ts`, `src/lib/sites.ts`, `src/scripts/used.ts`, `src/styles/sections/used.css` | Trust second-hand site: pages, components, copy, stock loader (Google Sheet CSV or sample), cross-site links, filters |
 | `src/data/customers.ts` | Customer delivery stories (empty until real ones arrive) |
 | `src/lib/` | `photos.ts` (named photo slots, see `docs/photos.md`), `images.ts` (TVS images and colour pipeline), `model-extras.ts` (specs and variants view-model), `format.ts` (`inr`, `weekDays`), `wa.ts` (`fillWa`, `waUrl`) |
 | `src/scripts/` | `app.ts` (entry), `choose/` (`state`, `finder`, `detail`, `calculators`, `anim`), `data.ts` (page data), `ui.ts` (steppers, tabs, rails, count-up, menu), `status.ts` (open now), `copy.ts`, `motion.ts` (reduced-motion flag), `track.ts` (analytics), `after.ts`, `visit.ts`, `hero.ts`, `customers.ts`, `rails.ts` |

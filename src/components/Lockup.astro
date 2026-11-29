@@ -3,9 +3,10 @@ interface Props {
   class?: string;
   tag?: string;
   tagLang?: string;
+  trust?: boolean;
 }
 
-const { class: cls, tag, tagLang } = Astro.props;
+const { class: cls, tag, tagLang, trust = false } = Astro.props;
 const parts = tag ? (tagLang === 'en' ? [...tag].map((c) => (c === ' ' ? ' ' : c)) : tag.split(' ')) : [];
 ---
-<span class:list={['lockup', cls]} lang="en"><span class="lk-name">Sri Venkateshwara</span><span class="lk-bar" aria-hidden="true">{[...'MOTORS'].map((c) => <span>{c}</span>)}</span><span class="sr-only"> Motors</span>{tag && <span class="lk-tag" lang={tagLang}>{parts.map((p) => <span>{p}</span>)}</span>}</span>
+<span class:list={['lockup', cls]} lang="en">{trust && <><span class="sr-only">Trust </span><span class="lk-trust" aria-hidden="true"></span></>}<span class="lk-name">Sri Venkateshwara</span><span class="lk-bar" aria-hidden="true">{[...'MOTORS'].map((c) => <span>{c}</span>)}</span><span class="sr-only"> Motors</span>{tag && <span class="lk-tag" lang={tagLang}>{parts.map((p) => <span>{p}</span>)}</span>}</span>

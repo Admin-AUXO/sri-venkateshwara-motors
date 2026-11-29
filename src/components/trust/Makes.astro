@@ -1,0 +1,35 @@
+---
+import Icon from '../Icon.astro';
+import type { Lang } from '../../data/i18n';
+import { tPath, type UsedBike } from '../../data/used';
+import { trustCopy } from '../../data/trust';
+import { url } from '../../lib/url';
+
+interface Props {
+  lang: Lang;
+  bikes: UsedBike[];
+}
+
+const { lang, bikes } = Astro.props;
+const tc = trustCopy[lang];
+const page = url(tPath(lang, 'bikes'));
+const makes = [...new Set(bikes.map((b) => b.make))]
+  .map((m) => ({ m, n: bikes.filter((b) => b.make === m).length }))
+  .sort((a, b) => b.n - a.n || a.m.localeCompare(b.m));
+---
+<section class="band-white py-[var(--space-section)]" aria-labelledby="makes-title">
+  <div class="wrap">
+    <h2 id="makes-title" class="display h-section mb-[var(--space-head)]">{tc.makesTitle}</h2>
+    <ul class="u-makes">
+      {makes.map((x) => (
+        <li>
+          <a href={`${page}?make=${encodeURIComponent(x.m)}`}>
+            <span class="u-makes-name" lang="en">{x.m}</span>
+            <span class="u-makes-n">{tc.bandCount.replace('{n}', String(x.n))}</span>
+            <Icon name="arrow" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+---
+import Layout from '../../../components/tvs/Layout.astro';
+import After from '../../../components/sections/After.astro';
+import { copy } from '../../../data/i18n';
+import { site } from '../../../data/site';
+import { tvsPath, pageMeta } from '../../../data/copy-visit';
+
+const lang = 'ta';
+const t = copy[lang];
+const paths = { en: tvsPath('en', 'after-you-choose'), kn: tvsPath('kn', 'after-you-choose'), ta: tvsPath('ta', 'after-you-choose') };
+---
+<Layout lang={lang} title={`${t.nav.after} | ${site.names[lang]}, Anekal`} description={pageMeta[lang]['after-you-choose']} paths={paths} crumb={t.nav.after}>
+  <h1 class="sr-only">{t.nav.after}</h1>
+  <After lang={lang} />
+</Layout>

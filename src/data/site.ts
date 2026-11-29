@@ -36,7 +36,12 @@ type L = Record<'en' | 'kn' | 'ta', string>;
 export interface Showroom {
   id: string;
   status: 'open' | 'coming-soon';
+  brand: 'tvs' | 'trust';
+  name: string;
   area: L;
+  landmark?: L;
+  geo?: { lat: number; lng: number };
+  mapsUrl?: string;
   street?: string;
   phoneDisplay?: string;
   tel?: string;
@@ -44,13 +49,25 @@ export interface Showroom {
 }
 
 export const showrooms: Showroom[] = [
-  { id: 'anekal', status: 'open', area: { en: 'Anekal', kn: 'ಆನೇಕಲ್', ta: 'ஆனேக்கல்' }, street: site.street, phoneDisplay: site.phoneDisplay, tel: telHref, directionsUrl: site.directionsUrl },
-  { id: 'showroom-2', status: 'coming-soon', area: { en: 'Second showroom', kn: 'ಎರಡನೇ ಶೋರೂಂ', ta: 'இரண்டாவது ஷோரூம்' } },
-  { id: 'showroom-3', status: 'coming-soon', area: { en: 'Third showroom', kn: 'ಮೂರನೇ ಶೋರೂಂ', ta: 'மூன்றாவது ஷோரூம்' } }
+  { id: 'anekal', status: 'open', brand: 'tvs', name: site.name, area: { en: 'Anekal', kn: 'ಆನೇಕಲ್', ta: 'ஆனேக்கல்' }, street: site.street, geo: site.geo, mapsUrl: site.mapsUrl, phoneDisplay: site.phoneDisplay, tel: telHref, directionsUrl: site.directionsUrl },
+  {
+    id: 'trust-anekal',
+    status: 'open',
+    brand: 'trust',
+    name: 'Trust Sri Venkateshwara Motors',
+    area: { en: 'Chandapura Road, Anekal', kn: 'ಚಂದಾಪುರ ರಸ್ತೆ, ಆನೇಕಲ್', ta: 'சந்தாபுரா ரோடு, ஆனேக்கல்' },
+    landmark: { en: 'Ground floor, below the Trama Club sign', kn: 'ನೆಲ ಮಹಡಿ, ಟ್ರಾಮಾ ಕ್ಲಬ್ ಬೋರ್ಡ್ ಕೆಳಗೆ', ta: 'தரைத்தளம், டிராமா கிளப் போர்டுக்குக் கீழே' },
+    street: '502/1, Chandapura–Anekal Road, Kavalahosahalli',
+    geo: { lat: 12.7211908, lng: 77.7027254 },
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=12.7211908%2C77.7027254',
+    phoneDisplay: site.phoneDisplay,
+    tel: telHref,
+    directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=12.7211908%2C77.7027254'
+  },
 ];
 
 export const showroomCopy: Record<'en' | 'kn' | 'ta', { title: string; body: string; soon: string; ask: string; askText: string; main: string }> = {
-  en: { title: 'Our showrooms', body: 'Three showrooms. Anekal is open for visits; two more are coming soon.', soon: 'Address coming soon', ask: 'Ask on WhatsApp', askText: "Hi, I'd like to know about your {area}.\n(web: showroom)", main: 'Main showroom' },
-  kn: { title: 'ನಮ್ಮ ಶೋರೂಂಗಳು', body: 'ಮೂರು ಶೋರೂಂಗಳು. ಆನೇಕಲ್‌ಗೆ ಬರಬಹುದು; ಇನ್ನೆರಡು ಶೀಘ್ರದಲ್ಲೇ.', soon: 'ವಿಳಾಸ ಶೀಘ್ರದಲ್ಲೇ', ask: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೇಳಿ', askText: 'ನಮಸ್ಕಾರ, ನಿಮ್ಮ {area} ಬಗ್ಗೆ ತಿಳಿಯಬೇಕು.\n(web: showroom · ಕನ್ನಡ)', main: 'ಮುಖ್ಯ ಶೋರೂಂ' },
-  ta: { title: 'எங்கள் ஷோரூம்கள்', body: 'மூன்று ஷோரூம்கள். ஆனேக்கல்லுக்கு வரலாம்; மற்ற இரண்டு விரைவில்.', soon: 'முகவரி விரைவில்', ask: 'வாட்ஸ்அப்பில் கேளுங்க', askText: 'வணக்கம், உங்கள் {area} பற்றி தெரிஞ்சுக்கணும்.\n(web: showroom · தமிழ்)', main: 'முதன்மை ஷோரூம்' }
+  en: { title: 'Two showrooms, 2 km apart', body: 'New TVS two-wheelers and service on Anekal–Hosur Road; second-hand bikes of every make at Trust Sri Venkateshwara Motors on Chandapura Road.', soon: 'Address coming soon', ask: 'Ask on WhatsApp', askText: "Hi, I'd like to know about your {area}.\n(web: showroom)", main: 'Main showroom' },
+  kn: { title: 'ಎರಡು ಶೋರೂಂಗಳು, 2 ಕಿಮೀ ಅಂತರ', body: 'ಆನೇಕಲ್–ಹೊಸೂರು ರಸ್ತೆಯಲ್ಲಿ ಹೊಸ TVS ಟೂ-ವೀಲರ್, ಸರ್ವಿಸ್; ಚಂದಾಪುರ ರಸ್ತೆಯ ಟ್ರಸ್ಟ್ ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್‌ನಲ್ಲಿ ಎಲ್ಲಾ ಕಂಪನಿಗಳ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್.', soon: 'ವಿಳಾಸ ಶೀಘ್ರದಲ್ಲೇ', ask: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೇಳಿ', askText: 'ನಮಸ್ಕಾರ, ನಿಮ್ಮ {area} ಬಗ್ಗೆ ತಿಳಿಯಬೇಕು.\n(web: showroom · ಕನ್ನಡ)', main: 'ಮುಖ್ಯ ಶೋರೂಂ' },
+  ta: { title: 'இரண்டு ஷோரூம்கள், 2 கிமீ இடைவெளி', body: 'ஆனேக்கல்–ஓசூர் ரோட்டில் புது TVS டூ-வீலர், சர்வீஸ்; சந்தாபுரா ரோட்டில் டிரஸ்ட் ஸ்ரீ வெங்கடேஸ்வரா மோட்டார்ஸில் எல்லா கம்பெனி செகண்ட் ஹேண்ட் பைக்.', soon: 'முகவரி விரைவில்', ask: 'வாட்ஸ்அப்பில் கேளுங்க', askText: 'வணக்கம், உங்கள் {area} பற்றி தெரிஞ்சுக்கணும்.\n(web: showroom · தமிழ்)', main: 'முதன்மை ஷோரூம்' }
 };

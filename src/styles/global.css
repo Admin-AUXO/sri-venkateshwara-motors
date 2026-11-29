@@ -860,6 +860,30 @@ h4 {
   text-transform: none;
 }
 
+.lk-trust {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-bottom: 0.22em;
+  font-size: 0.46em;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.lk-trust::before {
+  content: 'Trust';
+}
+
+.lk-trust::after {
+  content: '';
+  flex: 1;
+  height: 0.16em;
+  background: currentColor;
+}
+
 .lk-name {
   font-weight: 800;
   font-variation-settings: 'wdth' 112.5;
@@ -873,6 +897,8 @@ h4 {
 
 .lk-tag {
   display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
   align-items: center;
   justify-content: space-between;
   margin-top: 0.55em;
@@ -1035,7 +1061,8 @@ h4 {
 .lk-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 0.42em;
   margin-top: 0.22em;
   background: var(--color-accent);
   color: var(--color-white);

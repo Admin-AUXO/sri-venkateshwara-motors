@@ -25,7 +25,6 @@ export interface Copy {
   directions: string;
   bookRide: string;
   askPrice: string;
-  strip: { v: string; l: string }[];
   closing: string;
   uses: Record<Use, string>;
   finder: {
@@ -67,7 +66,7 @@ export interface Copy {
 export const copy: Record<Lang, Copy> = {
   en: {
     title: 'Sri Venkateshwara Motors | TVS Showroom & Service, Anekal',
-    description: 'Our Anekal showroom is on Anekal–Hosur Road, with two more showrooms coming soon. TVS Jupiter, Raider, Apache, iQube and more. Call 082173 06680.',
+    description: 'TVS showroom on Anekal–Hosur Road: compare Jupiter, Raider, Apache, iQube and more, check EMI and book a test ride or service. Call 082173 06680.',
     tagline: 'TVS two-wheelers, test rides and service. Main showroom on Anekal–Hosur Road.',
     nav: { finder: 'Choose your TVS', costs: 'Costs and EMI', after: 'After you choose', service: 'Service', visit: 'Showrooms', faq: 'Questions' },
     open: 'Open now',
@@ -79,12 +78,6 @@ export const copy: Record<Lang, Copy> = {
     directions: 'Directions',
     bookRide: 'Book a test ride',
     askPrice: 'Ask today’s price',
-    strip: [
-      { v: '90 lakh+*', l: 'Jupiters sold in India' },
-      { v: '70 km/l*', l: 'Sport mileage, owner-reported' },
-      { v: '5 years*', l: 'standard warranty' },
-      { v: '95%', l: 'maximum finance, subject to approval' }
-    ],
     closing: 'Talk to us',
     uses: { commute: 'Daily work trip', load: 'Load, farm and shop', college: 'College and weekends', family: 'Family and errands', delivery: 'Deliveries all day' },
     finder: {
@@ -157,7 +150,7 @@ export const copy: Record<Lang, Copy> = {
   },
   kn: {
     title: 'ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್ | ಆನೇಕಲ್ TVS ಶೋರೂಂ ಮತ್ತು ಸರ್ವಿಸ್',
-    description: 'ನಮ್ಮ ಆನೇಕಲ್ ಶೋರೂಂ ಆನೇಕಲ್–ಹೊಸೂರು ರಸ್ತೆಯಲ್ಲಿದೆ, ಇನ್ನೆರಡು ಶೋರೂಂಗಳು ಶೀಘ್ರದಲ್ಲೇ. TVS ಜುಪಿಟರ್, ರೈಡರ್, ಅಪಾಚೆ, iQube ಮತ್ತು ಇನ್ನಷ್ಟು. ಕರೆ: 082173 06680.',
+    description: 'ಆನೇಕಲ್–ಹೊಸೂರು ರಸ್ತೆಯ TVS ಶೋರೂಂ: ಜುಪಿಟರ್, ರೈಡರ್, ಅಪಾಚೆ, iQube ಹೋಲಿಸಿ, EMI ನೋಡಿ, ಟೆಸ್ಟ್ ರೈಡ್ ಅಥವಾ ಸರ್ವಿಸ್ ಬುಕ್ ಮಾಡಿ. ಕರೆ: 082173 06680.',
     tagline: 'TVS ಟೂ-ವೀಲರ್, ಟೆಸ್ಟ್ ರೈಡ್ ಮತ್ತು ಸರ್ವಿಸ್. ಮುಖ್ಯ ಶೋರೂಂ ಆನೇಕಲ್–ಹೊಸೂರು ರಸ್ತೆಯಲ್ಲಿ.',
     nav: { finder: 'ನಿಮ್ಮ TVS ಆರಿಸಿ', costs: 'ಖರ್ಚು, EMI', after: 'ಆಯ್ಕೆ ಮಾಡಿದ ನಂತರ', service: 'ಸರ್ವಿಸ್', visit: 'ಶೋರೂಂಗಳು', faq: 'ಪ್ರಶ್ನೆಗಳು' },
     open: 'ಈಗ ತೆರೆದಿದೆ',
@@ -169,12 +162,6 @@ export const copy: Record<Lang, Copy> = {
     directions: 'ದಾರಿ',
     bookRide: 'ಟೆಸ್ಟ್ ರೈಡ್ ಬುಕ್ ಮಾಡಿ',
     askPrice: 'ಇವತ್ತಿನ ಬೆಲೆ ಕೇಳಿ',
-    strip: [
-      { v: '90 ಲಕ್ಷ+*', l: 'ಭಾರತದಲ್ಲಿ ಮಾರಾಟವಾದ Jupiter' },
-      { v: '70 km/l*', l: 'Sport ಮೈಲೇಜ್, ಓನರ್ಸ್ ಹೇಳುವುದು' },
-      { v: '5 ವರ್ಷ*', l: 'ಸ್ಟ್ಯಾಂಡರ್ಡ್ ವಾರಂಟಿ' },
-      { v: '95%', l: 'ಗರಿಷ್ಠ ಫೈನಾನ್ಸ್, ಅಪ್ರೂವಲ್ ಸಿಕ್ಕಿದರೆ' }
-    ],
     closing: 'ನಮ್ಮ ಜೊತೆ ಮಾತಾಡಿ',
     uses: { commute: 'ದಿನದ ಕೆಲಸಕ್ಕೆ', load: 'ಹೊಲ, ಅಂಗಡಿ, ಸಾಮಾನು', college: 'ಕಾಲೇಜು, ವೀಕೆಂಡ್', family: 'ಕುಟುಂಬ, ಸಣ್ಣಪುಟ್ಟ ಕೆಲಸಗಳ ಓಡಾಟ', delivery: 'ದಿನವಿಡೀ ಡೆಲಿವರಿ' },
     finder: {
@@ -247,7 +234,7 @@ export const copy: Record<Lang, Copy> = {
   },
   ta: {
     title: 'ஸ்ரீ வெங்கடேஸ்வரா மோட்டார்ஸ் | ஆனேக்கல் TVS ஷோரூம் & சர்வீஸ்',
-    description: 'எங்க ஆனேக்கல் ஷோரூம் ஆனேக்கல்–ஓசூர் சாலையில் இருக்கு, இன்னும் ரெண்டு ஷோரூம்கள் விரைவில். TVS ஜூபிடர், ரைடர், அப்பாச்சி, iQube இன்னும் பல. போன்: 082173 06680.',
+    description: 'ஆனேக்கல்–ஓசூர் ரோடு TVS ஷோரூம்: ஜூபிடர், ரைடர், அப்பாச்சி, iQube ஒப்பிடுங்க, EMI பாருங்க, டெஸ்ட் ரைடு, சர்வீஸ் புக் பண்ணுங்க. போன்: 082173 06680.',
     tagline: 'TVS டூ-வீலர், டெஸ்ட் ரைடு மற்றும் சர்வீஸ். முதன்மை ஷோரூம் ஆனேக்கல்–ஓசூர் சாலையில்.',
     nav: { finder: 'உங்க TVS-ஐ தேர்ந்தெடுங்க', costs: 'செலவு, EMI', after: 'தேர்ந்தெடுத்த பின்', service: 'சர்வீஸ்', visit: 'ஷோரூம்கள்', faq: 'கேள்விகள்' },
     open: 'இப்போ ஓபன்',
@@ -259,12 +246,6 @@ export const copy: Record<Lang, Copy> = {
     directions: 'வழி காட்டுங்க',
     bookRide: 'டெஸ்ட் ரைடு புக் பண்ணுங்க',
     askPrice: 'இன்னைக்கு விலை கேளுங்க',
-    strip: [
-      { v: '90 லட்சம்+*', l: 'இந்தியாவில் விற்ற Jupiter' },
-      { v: '70 km/l*', l: 'Sport மைலேஜ், ஓனர்கள் சொல்வது' },
-      { v: '5 வருஷம்*', l: 'ஸ்டாண்டர்ட் வாரண்டி' },
-      { v: '95%', l: 'அதிகபட்ச ஃபைனான்ஸ், அப்ரூவல் கிடைச்சா' }
-    ],
     closing: 'எங்ககிட்ட பேசுங்க',
     uses: { commute: 'தினசரி வேலைக்கு', load: 'வயல், கடை, லோடு', college: 'காலேஜ், வீக்எண்ட்', family: 'குடும்பம், சின்னச் சின்ன வேலை', delivery: 'நாள் முழுக்க டெலிவரி' },
     finder: {

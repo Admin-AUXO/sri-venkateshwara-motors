@@ -1,0 +1,28 @@
+---
+import Icon from '../Icon.astro';
+import type { Lang } from '../../data/i18n';
+import { site, waHref, telHref } from '../../data/site';
+import { usedCopy } from '../../data/used';
+import { url } from '../../lib/url';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const u = usedCopy[lang];
+---
+<section class="band-night u-hero" aria-labelledby="u-title">
+  <div class="wrap u-hero-grid">
+    <div class="u-hero-copy">
+      <h1 id="u-title" class="display u-h1">{u.heroTitle}</h1>
+      <p class="lede">{u.heroLede}</p>
+      <div class="u-actions">
+        <a href={waHref(u.wa.stock)} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="chat" />{u.askStock}</a>
+        <a href={telHref} class="btn btn-line"><Icon name="phone" /><span class="num">{site.phoneDisplay}</span></a>
+      </div>
+      <p data-open class="v-status u-status" hidden></p>
+    </div>
+    <img class="u-hero-mark" src={url('/brand/mark-on-dark.svg')} alt="" width="320" height="320" />
+  </div>
+</section>

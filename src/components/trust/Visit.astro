@@ -1,0 +1,43 @@
+---
+import Icon from '../Icon.astro';
+import ShowroomRows from '../ShowroomRows.astro';
+import AreaMap from '../AreaMap.astro';
+import RouteMap from '../RouteMap.astro';
+import { copy, type Lang } from '../../data/i18n';
+import { waHref, showrooms } from '../../data/site';
+import { usedCopy } from '../../data/used';
+import { trustCopy } from '../../data/trust';
+
+interface Props {
+  lang: Lang;
+  full?: boolean;
+}
+
+const { lang, full = false } = Astro.props;
+const t = copy[lang];
+const u = usedCopy[lang];
+const tc = trustCopy[lang];
+const r = showrooms.find((s) => s.brand === 'trust')!;
+const H = full ? 'h1' : 'h2';
+---
+<section id="visit" class="band-paper py-[var(--space-section)]" aria-labelledby="u-visit-title">
+  <div class="wrap">
+    <div class="u-head">
+      <H id="u-visit-title" class="display h-section">{u.visitTitle}</H>
+      <p class="lede">{u.mapBody}</p>
+    </div>
+    <div class="u-vcard">
+      <RouteMap lang={lang} focus="trust" href={r.mapsUrl!} />
+      <div class="u-vinfo">
+        <p data-open class="v-status" hidden></p>
+        <ul class="u-chips2">{tc.chips.map((c) => <li>{c}</li>)}</ul>
+        <ShowroomRows lang={lang} r={r} withName />
+        <div class="v-actions">
+          <a href={r.directionsUrl} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="pin" />{t.directions}</a>
+          <a href={waHref(u.wa.stock)} class="btn btn-line" target="_blank" rel="noopener"><Icon name="chat" />{t.whatsapp}</a>
+        </div>
+      </div>
+    </div>
+    {full && <div class="mt-[var(--space-head)]"><AreaMap lang={lang} r={r} map={false} /></div>}
+  </div>
+</section>

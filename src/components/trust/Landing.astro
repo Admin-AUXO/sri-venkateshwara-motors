@@ -1,0 +1,114 @@
+---
+import Icon from '../Icon.astro';
+import Layout from './Layout.astro';
+import BikeCard from './BikeCard.astro';
+import { langs, type Lang } from '../../data/i18n';
+import { waHref } from '../../data/site';
+import { tPath, type TrustPage, type UsedBike } from '../../data/used';
+import { trustCopy } from '../../data/trust';
+import type { StockFilter } from '../../data/landing';
+import { getStock } from '../../lib/stock';
+import { url } from '../../lib/url';
+
+type Point = { t: string; d: string };
+type Copy = {
+  meta: { title: string; description: string };
+  heroTitle: string;
+  heroLede: string;
+  cta: string;
+  ctaSecondary: string;
+  wa: string;
+  blocks: { key: string; title: string; lede: string; points: Point[] }[];
+  stockTitle: string;
+  stockLede: string;
+  stockScooters?: string;
+  stockMore: string;
+  closingTitle: string;
+  closingBody: string;
+  closingCta: string;
+};
+
+interface Props {
+  lang: Lang;
+  page: TrustPage;
+  c: Copy;
+  filter: StockFilter;
+  tail?: StockFilter;
+  icons: string[];
+}
+
+const { lang, page, c, filter, tail, icons } = Astro.props;
+const { bikes } = await getStock();
+const pick = (f: StockFilter) =>
+  bikes
+    .filter((b) => f.kinds.includes(b.kind) && b.price <= f.maxPrice && (!f.maxOwners || b.owner <= f.maxOwners))
+    .sort((a, b) => (f.sort === 'km' ? a.km - b.km : f.sort === 'low' ? a.price - b.price : 0))
+    .slice(0, f.limit);
+const main: UsedBike[] = pick(filter);
+const extra: UsedBike[] = tail ? pick(tail) : [];
+const paths = Object.fromEntries(langs.map((l) => [l.code, tPath(l.code, page)])) as Record<Lang, string>;
+const bikesUrl = url(tPath(lang, 'bikes'));
+---
+<Layout lang={lang} title={c.meta.title} description={c.meta.description} paths={paths} crumbs={[{ name: trustCopy[lang].nav[page as 'first' | 'work'], path: paths[lang] }]}>
+  <section class="band-night u-hero" aria-labelledby="lp-title">
+    <div class="wrap u-hero-grid">
+      <div class="u-hero-copy">
+        <h1 id="lp-title" class="display u-h1">{c.heroTitle}</h1>
+        <p class="lede">{c.heroLede}</p>
+        <div class="u-actions">
+          <a href={waHref(c.wa)} class="btn btn-primary" target="_blank" rel="noopener" data-ev={`Landing ${page}`}><Icon name="chat" />{c.cta}</a>
+          <a href={`${bikesUrl}?budget=${filter.maxPrice <= 30000 ? 'u30' : 'b30'}`} class="btn btn-line">{c.ctaSecondary}<Icon name="arrow" /></a>
+        </div>
+      </div>
+      <ol class="lp-index">
+        {c.blocks.map((b, i) => <li><a href={`#${b.key}`}><span class="num">{String(i + 1).padStart(2, '0')}</span>{b.title}<Icon name="arrow" /></a></li>)}
+      </ol>
+    </div>
+  </section>
+  {c.blocks.map((b, i) => (
+    <section id={b.key} class:list={[i % 2 ? 'band-paper' : 'band-white', 'py-[var(--space-section)]']} aria-labelledby={`${b.key}-title`}>
+      <div class="wrap lp-block">
+        <div class="lp-block-head">
+          <span class="lp-block-ic" aria-hidden="true"><Icon name={icons[i] as 'check'} /></span>
+          <h2 id={`${b.key}-title`} class="display">{b.title}</h2>
+          <p class="lede">{b.lede}</p>
+        </div>
+        <ul class="lp-points">
+          {b.points.map((p) => (
+            <li>
+              <h3>{p.t}</h3>
+              <p>{p.d}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+  {main.length > 0 && (
+    <section class="band-stone py-[var(--space-section)]" aria-labelledby="lp-stock">
+      <div class="wrap">
+        <div class="u-head">
+          <h2 id="lp-stock" class="display h-section">{c.stockTitle}</h2>
+          <p class="lede">{c.stockLede}</p>
+        </div>
+        <ul class="u-list">{main.map((b) => <BikeCard lang={lang} b={b} />)}</ul>
+        {extra.length > 0 && c.stockScooters && (
+          <>
+            <h3 class="lp-tail">{c.stockScooters}</h3>
+            <ul class="u-list">{extra.map((b) => <BikeCard lang={lang} b={b} level="h3" />)}</ul>
+          </>
+        )}
+        <a href={bikesUrl} class="link-arrow mt-6">{c.stockMore}<Icon name="arrow" /></a>
+      </div>
+    </section>
+  )}
+  <section class="band-night py-[var(--space-section)]" aria-labelledby="lp-close">
+    <div class="wrap lp-close">
+      <div>
+        <h2 id="lp-close" class="display h-section">{c.closingTitle}</h2>
+        <p class="lede">{c.closingBody}</p>
+      </div>
+      <a href={waHref(c.wa)} class="btn btn-primary" target="_blank" rel="noopener" data-ev={`Landing ${page}`}><Icon name="chat" />{c.closingCta}</a>
+    </div>
+  </section>
+</Layout>

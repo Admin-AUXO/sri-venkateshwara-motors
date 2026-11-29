@@ -1,0 +1,31 @@
+---
+import Icon from '../Icon.astro';
+import type { Lang } from '../../data/i18n';
+import { trustCopy } from '../../data/trust';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tc = trustCopy[lang];
+const icons = ['chat', 'key', 'doc', 'check'] as const;
+---
+<section id="how" class="band-night py-[var(--space-section)]" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="u-head">
+      <h2 id="how-title" class="display h-section">{tc.howTitle}</h2>
+      <p class="lede">{tc.howLede}</p>
+    </div>
+    <ol class="u-how">
+      {tc.how.map((s, i) => (
+        <li>
+          <span class="u-how-top"><span class="u-how-n num">{i + 1}</span><span class="u-how-ic" aria-hidden="true"><Icon name={icons[i]} /></span></span>
+          <h3>{s.t}</h3>
+          <p>{s.d}</p>
+          <span class="u-how-who">{s.who}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

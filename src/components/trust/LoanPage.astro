@@ -1,0 +1,94 @@
+---
+import Icon from '../Icon.astro';
+import Layout from './Layout.astro';
+import Faq from './Faq.astro';
+import { langs, type Lang } from '../../data/i18n';
+import { waHref } from '../../data/site';
+import { tPath } from '../../data/used';
+import { loanPageCopy } from '../../data/landing';
+import { url } from '../../lib/url';
+import { trustCopy } from '../../data/trust';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = loanPageCopy[lang];
+const paths = Object.fromEntries(langs.map((l) => [l.code, tPath(l.code, 'loan')])) as Record<Lang, string>;
+const lookIcons = ['user', 'card', 'plate', 'doc'] as const;
+const faq = { '@type': 'FAQPage', mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const whoIcons = ['card', 'key', 'pin', 'user'] as const;
+---
+<Layout lang={lang} title={c.meta.title} description={c.meta.description} paths={paths} ld={[faq]} crumbs={[{ name: trustCopy[lang].nav.loan, path: paths[lang] }]}>
+  <section class="band-night u-hero" aria-labelledby="loan-title">
+    <div class="wrap u-hero-grid">
+      <div class="u-hero-copy">
+        <h1 id="loan-title" class="display u-h1">{c.heroTitle}</h1>
+        <p class="lede">{c.heroLede}</p>
+        <div class="u-actions">
+          <a href={waHref(c.wa)} class="btn btn-primary" target="_blank" rel="noopener" data-ev="Used Loan"><Icon name="chat" />{c.cta}</a>
+          <a href={url(tPath(lang, 'bikes'))} class="btn btn-line">{c.steps[0].t}<Icon name="arrow" /></a>
+        </div>
+      </div>
+      <aside class="lp-note">
+        <p class="lp-note-t">{c.noteTitle}</p>
+        <p>{c.note}</p>
+      </aside>
+    </div>
+  </section>
+  <section class="band-white py-[var(--space-section)]" aria-labelledby="looks-title">
+    <div class="wrap">
+      <h2 id="looks-title" class="display h-section mb-[var(--space-head)]">{c.looksTitle}</h2>
+      <ul class="lp-looks">
+        {c.looks.map((p, i) => <li><span class="lp-block-ic" aria-hidden="true"><Icon name={lookIcons[i]} /></span><h3>{p.t}</h3><p>{p.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+  <section class="band-paper py-[var(--space-section)]" aria-labelledby="docs-title">
+    <div class="wrap">
+      <div class="u-head">
+        <h2 id="docs-title" class="display h-section">{c.docsTitle}</h2>
+        <p class="lede">{c.docsLede}</p>
+      </div>
+      <ul class="lp-docs">
+        {c.docs.map((d, i) => (
+          <li>
+            <p class="lp-docs-who"><Icon name={whoIcons[i]} />{d.who}</p>
+            <ul>{d.list.map((x) => <li><span class="u-tick" aria-hidden="true"><Icon name="check" /></span>{x}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+      <p class="lp-docs-bike"><Icon name="plate" />{c.docsBike}</p>
+    </div>
+  </section>
+  <section class="band-night py-[var(--space-section)]" aria-labelledby="down-title">
+    <div class="wrap lp-down">
+      <div>
+        <h2 id="down-title" class="display h-section">{c.downTitle}</h2>
+        <div class="lp-split" aria-hidden="true"><span class="lp-split-you">20%</span><span class="lp-split-lender">80%</span></div>
+      </div>
+      <ul class="lp-down-list">
+        {c.down.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+  <section class="band-white py-[var(--space-section)]" aria-labelledby="lsteps-title">
+    <div class="wrap">
+      <h2 id="lsteps-title" class="display h-section mb-[var(--space-head)]">{c.stepsTitle}</h2>
+      <ol class="u-rail is-light">
+        {c.steps.map((s, i) => <li><span class="u-rail-n num" aria-hidden="true">{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+  <Faq lang={lang} items={c.faq} title={c.faqTitle} />
+  <section class="band-night py-[var(--space-section)]" aria-labelledby="lp-close">
+    <div class="wrap lp-close">
+      <div>
+        <h2 id="lp-close" class="display h-section">{c.closingTitle}</h2>
+        <p class="lede">{c.closingBody}</p>
+      </div>
+      <a href={waHref(c.wa)} class="btn btn-primary" target="_blank" rel="noopener" data-ev="Used Loan"><Icon name="chat" />{c.closingCta}</a>
+    </div>
+  </section>
+</Layout>

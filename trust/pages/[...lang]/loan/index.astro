@@ -1,0 +1,9 @@
+---
+import LoanPage from '../../../../src/components/trust/LoanPage.astro';
+import type { Lang } from '../../../../src/data/i18n';
+import { langPaths } from '../../langs';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+---
+<LoanPage lang={lang} />

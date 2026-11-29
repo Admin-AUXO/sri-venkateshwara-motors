@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import BikeCard from './BikeCard.astro';
+import Silhouette from './Silhouette.astro';
+import Layout from './Layout.astro';
+import { langs, type Lang } from '../../data/i18n';
+import { site, waHref, telHref } from '../../data/site';
+import { usedCopy, bandOf, bikePath, tPath, type UsedBike } from '../../data/used';
+import { trustCopy } from '../../data/trust';
+import { photosOf } from '../../lib/stock';
+import { fillWa } from '../../lib/wa';
+import { inr } from '../../lib/format';
+import { abs, url } from '../../lib/url';
+
+interface Props {
+  lang: Lang;
+  b: UsedBike;
+  bikes: UsedBike[];
+}
+
+const { lang, b, bikes } = Astro.props;
+const u = usedCopy[lang];
+const tc = trustCopy[lang];
+const name = `${b.make} ${b.model}`;
+const km = b.km.toLocaleString('en-IN');
+const price = inr(b.price);
+const fill = (s: string) => fillWa(s, { bike: name, year: String(b.year), km, price, owner: u.owner(b.owner), reg: u.reg[b.reg] });
+const paths = Object.fromEntries(langs.map((l) => [l.code, bikePath(l.code, b)])) as Record<Lang, string>;
+const photos = photosOf(b.id);
+const added = new Intl.DateTimeFormat(langs.find((l) => l.code === lang)!.hreflang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${b.added}T00:00:00Z`));
+const similar = bikes.filter((x) => x.id !== b.id && bandOf(x.price) === bandOf(b.price)).slice(0, 3);
+const page = abs(paths[lang]);
+const facts: [string, string, boolean][] = [
+  [tc.facts.year, String(b.year), true],
+  [tc.facts.km, `${km} ${u.km}`, true],
+  [tc.facts.owner, u.owner(b.owner), false],
+  [tc.facts.reg, u.reg[b.reg], false],
+  [tc.facts.kind, u.kinds[b.kind], false],
+  [tc.facts.added, added, false]
+];
+const ld = [
+  {
+    '@type': 'Vehicle',
+    name: `${name} ${b.year}`,
+    brand: { '@type': 'Brand', name: b.make },
+    model: b.model,
+    vehicleModelDate: String(b.year),
+    mileageFromOdometer: { '@type': 'QuantitativeValue', value: b.km, unitCode: 'KMT' },
+    numberOfPreviousOwners: b.owner,
+    itemCondition: 'https://schema.org/UsedCondition',
+    url: page,
+    ...(photos[0] ? { image: new URL(photos[0].src, Astro.site).href } : {}),
+    offers: { '@type': 'Offer', price: b.price, priceCurrency: 'INR', availability: b.status === 'available' ? 'https://schema.org/InStock' : 'https://schema.org/LimitedAvailability', itemCondition: 'https://schema.org/UsedCondition', seller: { '@id': abs('/#dealer') } }
+  }
+];
+---
+<Layout lang={lang} title={fill(tc.bikeTitle)} description={fill(tc.bikeDesc)} paths={paths} ld={ld} crumbs={[{ name: tc.nav.bikes, path: tPath(lang, 'bikes') }, { name: `${name} ${b.year}`, path: paths[lang] }]} image={photos[0] ? new URL(photos[0].src, Astro.site).href : undefined}>
+  <section class="band-white py-[var(--space-section)]" aria-labelledby="bike-title">
+    <div class="wrap">
+      <a href={url(tPath(lang, 'bikes'))} class="link-arrow mb-6">{tc.back}</a>
+      <div class="b-detail">
+        <div class="b-gallery">
+          {photos.length ? (
+            <>
+              <Image class="b-main" src={photos[0]} alt={`${name} ${b.year}`} widths={[480, 800, 1200]} sizes="(min-width: 64rem) 55vw, 100vw" loading="eager" quality={70} />
+              {photos.length > 1 && <ul class="b-thumbs">{photos.slice(1).map((p, i) => <li><Image src={p} alt={`${name}, ${i + 2}`} widths={[240, 400]} sizes="12rem" loading="lazy" quality={60} /></li>)}</ul>}
+            </>
+          ) : (
+            <div class="u-thumb"><Silhouette kind={b.kind} /><span class:list={['u-plate', b.reg === 'TN' && 'is-tn']} lang="en"><b>{b.reg}</b><span class="num">{b.year}</span></span><span class="u-ph-note">{tc.photos}</span></div>
+          )}
+        </div>
+        <div class="b-info">
+          <p class="u-make" lang="en">{b.make}</p>
+          <h1 id="bike-title" class="display b-title" lang="en">{b.model}</h1>
+          <p class:list={['b-status', `is-${b.status}`]}>{tc.status[b.status]}</p>
+          <p class="b-price num">{price}</p>
+          <dl class="b-facts">
+            {facts.map(([k, v, n]) => <div><dt>{k}</dt><dd class:list={[n && 'num']}>{v}</dd></div>)}
+          </dl>
+          <div class="b-actions">
+            <a href={waHref(fillWa(u.wa.bike, { bike: `${name} [${b.id.toUpperCase()}]`, year: String(b.year), km, price }))} class="btn btn-primary" target="_blank" rel="noopener" data-ev="Used Bike Ask"><Icon name="chat" />{u.available}</a>
+            <a href={telHref} class="btn btn-line"><Icon name="phone" /><span class="num">{site.phoneDisplay}</span></a>
+            <a href={`https://wa.me/?text=${encodeURIComponent(fillWa(tc.shareText, { bike: name, url: page }))}`} class="link-arrow" target="_blank" rel="noopener" data-share data-ev="Used Bike Share">{tc.share}<Icon name="arrow" /></a>
+          </div>
+          {b.reg === 'TN' && <p class="b-tn">{tc.tnNote}</p>}
+        </div>
+      </div>
+      <div class="b-papers">
+        <h2 class="display">{tc.papersTitle}</h2>
+        <ul class="u-send">
+          {tc.papersList.map((p) => <li><span class="u-tick" aria-hidden="true"><Icon name="check" /></span>{p}</li>)}
+        </ul>
+        <a href={url(tPath(lang, 'papers'))} class="link-arrow">{tc.checksMore}<Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+  {similar.length > 0 && (
+    <section class="band-paper py-[var(--space-section)]" aria-labelledby="similar-title">
+      <div class="wrap">
+        <h2 id="similar-title" class="display h-section mb-[var(--space-head)]">{tc.similar}</h2>
+        <ul class="u-list">{similar.map((x) => <BikeCard lang={lang} b={x} />)}</ul>
+      </div>
+    </section>
+  )}
+</Layout>

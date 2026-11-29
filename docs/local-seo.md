@@ -14,14 +14,14 @@ Google ranks local results on relevance, distance and prominence (reviews, links
 ## Before going live
 
 1. Settle one name, address and phone (NAP). Directories disagree today: Weaver Colony vs Chowda Reddy Circle, 082173 06680 vs 94482 04933. Use the same text everywhere.
-2. Buy the domain (svmotorsanekal.in), set `SITE_URL` and `PUBLIC_INDEX=true`, then add the site to Google Search Console (domain property) and submit the sitemap. Import into Bing Webmaster Tools.
+2. Buy the domain (tsvmotors.in), set `SITE_URL` and `PUBLIC_INDEX=true`, then add the site to Google Search Console (domain property) and submit the sitemap. Import into Bing Webmaster Tools.
 
 ## Google Business Profile (the dealer)
 
 1. Claim and verify the Anekal profile.
 2. **Name:** exactly as on the signboard. No extra keywords, and no repeated name in Kannada or Tamil (put those in the description).
 3. **Primary category:** Motorcycle dealer (the single biggest ranking factor). Secondary: Motor scooter dealer; add Motorcycle repair shop only if the workshop is real.
-4. **Website link:** `https://svmotorsanekal.in/showrooms/anekal/?utm_source=google&utm_medium=organic&utm_campaign=gbp-anekal` (not tvsmotor.com).
+4. **Website link:** `https://tsvmotors.in/showrooms/anekal/?utm_source=google&utm_medium=organic&utm_campaign=gbp-anekal` (not tvsmotor.com).
 5. **Hours:** set them, plus holiday hours before every festival. "Open now" is a ranking factor.
 6. **Products:** add the top models with photos and prices.
 7. **Photos:** the dealer's own, weekly: storefront, floor, service bay, deliveries (see `photos.md`).

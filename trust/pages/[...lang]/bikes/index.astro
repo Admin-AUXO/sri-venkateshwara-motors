@@ -1,0 +1,28 @@
+---
+import Layout from '../../../../src/components/trust/Layout.astro';
+import StockGrid from '../../../../src/components/trust/StockGrid.astro';
+import type { Lang } from '../../../../src/data/i18n';
+import { usedCopy, tPath, bikePath } from '../../../../src/data/used';
+import { abs } from '../../../../src/lib/url';
+import { trustCopy } from '../../../../src/data/trust';
+import { getStock } from '../../../../src/lib/stock';
+import { langPaths, pathsFor } from '../../langs';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const u = usedCopy[lang];
+const tc = trustCopy[lang];
+const { bikes, sample } = await getStock();
+const list = { '@type': 'ItemList', name: tc.nav.bikes, numberOfItems: bikes.length, itemListElement: bikes.map((b, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(bikePath(lang, b)), name: `${b.make} ${b.model} ${b.year}` })) };
+---
+<Layout lang={lang} title={tc.meta.bikes.title} description={tc.meta.bikes.description} paths={pathsFor('bikes')} ld={[list]} crumbs={[{ name: tc.nav.bikes, path: tPath(lang, 'bikes') }]}>
+  <section id="stock" class="band-paper py-[var(--space-section)]" aria-labelledby="stock-title">
+    <div class="wrap">
+      <div class="u-head">
+        <h1 id="stock-title" class="display h-section">{u.stockTitle}</h1>
+        <p class="lede">{u.stockLede}</p>
+      </div>
+      <StockGrid lang={lang} bikes={bikes} sample={sample} filters />
+    </div>
+  </section>
+</Layout>

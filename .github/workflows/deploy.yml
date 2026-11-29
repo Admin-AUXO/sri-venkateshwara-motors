@@ -17,21 +17,35 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://admin-auxo.github.io
+      BASE_PATH: /sri-venkateshwara-motors
+      TRUST_SITE_URL: https://admin-auxo.github.io
+      TRUST_BASE_PATH: /sri-venkateshwara-motors/tsv
+      PUBLIC_TVS_URL: https://admin-auxo.github.io/sri-venkateshwara-motors
+      PUBLIC_TRUST_URL: https://admin-auxo.github.io/sri-venkateshwara-motors/tsv
+      PUBLIC_ANALYTICS_DOMAIN: ${{ vars.PUBLIC_ANALYTICS_DOMAIN }}
+      STOCK_CSV_URL: ${{ vars.STOCK_CSV_URL }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/cache@v4
-        with:
-          path: .cache/astro
-          key: astro-${{ hashFiles('src/assets/**', 'package-lock.json') }}
-          restore-keys: astro-
-      - uses: withastro/action@v3
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-          package-manager: npm
+          cache: npm
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: astro-${{ hashFiles('src/assets/**', 'package-lock.json') }}
+          restore-keys: astro-
+      - run: npm ci
         env:
-          SITE_URL: https://admin-auxo.github.io
-          BASE_PATH: /sri-venkateshwara-motors
-          PUBLIC_ANALYTICS_DOMAIN: ${{ vars.PUBLIC_ANALYTICS_DOMAIN }}
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - run: npm run build
+      - run: npm run build:trust
+      - run: cp -r dist-trust dist/tsv
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
   deploy:
     needs: build

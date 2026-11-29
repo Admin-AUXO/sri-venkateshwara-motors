@@ -3,14 +3,16 @@ export const heroCopy: Record<'en' | 'kn' | 'ta', {
   showrooms: string;
   lineup: string;
   footnote: string;
+  facts: { models: string; from: string; days: string; showrooms: string };
   factsLabel: string;
   you: { jupiter: string; mileage: string; warranty: string; finance: string };
 }> = {
   en: {
     title: ['Your next ', ', from Anekal'],
-    showrooms: '3 showrooms',
+    showrooms: '2 showrooms',
     lineup: 'Featured TVS models',
-    footnote: '*TVS Motor Company figures as reported by Autocar Professional (FY2026); warranty per tvsmotor.com.',
+    footnote: '*Indicative starting ex-showroom price in Bengaluru, checked 27 Nov 2026. Ask us for the on-road price.',
+    facts: { models: 'TVS models to compare here', from: 'starting ex-showroom*', days: 'days a week open', showrooms: 'showrooms in Anekal: new TVS and second-hand' },
     factsLabel: 'Key facts',
     you: {
       jupiter: 'Ask us for a Jupiter test ride.',
@@ -21,9 +23,10 @@ export const heroCopy: Record<'en' | 'kn' | 'ta', {
   },
   kn: {
     title: ['ನಿಮ್ಮ ಮುಂದಿನ ', ', ಆನೇಕಲ್‌ನಿಂದ'],
-    showrooms: '3 ಶೋರೂಂಗಳು',
+    showrooms: '2 ಶೋರೂಂಗಳು',
     lineup: 'ಆಯ್ದ TVS ಮಾಡೆಲ್‌ಗಳು',
-    footnote: '*TVS Motor Company ಅಂಕಿಅಂಶಗಳು, Autocar Professional ವರದಿ ಪ್ರಕಾರ (FY2026); ವಾರಂಟಿ tvsmotor.com ಪ್ರಕಾರ.',
+    footnote: '*ಬೆಂಗಳೂರಿನ ಆರಂಭಿಕ ಎಕ್ಸ್-ಶೋರೂಂ ಬೆಲೆ, 27 ನವೆಂಬರ್ 2026ರಂದು ನೋಡಿದ್ದು. ಆನ್-ರೋಡ್ ಬೆಲೆಗೆ ನಮ್ಮನ್ನು ಕೇಳಿ.',
+    facts: { models: 'ಇಲ್ಲಿ ಹೋಲಿಸಬಹುದಾದ TVS ಮಾಡೆಲ್‌ಗಳು', from: 'ಆರಂಭಿಕ ಎಕ್ಸ್-ಶೋರೂಂ ಬೆಲೆ*', days: 'ವಾರದ ಎಲ್ಲಾ ದಿನ ತೆರೆದಿರುತ್ತದೆ', showrooms: 'ಆನೇಕಲ್‌ನಲ್ಲಿ ಶೋರೂಂಗಳು: ಹೊಸ TVS, ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್' },
     factsLabel: 'ಮುಖ್ಯ ಅಂಕಿಅಂಶಗಳು',
     you: {
       jupiter: 'Jupiter ಟೆಸ್ಟ್ ರೈಡ್‌ಗೆ ನಮ್ಮನ್ನು ಕೇಳಿ.',
@@ -34,9 +37,10 @@ export const heroCopy: Record<'en' | 'kn' | 'ta', {
   },
   ta: {
     title: ['உங்க அடுத்த ', ', ஆனேக்கல்லில்'],
-    showrooms: '3 ஷோரூம்கள்',
+    showrooms: '2 ஷோரூம்கள்',
     lineup: 'தேர்ந்தெடுத்த TVS மாடல்கள்',
-    footnote: '*TVS Motor Company கணக்குகள், Autocar Professional அறிக்கைப்படி (FY2026); வாரண்டி tvsmotor.com படி.',
+    footnote: '*பெங்களூரு தொடக்க எக்ஸ்-ஷோரூம் விலை, 27 நவம்பர் 2026 அன்று பார்த்தது. ஆன்-ரோடு விலைக்கு எங்களைக் கேளுங்க.',
+    facts: { models: 'இங்கே ஒப்பிடக்கூடிய TVS மாடல்கள்', from: 'தொடக்க எக்ஸ்-ஷோரூம் விலை*', days: 'வாரம் முழுக்க திறந்திருக்கும்', showrooms: 'ஆனேக்கலில் ஷோரூம்கள்: புது TVS, செகண்ட் ஹேண்ட்' },
     factsLabel: 'முக்கிய கணக்குகள்',
     you: {
       jupiter: 'Jupiter டெஸ்ட் ரைடுக்கு எங்களிடம் கேளுங்க.',

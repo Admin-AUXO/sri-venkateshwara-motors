@@ -1,0 +1,44 @@
+---
+import Icon from '../Icon.astro';
+import type { Lang } from '../../data/i18n';
+import { waHref } from '../../data/site';
+import { usedCopy } from '../../data/used';
+import { trustCopy } from '../../data/trust';
+import { homeFaq6 } from '../../data/landing';
+
+interface Props {
+  lang: Lang;
+  items?: { q: string; a: string }[];
+  title?: string;
+}
+
+const { lang, items = homeFaq6[lang], title = usedCopy[lang].faqTitle } = Astro.props;
+const u = usedCopy[lang];
+const tc = trustCopy[lang];
+---
+<section id="faq" class="band-stone py-[var(--space-section)]" aria-labelledby="u-faq-title">
+  <div class="wrap u-faq">
+    <div class="u-faq-side">
+      <h2 id="u-faq-title" class="display h-section">{title}</h2>
+      <div class="u-faq-ask">
+        <p class="u-faq-ask-t">{tc.faqAskT}</p>
+        <p>{tc.faqAskB}</p>
+        <a href={waHref(u.wa.stock)} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="chat" />{u.askStock}</a>
+      </div>
+    </div>
+    <ol class="faq-list u-faq-list">
+      {items.map((f, i) => (
+        <li>
+          <details class="faq group" name="faq" open={i === 0}>
+            <summary>
+              <span class="faq-n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="faq-q">{f.q}</span>
+              <span class="faq-x" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a"><p>{f.a}</p></div>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

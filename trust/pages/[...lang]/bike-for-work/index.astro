@@ -1,0 +1,10 @@
+---
+import Landing from '../../../../src/components/trust/Landing.astro';
+import type { Lang } from '../../../../src/data/i18n';
+import { workBikeCopy, workBikeFilter, workBikeScooterTail } from '../../../../src/data/landing';
+import { langPaths } from '../../langs';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+---
+<Landing lang={lang} page="work" c={workBikeCopy[lang]} filter={workBikeFilter} tail={workBikeScooterTail} icons={['gauge', 'user', 'plate', 'wrench']} />

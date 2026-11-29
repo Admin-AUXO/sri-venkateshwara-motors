@@ -1,0 +1,51 @@
+---
+import Layout from '../../../src/components/trust/Layout.astro';
+import Hero from '../../../src/components/trust/Hero.astro';
+import Budget from '../../../src/components/trust/Budget.astro';
+import StockGrid from '../../../src/components/trust/StockGrid.astro';
+import Makes from '../../../src/components/trust/Makes.astro';
+import HowBuy from '../../../src/components/trust/HowBuy.astro';
+import Checks from '../../../src/components/trust/Checks.astro';
+import Sell from '../../../src/components/trust/Sell.astro';
+import Faq from '../../../src/components/trust/Faq.astro';
+import Visit from '../../../src/components/trust/Visit.astro';
+import Icon from '../../../src/components/Icon.astro';
+import type { Lang } from '../../../src/data/i18n';
+import { usedCopy, tPath } from '../../../src/data/used';
+import { trustCopy } from '../../../src/data/trust';
+import { homeFaq6 } from '../../../src/data/landing';
+import { getStock } from '../../../src/lib/stock';
+import { url } from '../../../src/lib/url';
+import { langPaths, pathsFor } from '../langs';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const u = usedCopy[lang];
+const tc = trustCopy[lang];
+const { bikes, sample } = await getStock();
+const faq = { '@type': 'FAQPage', mainEntity: homeFaq6[lang].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const guides = (['first', 'work', 'loan'] as const).map((k) => [url(tPath(lang, k)), tc.nav[k]] as const);
+---
+<Layout lang={lang} title={tc.meta.home.title} description={tc.meta.home.description} paths={pathsFor('home')} ld={[faq]}>
+  <Hero lang={lang} />
+  <Budget lang={lang} bikes={bikes} />
+  <section id="stock" class="band-paper py-[var(--space-section)]" aria-labelledby="stock-title">
+    <div class="wrap">
+      <div class="u-head">
+        <h2 id="stock-title" class="display h-section">{tc.latest}</h2>
+        <p class="lede">{u.stockLede}</p>
+      </div>
+      <StockGrid lang={lang} bikes={bikes.slice(0, 6)} sample={sample} want={false} />
+      <div class="u-actions mt-6">
+        <a href={url(tPath(lang, 'bikes'))} class="btn btn-primary">{tc.seeAll.replace('{n}', String(bikes.length))}<Icon name="arrow" /></a>
+        {guides.map(([h, l]) => <a href={h} class="link-arrow">{l}<Icon name="arrow" /></a>)}
+      </div>
+    </div>
+  </section>
+  <Makes lang={lang} bikes={bikes} />
+  <HowBuy lang={lang} />
+  <Checks lang={lang} count={4} />
+  <Sell lang={lang} />
+  <Faq lang={lang} />
+  <Visit lang={lang} />
+</Layout>

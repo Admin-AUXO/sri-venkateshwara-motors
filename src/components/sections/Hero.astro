@@ -6,6 +6,7 @@ import { heroCopy } from '../../data/copy-hero';
 import { waHref } from '../../data/site';
 import { waText } from '../../data/wa';
 import { url } from '../../lib/url';
+import { tvsPath } from '../../data/copy-visit';
 import { models } from '../../data/models';
 import '../../styles/sections/hero.css';
 
@@ -31,12 +32,12 @@ const lineup = ['jupiter-110', 'raider-125', 'apache-rtr-160', 'iqube', 'xl100']
       </div>
       <div class="hero-chips">
         <span data-open class="hero-chip" hidden></span>
-        <a href="#visit" class="hero-chip hero-chip-link"><Icon name="pin" />{h.showrooms}<Icon name="arrow" /></a>
+        <a href={url(tvsPath(lang, 'showrooms'))} class="hero-chip hero-chip-link"><Icon name="pin" />{h.showrooms}<Icon name="arrow" /></a>
       </div>
     </div>
     <div class="hero-art" data-hero-art>
       <div class="hero-slides">
-        <img class="hero-mark" src={url('/brand/mark-on-dark.svg')} alt="" width="60" height="44" />
+        <img class="hero-mark" src={url('/brand/mark-on-dark.svg')} alt="" width="44" height="44" />
         <span class="hero-ring" aria-hidden="true"></span>
         {lineup.map((m, i) => (
           <figure class:list={['hero-slide', i === 0 && 'is-on']} data-hero-slide>

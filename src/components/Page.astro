@@ -7,6 +7,7 @@ import { copy, langs, type Lang } from '../data/i18n';
 import { models, economyOf, engineOf } from '../data/models';
 import { site, showrooms } from '../data/site';
 import { abs, url, noindex } from '../lib/url';
+import { trustSite } from '../lib/sites';
 import { waText, ctaText } from '../data/wa';
 import { extra } from '../data/extra';
 import { modelExtras } from '../lib/model-extras';
@@ -17,11 +18,10 @@ const storefront = photo('storefront-day');
 import Header from './sections/Header.astro';
 import Hero from './sections/Hero.astro';
 import Facts from './sections/Facts.astro';
-import Visit from './sections/Visit.astro';
 import Choose from './sections/Choose.astro';
 import Customers from './sections/Customers.astro';
-import After from './sections/After.astro';
-import Service from './sections/Service.astro';
+import UsedTeaser from './sections/UsedTeaser.astro';
+import Hub from './sections/Hub.astro';
 import Faq from './sections/Faq.astro';
 import Footer from './sections/Footer.astro';
 import ActionBar from './sections/ActionBar.astro';
@@ -83,13 +83,13 @@ const ld = {
       '@type': 'Organization',
       '@id': abs('/#org'),
       name: site.name,
-      alternateName: [site.names.kn, site.names.ta, 'Sri Venkateshwara TVS'],
+      alternateName: [site.names.kn, site.names.ta, 'Sri Venkateshwara TVS', 'Trust Sri Venkateshwara Motors', 'TSV Motors'],
       url: abs('/'),
       logo: abs('/brand/badge.svg'),
       image: new URL(ogSrc, Astro.site).href,
       telephone: site.phoneE164,
       sameAs: [site.mapsUrl],
-      subOrganization: showrooms.filter((r) => r.status === 'open').map((r) => ({ '@id': abs(`/showrooms/${r.id}/#dealer`) }))
+      subOrganization: showrooms.filter((r) => r.status === 'open').map((r) => ({ '@id': r.brand === 'trust' ? `${trustSite}/#dealer` : abs(`/showrooms/${r.id}/#dealer`) }))
     },
     { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: site.name, inLanguage: ['en-IN', 'kn-IN', 'ta-IN'], publisher: { '@id': abs('/#org') } },
     { '@type': 'WebPage', '@id': canonical, url: canonical, name: t.title, description: t.description, inLanguage: here.hreflang, about: { '@id': abs('/#org') }, isPartOf: { '@id': abs('/#website') } },
@@ -133,11 +133,10 @@ const ld = {
     <main id="main" tabindex="-1">
       <Hero lang={lang} />
       <Facts lang={lang} />
-      <Visit lang={lang} />
       <Choose lang={lang} />
+      <UsedTeaser lang={lang} />
       <Customers lang={lang} />
-      <After lang={lang} />
-      <Service lang={lang} />
+      <Hub lang={lang} />
       <Faq lang={lang} />
     </main>
 

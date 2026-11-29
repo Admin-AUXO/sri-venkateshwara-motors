@@ -1,0 +1,175 @@
+.f-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.f-act .f-lang.lang-seg {
+  margin-left: 0.4rem;
+}
+
+.f-grid {
+  display: grid;
+  gap: 2rem 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line-night);
+}
+
+@media (min-width: 40rem) {
+  .f-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .f-grid {
+    grid-template-columns: 1fr 1fr 1.25fr 1.35fr;
+  }
+}
+
+.f-col-t {
+  margin-bottom: 0.75rem;
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+.f-col ul {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.f-col a {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  color: var(--color-mist);
+  text-decoration: none;
+  transition: color var(--dur-state) var(--ease);
+}
+
+@media (hover: hover) {
+  .f-col a:hover {
+    color: var(--color-white);
+    text-decoration: underline;
+  }
+}
+
+.f-shops {
+  gap: 1rem !important;
+}
+
+.f-shops li {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.95rem;
+}
+
+.f-col .f-shop-name {
+  min-height: 0;
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+.f-col .f-dir {
+  gap: 0.4rem;
+  justify-self: start;
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.f-sister {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line-night);
+  border-radius: 4px;
+  background: var(--color-night-2);
+  text-decoration: none;
+  transition: border-color var(--dur-state) var(--ease);
+}
+
+.f-sister-t {
+  color: var(--color-white);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.f-sister-b {
+  font-size: 0.95rem;
+}
+
+.f-sister-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .f-sister:hover {
+    border-color: var(--color-white);
+  }
+}
+
+.f-brand {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.f-brand .f-logo {
+  width: fit-content;
+}
+
+.f-alt {
+  display: block;
+  width: 100%;
+  contain: inline-size;
+  margin-top: 0.75rem;
+  overflow: hidden;
+  color: var(--color-mist);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.f-alt-sep {
+  margin-inline: 0.5em;
+}
+
+.f-alt :lang(kn) {
+  font-family: 'Anek Kannada Variable', var(--font-sans);
+}
+
+.f-alt :lang(ta) {
+  font-family: 'Anek Tamil Variable', var(--font-sans);
+}
+
+.f-col .f-shop-name {
+  min-height: 2rem;
+}
+
+@media (min-width: 64rem) {
+  .f-brand .f-logo {
+    font-size: 1.75rem;
+  }
+
+  .f-brand .f-lockup {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .f-alt [lang] {
+    display: block;
+  }
+
+  .f-alt-sep {
+    display: none;
+  }
+}

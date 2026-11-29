@@ -1,0 +1,15 @@
+---
+import Layout from '../../../components/tvs/Layout.astro';
+import Visit from '../../../components/sections/Visit.astro';
+import { copy } from '../../../data/i18n';
+import { site } from '../../../data/site';
+import { tvsPath, pageMeta } from '../../../data/copy-visit';
+
+const lang = 'ta';
+const t = copy[lang];
+const paths = { en: tvsPath('en', 'showrooms'), kn: tvsPath('kn', 'showrooms'), ta: tvsPath('ta', 'showrooms') };
+---
+<Layout lang={lang} title={`${t.nav.visit} | ${site.names[lang]}, Anekal`} description={pageMeta[lang]['showrooms']} paths={paths} crumb={t.nav.visit}>
+  <h1 class="sr-only">{t.nav.visit}</h1>
+  <Visit lang={lang} />
+</Layout>

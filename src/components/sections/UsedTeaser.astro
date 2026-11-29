@@ -1,0 +1,14 @@
+---
+import Budget from '../trust/Budget.astro';
+import { type Lang } from '../../data/i18n';
+import { getStock } from '../../lib/stock';
+import '../../styles/sections/used.css';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { bikes } = await getStock();
+---
+<Budget lang={lang} bikes={bikes} intro />

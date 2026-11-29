@@ -1,0 +1,62 @@
+---
+import Icon from '../Icon.astro';
+import type { Lang } from '../../data/i18n';
+import { usedCopy, bandOf, tPath, type Band, type UsedBike } from '../../data/used';
+import { trustCopy } from '../../data/trust';
+import { inr } from '../../lib/format';
+import { trustHref } from '../../lib/sites';
+import { waHref } from '../../data/site';
+
+interface Props {
+  lang: Lang;
+  bikes: UsedBike[];
+  intro?: boolean;
+}
+
+const { lang, bikes, intro = false } = Astro.props;
+const T = intro ? 'h3' : 'h2';
+const u = usedCopy[lang];
+const tc = trustCopy[lang];
+const page = trustHref(tPath(lang, 'bikes'));
+const makes = new Set(bikes.map((b) => b.make)).size;
+const cheapest = Math.min(...bikes.map((b) => b.price));
+const bands = (['u30', 'b30', 'o60'] as Band[]).map((band) => {
+  const inBand = bikes.filter((b) => bandOf(b.price) === band);
+  const kinds = (['bike', 'scooter', 'moped'] as const).map((k) => [k, inBand.filter((b) => b.kind === k).length] as const).filter(([, n]) => n > 0);
+  return { band, n: inBand.length, kinds };
+});
+---
+<section id={intro ? 'second-hand' : undefined} class:list={['band-stone u-snap', intro && 'py-[var(--space-section)]']} aria-labelledby={intro ? 'used-teaser-title' : 'budget-title'}>
+  <div class="wrap">
+    {intro && (
+      <div class="u-head">
+        <h2 id="used-teaser-title" class="display h-section">{u.teaserTitle}</h2>
+        <p class="lede">{u.teaserBody}</p>
+      </div>
+    )}
+    <ul class="u-snap-stats">
+      <li><span class="num">{bikes.length}</span><span>{tc.inStock}</span></li>
+      <li><span class="num">{inr(cheapest)}</span><span>{tc.from}</span></li>
+      <li><span class="num">{makes}</span><span>{tc.makesLine}</span></li>
+    </ul>
+    <T id="budget-title" class="u-snap-t">{tc.byBudget}</T>
+    <ul class="u-bands">
+      {bands.map((b) => (
+        <li>
+          <a href={`${page}?budget=${b.band}`}>
+            <span class="u-band-name">{u.bands[b.band]}</span>
+            <span class="u-band-n num">{tc.bandCount.replace('{n}', String(b.n))}</span>
+            <span class="u-band-kinds">{b.kinds.map(([k, n]) => `${u.kinds[k]} ${n}`).join(' · ')}</span>
+            <Icon name="arrow" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    {intro && (
+      <div class="u-actions mt-6">
+        <a href={page} class="btn btn-primary">{u.teaserAll}<Icon name="arrow" /></a>
+        <a href={trustHref(tPath(lang, 'sell'))} class="link-arrow">{u.teaserSell}<Icon name="arrow" /></a>
+      </div>
+    )}
+  </div>
+</section>

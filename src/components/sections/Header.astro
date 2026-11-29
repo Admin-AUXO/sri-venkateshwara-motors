@@ -4,27 +4,38 @@ import Lockup from '../Lockup.astro';
 import { copy, langs, type Lang } from '../../data/i18n';
 import { site, telHref } from '../../data/site';
 import { url } from '../../lib/url';
+import { usedCopy, tPath } from '../../data/used';
+import { trustCopy } from '../../data/trust';
+import { trustHref, tvsHref } from '../../lib/sites';
+import { tvsPath } from '../../data/copy-visit';
 
 interface Props {
   lang: Lang;
+  paths?: Record<Lang, string>;
+  trust?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, paths, trust = false } = Astro.props;
 const t = copy[lang];
 const here = langs.find((l) => l.code === lang)!;
 const labels = {"en":["Menu","Language"],"kn":["ಮೆನು","ಭಾಷೆ"],"ta":["மெனு","மொழி"]}[lang as 'en' | 'kn' | 'ta'];
 const shortLang: Record<string, string> = { en: 'EN', kn: 'ಕ', ta: 'த' };
-const nav = (['visit', 'finder', 'costs', 'after', 'service', 'faq'] as const).map((k) => [url(here.path) + '#' + k, t.nav[k]]);
+const tc = trustCopy[lang];
+const home = trust ? trustHref(tPath(lang, 'home')) : tvsHref(here.path);
+const nav = trust
+  ? [...(['bikes', 'first', 'work', 'sell', 'loan', 'papers', 'visit'] as const).map((k) => [trustHref(tPath(lang, k)), tc.nav[k]]), [tvsHref(here.path), tc.nav.tvs]]
+  : (['visit', 'finder', 'costs', 'after', 'service', 'faq'] as const).map((k) => [k === 'visit' ? tvsHref(tvsPath(lang, 'showrooms')) : k === 'after' ? tvsHref(tvsPath(lang, 'after-you-choose')) : k === 'service' ? tvsHref(tvsPath(lang, 'service')) : tvsHref(here.path) + '#' + k, t.nav[k]]);
+if (!trust) nav.splice(1, 0, [trustHref(tPath(lang, 'home')), usedCopy[lang].nav]);
 ---
 <header class="night sticky top-0 z-40 border-b border-white/10">
   <div class="wrap flex h-[var(--header-h)] items-center gap-2 min-[420px]:gap-4 lg:gap-6">
-    <a href={url(here.path)} class="mr-auto flex min-h-11 min-w-0 items-center gap-1.5 no-underline sm:gap-3">
-      <img src={url('/brand/mark-on-dark.svg')} alt="" width="41" height="30" class="h-[1.55rem] w-auto flex-none max-[419px]:hidden sm:h-[1.97rem]" />
-      <Lockup class="header-lockup" />
+    <a href={home} class="mr-auto flex min-h-11 min-w-0 items-center gap-1.5 no-underline sm:gap-3">
+      <img src={url('/brand/mark-on-dark.svg')} alt="" width="30" height="30" class="h-[1.55rem] w-auto flex-none max-[419px]:hidden sm:h-[1.97rem]" />
+      <Lockup class="header-lockup" trust={trust} />
     </a>
     <nav class="lang-seg" aria-label={labels[1]}>
       {langs.map((l) => (
-        <a href={url(l.path)} lang={l.hreflang} hreflang={l.hreflang} title={l.label} aria-current={l.code === lang ? 'page' : undefined}><span class="lang-short min-[420px]:hidden" aria-hidden="true">{shortLang[l.code]}</span><span class="max-[419px]:sr-only">{l.label}</span></a>
+        <a href={url(paths ? paths[l.code] : l.path)} lang={l.hreflang} hreflang={l.hreflang} title={l.label} aria-current={l.code === lang ? 'page' : undefined}><span class="lang-short min-[420px]:hidden" aria-hidden="true">{shortLang[l.code]}</span><span class="max-[419px]:sr-only">{l.label}</span></a>
       ))}
     </nav>
     <a href={telHref} class="btn btn-primary btn-sm hidden whitespace-nowrap md:inline-flex"><Icon name="phone" />{site.phoneDisplay}</a>

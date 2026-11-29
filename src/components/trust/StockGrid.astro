@@ -1,0 +1,55 @@
+---
+import Icon from '../Icon.astro';
+import BikeCard from './BikeCard.astro';
+import type { Lang } from '../../data/i18n';
+import { waHref } from '../../data/site';
+import { usedCopy, type Band, type Kind, type UsedBike } from '../../data/used';
+import { trustCopy } from '../../data/trust';
+
+interface Props {
+  lang: Lang;
+  bikes: UsedBike[];
+  sample: boolean;
+  filters?: boolean;
+  want?: boolean;
+}
+
+const { lang, bikes, sample, filters = false, want = true } = Astro.props;
+const u = usedCopy[lang];
+const tc = trustCopy[lang];
+const bands: (Band | 'all')[] = ['all', 'u30', 'b30', 'o60'];
+const kinds: (Kind | 'all')[] = ['all', 'bike', 'scooter', 'moped'];
+const makes = [...new Set(bikes.map((b) => b.make))].sort();
+---
+{filters && (
+  <form class="u-filters" data-used-filters hidden>
+    <fieldset>
+      <legend class="label">{u.budgetLabel}</legend>
+      <div class="u-chips">{bands.map((b) => <label class="u-chip"><input type="radio" name="budget" value={b} checked={b === 'all'} /><span>{u.bands[b]}</span></label>)}</div>
+    </fieldset>
+    <fieldset>
+      <legend class="label">{u.kindLabel}</legend>
+      <div class="u-chips">{kinds.map((k) => <label class="u-chip"><input type="radio" name="type" value={k} checked={k === 'all'} /><span>{u.kinds[k]}</span></label>)}</div>
+    </fieldset>
+    <div class="u-selects">
+      <label class="u-select"><span class="label">{tc.make}</span><select name="make"><option value="all">{tc.allMakes}</option>{makes.map((m) => <option value={m} lang="en">{m}</option>)}</select></label>
+      <label class="u-select"><span class="label">{tc.regLabel}</span><select name="plate"><option value="all">{tc.anyReg}</option><option value="KA">{u.reg.KA}</option><option value="TN">{u.reg.TN}</option></select></label>
+      <label class="u-select"><span class="label">{tc.sort}</span><select name="sort">{Object.entries(tc.sorts).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
+    </div>
+    <p class="u-count" data-used-count data-template={tc.count} aria-live="polite">{tc.count.replace('{n}', String(bikes.length))}</p>
+  </form>
+)}
+<ul class="u-list" data-used-list>
+  {bikes.map((b) => <BikeCard lang={lang} b={b} level={filters ? 'h2' : 'h3'} />)}
+</ul>
+<p class="u-empty" data-used-empty hidden>{u.empty}</p>
+{sample && <p class="u-sample">{u.sample}</p>}
+{want && (
+<div class="u-want">
+  <div>
+    <h3 class="u-want-t">{u.wantTitle}</h3>
+    <p>{u.wantBody}</p>
+  </div>
+  <a href={waHref(u.wa.want)} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="chat" />{u.wantCta}</a>
+</div>
+)}

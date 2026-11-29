@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'http://localhost:4321',
+  site: process.env.SITE_URL ?? 'https://tsvmotors.in',
   base: process.env.BASE_PATH ?? '/',
   trailingSlash: 'always',
   cacheDir: './.cache/astro',

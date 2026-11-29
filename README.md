@@ -1,6 +1,6 @@
 # Sri Venkateshwara Motors: website
 
-The website for Sri Venkateshwara Motors, a TVS two-wheeler dealer with three showrooms near Bengaluru (Anekal live, two coming soon), in English, Kannada and Tamil. Built by AUXO Data Labs as a design preview for the dealer; nothing here is approved by the dealer or by TVS Motor Company yet.
+The website for Sri Venkateshwara Motors, a TVS two-wheeler dealer with two showrooms in Anekal: the TVS showroom and Trust Sri Venkateshwara Motors for second-hand two-wheelers (its own site, `trust/`), in English, Kannada and Tamil. Built by AUXO Data Labs as a design preview for the dealer; nothing here is approved by the dealer or by TVS Motor Company yet.
 
 Preview: https://admin-auxo.github.io/sri-venkateshwara-motors/ (every push to `main` redeploys it, noindex).
 
@@ -10,6 +10,7 @@ Preview: https://admin-auxo.github.io/sri-venkateshwara-motors/ (every push to `
 npm install
 npm run dev
 npm run build
+npm run build:trust   # the Trust second-hand site, see docs/trust-site.md
 ```
 
 | Variable | Use |
@@ -38,9 +39,10 @@ npm run build
 | WhatsApp messages | `src/data/wa.ts` |
 | Customer stories | `src/data/customers.ts` + photos in `src/assets/customers/` |
 | Site photos | drop named files in `src/assets/photos/` (`docs/photos.md`) |
-| Logo | `tools/logo.mjs`, then `node tools/logo.mjs` |
+| Second-hand stock and copy | `src/data/used.ts` |
+| Logo | `tools/marks.mjs`, then `node tools/logo.mjs` and `node tools/og.mjs` (options sheet: `node tools/logo-options.mjs`) |
 | Hero models | ids in `src/components/sections/Hero.astro` and `tools/hero.mjs`, then `node tools/hero.mjs` (trims and centres the images into `src/assets/hero/`) |
-| Link preview image | `node tools/og.mjs` (writes `public/brand/og.png`; used until a storefront photo exists) |
+| Link preview images | `node tools/og.mjs` (writes `public/brand/og.png` and `og-trust.png` with Playwright; used until storefront photos exist) |
 
 ## Docs
 

@@ -1,0 +1,65 @@
+---
+import Icon from '../Icon.astro';
+import { copy, type Lang } from '../../data/i18n';
+import { site, waHref, showrooms } from '../../data/site';
+import { waText } from '../../data/wa';
+import { serviceCopy } from '../../data/copy-after';
+import { hubCopy, tvsPath, branchPath } from '../../data/copy-visit';
+import { usedCopy, tPath } from '../../data/used';
+import { trustHref } from '../../lib/sites';
+import { url } from '../../lib/url';
+import '../../styles/sections/hub.css';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const h = hubCopy[lang];
+const sc = serviceCopy[lang];
+const open = showrooms.filter((r) => r.status === 'open');
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const pageOf = (r: (typeof showrooms)[number]) => (r.brand === 'trust' ? trustHref(tPath(lang, 'visit')) : url(branchPath(lang, r.id)));
+---
+<section id="visit" class="band-night py-[var(--space-section)]" aria-labelledby="hub-title">
+  <div class="wrap">
+    <h2 id="hub-title" class="display h-section hub-title">{h.title}</h2>
+    <div class="hub">
+      <article class="hub-card hub-shops">
+        <h3>{t.nav.visit}</h3>
+        <ul>
+          {open.map((r) => (
+            <li>
+              <a href={pageOf(r)} class="hub-shop">
+                <span class="hub-shop-name">{r.area[lang]}<Icon name="arrow" /></span>
+                <span class="hub-shop-kind">{r.brand === 'trust' ? cap(usedCopy[lang].brand.split(' · ')[1]) : h.tvsKind}</span>
+                <span class="hub-shop-addr" lang="en">{r.street}</span>
+              </a>
+              <a href={r.directionsUrl} class="hub-dir" target="_blank" rel="noopener" aria-label={`${t.directions}: ${r.area[lang]}`}><Icon name="pin" /></a>
+            </li>
+          ))}
+        </ul>
+        <p data-open class="v-status hub-status" hidden></p>
+        <a href={url(tvsPath(lang, 'showrooms'))} class="link-arrow">{h.shops}<Icon name="arrow" /></a>
+      </article>
+      <article class="hub-card">
+        <h3>{t.after.title}</h3>
+        <p class="hub-lede">{t.after.intro}</p>
+        <ol class="hub-steps">
+          {t.after.steps.slice(0, 4).map((s, i) => <li><span class="num" aria-hidden="true">{i + 1}</span>{s.title}</li>)}
+        </ol>
+        <a href={url(tvsPath(lang, 'after-you-choose'))} class="link-arrow">{h.after}<Icon name="arrow" /></a>
+      </article>
+      <article class="hub-card">
+        <h3>{t.service.title}</h3>
+        <p class="hub-lede">{t.service.body}</p>
+        <a href={`tel:${site.roadsideTel}`} class="hub-help"><Icon name="phone" /><span><small>{sc.helpline}</small><b class="num">{site.roadside}</b></span></a>
+        <div class="hub-actions">
+          <a href={waHref(waText[lang].service)} class="btn btn-primary btn-sm" target="_blank" rel="noopener"><Icon name="wrench" />{t.service.book}</a>
+          <a href={url(tvsPath(lang, 'service'))} class="link-arrow">{h.service}<Icon name="arrow" /></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

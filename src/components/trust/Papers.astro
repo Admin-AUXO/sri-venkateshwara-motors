@@ -1,0 +1,30 @@
+---
+import type { Lang } from '../../data/i18n';
+import { usedCopy } from '../../data/used';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const u = usedCopy[lang];
+---
+<section id="papers" class="band-night py-[var(--space-section)]" aria-labelledby="papers-title">
+  <div class="wrap">
+    <div class="u-head">
+      <h2 id="papers-title" class="display h-section">{u.papersTitle}</h2>
+      <p class="lede">{u.papersLede}</p>
+    </div>
+    <ol class="u-papers">
+      {u.papers.map((p) => (
+        <li>
+          <p class="u-when">{p.t}</p>
+          <p class="u-who">{p.who}</p>
+          <p class="u-what">{p.d}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="u-note">{u.papersNote}</p>
+    <p class="u-border">{u.borderNote}</p>
+  </div>
+</section>

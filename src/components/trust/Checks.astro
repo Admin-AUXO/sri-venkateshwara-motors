@@ -1,0 +1,46 @@
+---
+import Icon from '../Icon.astro';
+import type { Lang } from '../../data/i18n';
+import { usedCopy, tPath } from '../../data/used';
+import { trustCopy } from '../../data/trust';
+import { url } from '../../lib/url';
+
+interface Props {
+  lang: Lang;
+  count?: number;
+}
+
+const { lang, count = 6 } = Astro.props;
+const u = usedCopy[lang];
+const tc = trustCopy[lang];
+const icons = ['plate', 'card', 'lock', 'ticket', 'gauge', 'wrench'] as const;
+const items = u.checks.map((c, i) => ({ ...c, icon: icons[i], where: tc.where[i] })).slice(0, count);
+---
+<section id="checks" class="band-white py-[var(--space-section)]" aria-labelledby="checks-title">
+  <div class="wrap">
+    <div class="u-head">
+      <h2 id="checks-title" class="display h-section">{u.checksTitle}</h2>
+      <p class="lede">{u.checksLede}</p>
+    </div>
+    <div class="u-sheet">
+      <div class="u-sheet-bar">
+        <Icon name="doc" />
+        <span>{tc.sheet}</span>
+        <span class="u-sheet-boxes" aria-hidden="true">{u.checks.map(() => <i></i>)}</span>
+      </div>
+      <ol class="u-sheet-list">
+        {items.map((c, i) => (
+          <li>
+            <span class="u-sheet-ic" aria-hidden="true"><Icon name={c.icon} /></span>
+            <div class="u-sheet-tx">
+              <h3><span class="num">{i + 1}.</span> {c.t}</h3>
+              <p>{c.d}</p>
+              <span class="u-where"><Icon name="pin" />{c.where}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+      {count < 6 && <a href={url(tPath(lang, 'papers'))} class="u-sheet-more">{tc.sheetMore}<Icon name="arrow" /></a>}
+    </div>
+  </div>
+</section>

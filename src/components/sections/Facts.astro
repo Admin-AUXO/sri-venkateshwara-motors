@@ -1,6 +1,9 @@
 ---
 import { copy, type Lang } from '../../data/i18n';
 import { heroCopy } from '../../data/copy-hero';
+import { models } from '../../data/models';
+import { site, showrooms } from '../../data/site';
+import { inr } from '../../lib/format';
 import '../../styles/sections/hero.css';
 
 interface Props {
@@ -10,6 +13,13 @@ interface Props {
 const { lang } = Astro.props;
 const t = copy[lang];
 const h = heroCopy[lang];
+const days = new Set(site.hours.flatMap((x) => x.days)).size;
+const strip = [
+  { v: String(models.length), l: h.facts.models },
+  { v: inr(Math.min(...models.map((m) => m.from))), l: h.facts.from },
+  { v: String(days), l: h.facts.days },
+  { v: String(showrooms.filter((r) => r.status === 'open').length), l: h.facts.showrooms }
+];
 const split = (v: string) => {
   const m = v.match(/^(\d+)(.*)$/);
   return m ? { n: m[1], u: m[2].trim() } : { n: v, u: '' };
@@ -17,7 +27,7 @@ const split = (v: string) => {
 ---
 <section class="facts band-stone" aria-label={h.factsLabel}>
   <ul class="wrap facts-list">
-    {t.strip.map((s, i) => {
+    {strip.map((s) => {
       const f = split(s.v);
       return (
         <li class="fact-cell">
