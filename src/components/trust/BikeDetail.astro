@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
-import BikeCard from './BikeCard.astro';
+import StockRows from './StockRows.astro';
+import PhotoSlot from '../PhotoSlot.astro';
 import Silhouette from './Silhouette.astro';
 import Layout from './Layout.astro';
 import { langs, type Lang } from '../../data/i18n';
@@ -28,6 +29,7 @@ const price = inr(b.price);
 const fill = (s: string) => fillWa(s, { bike: name, year: String(b.year), km, price, owner: u.owner(b.owner), reg: u.reg[b.reg] });
 const paths = Object.fromEntries(langs.map((l) => [l.code, bikePath(l.code, b)])) as Record<Lang, string>;
 const photos = photosOf(b.id);
+const shots = ['Side', 'Rear', 'Dashboard, odometer', 'Engine', 'Tyres', 'Papers, numbers masked'];
 const added = new Intl.DateTimeFormat(langs.find((l) => l.code === lang)!.hreflang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${b.added}T00:00:00Z`));
 const similar = bikes.filter((x) => x.id !== b.id && bandOf(x.price) === bandOf(b.price)).slice(0, 3);
 const page = abs(paths[lang]);
@@ -67,7 +69,10 @@ const ld = [
               {photos.length > 1 && <ul class="b-thumbs">{photos.slice(1).map((p, i) => <li><Image src={p} alt={`${name}, ${i + 2}`} widths={[240, 400]} sizes="12rem" loading="lazy" quality={60} /></li>)}</ul>}
             </>
           ) : (
+            <>
             <div class="u-thumb"><Silhouette kind={b.kind} /><span class:list={['u-plate', b.reg === 'TN' && 'is-tn']} lang="en"><b>{b.reg}</b><span class="num">{b.year}</span></span><span class="u-ph-note">{tc.photos}</span></div>
+            <ul class="b-thumbs">{shots.map((s, i) => <li><PhotoSlot slot={`0${i + 2}`} brief={s} size="" /></li>)}</ul>
+            </>
           )}
         </div>
         <div class="b-info">
@@ -85,13 +90,13 @@ const ld = [
           </div>
           {b.reg === 'TN' && <p class="b-tn">{tc.tnNote}</p>}
         </div>
-      </div>
-      <div class="b-papers">
-        <h2 class="display">{tc.papersTitle}</h2>
-        <ul class="u-send">
-          {tc.papersList.map((p) => <li><span class="u-tick" aria-hidden="true"><Icon name="check" /></span>{p}</li>)}
-        </ul>
-        <a href={url(tPath(lang, 'papers'))} class="link-arrow">{tc.checksMore}<Icon name="arrow" /></a>
+        <div class="b-papers">
+          <h2 class="display">{tc.papersTitle}</h2>
+          <ul class="u-send">
+            {tc.papersList.map((p) => <li><span class="u-tick" aria-hidden="true"><Icon name="check" /></span>{p}</li>)}
+          </ul>
+          <a href={url(tPath(lang, 'papers'))} class="link-arrow">{tc.checksMore}<Icon name="arrow" /></a>
+        </div>
       </div>
     </div>
   </section>
@@ -99,7 +104,7 @@ const ld = [
     <section class="band-paper py-[var(--space-section)]" aria-labelledby="similar-title">
       <div class="wrap">
         <h2 id="similar-title" class="display h-section mb-[var(--space-head)]">{tc.similar}</h2>
-        <ul class="u-list">{similar.map((x) => <BikeCard lang={lang} b={x} />)}</ul>
+        <StockRows lang={lang} bikes={similar} />
       </div>
     </section>
   )}

@@ -3,7 +3,7 @@ import { cardCopy } from '../../data/card';
 import '../../styles/sections/visit.css';
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
-import Ph from '../Ph.astro';
+import PhotoSlot from '../PhotoSlot.astro';
 import AreaMap from '../AreaMap.astro';
 import ShowroomRows from '../ShowroomRows.astro';
 import { copy, type Lang } from '../../data/i18n';
@@ -37,7 +37,7 @@ const soon = showrooms.filter((r) => r.status !== 'open');
       {open.map((r) => (
         <article class="v-main">
           <a href={r.brand === 'trust' ? trustHref(tPath(lang, 'visit')) : url(branchPath(lang, r.id))} class="v-photo" tabindex="-1" aria-label={r.area[lang]}>
-            {r.brand === 'trust' ? <div class="u-ph"><img src={url('/brand/mark-on-dark.svg')} alt="" width="96" height="96" /><span>{usedCopy[lang].photoSoon}</span></div> : storefront ? <Image src={storefront} alt="" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 34vw, 100vw" loading="lazy" quality={68} /> : <Ph class="ph-compact" />}
+            {r.brand === 'trust' ? <PhotoSlot slot="trust-storefront" brief="Storefront with the Trama Club sign" size="1600 × 1200" ratio="auto" class="v-slot" /> : storefront ? <Image src={storefront} alt="" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 34vw, 100vw" loading="lazy" quality={68} /> : <PhotoSlot slot="storefront-day" brief="Storefront with the whole signboard" size="2400 × 1600" ratio="auto" class="v-slot" />}
           </a>
           <div class="v-info">
             <div class="v-top">

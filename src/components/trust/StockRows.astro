@@ -1,0 +1,45 @@
+---
+import Icon from '../Icon.astro';
+import type { Lang } from '../../data/i18n';
+import { waHref } from '../../data/site';
+import { usedCopy, bikePath, type UsedBike } from '../../data/used';
+import { trustCopy } from '../../data/trust';
+import { fillWa } from '../../lib/wa';
+import { inr } from '../../lib/format';
+import { url } from '../../lib/url';
+
+interface Props {
+  lang: Lang;
+  bikes: UsedBike[];
+}
+
+const { lang, bikes } = Astro.props;
+const u = usedCopy[lang];
+const tc = trustCopy[lang];
+---
+<div class="u-rows" role="table" aria-label={tc.nav.bikes}>
+  <div class="u-rows-head" role="row">
+    <span role="columnheader">{tc.facts.reg}</span>
+    <span role="columnheader">{tc.make}</span>
+    <span role="columnheader">{tc.facts.year}</span>
+    <span role="columnheader">{u.km}</span>
+    <span role="columnheader">{tc.facts.owner}</span>
+    <span role="columnheader">{tc.asking}</span>
+    <span role="columnheader"><span class="sr-only">WhatsApp</span></span>
+  </div>
+  {bikes.map((b) => {
+    const km = b.km.toLocaleString('en-IN');
+    const name = `${b.make} ${b.model}`;
+    return (
+      <div class="u-row" role="row">
+        <span role="cell"><span class:list={['u-plate', 'is-inline', b.reg === 'TN' && 'is-tn']} lang="en"><b>{b.reg}</b><span class="num">{b.year}</span></span></span>
+        <span role="cell" class="u-row-name"><a href={url(bikePath(lang, b))}><small lang="en">{b.make}</small><span lang="en">{b.model}</span></a>{b.status === 'reserved' && <span class="u-row-flag">{tc.status.reserved}</span>}</span>
+        <span role="cell" class="num u-row-year">{b.year}</span>
+        <span role="cell" class="num">{km}</span>
+        <span role="cell" class="num">{b.owner}</span>
+        <span role="cell" class="num u-row-price">{inr(b.price)}</span>
+        <span role="cell"><a href={waHref(fillWa(u.wa.bike, { bike: `${name} [${b.id.toUpperCase()}]`, year: String(b.year), km, price: inr(b.price) }))} class="btn btn-line btn-icon" target="_blank" rel="noopener" aria-label={`${u.available} ${name}`} data-ev="Used Bike Ask"><Icon name="chat" /></a></span>
+      </div>
+    );
+  })}
+</div>

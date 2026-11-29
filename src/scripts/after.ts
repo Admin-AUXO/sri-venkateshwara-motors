@@ -94,6 +94,8 @@ document.querySelectorAll<HTMLElement>('[data-exchange]').forEach((root) => {
   const cta = root.querySelector<HTMLAnchorElement>('[data-xch-cta]');
   const say = root.querySelector<HTMLElement>('[data-xch-say]');
   const fields = [...root.querySelectorAll<HTMLInputElement>('[data-xf]')];
+  const more = root.querySelector('details');
+  if (more && window.matchMedia('(min-width: 56rem)').matches) more.open = true;
   const update = () => {
     const v: Record<string, string> = { model: '', year: '', km: '', loan: '' };
     fields.forEach((f) => {

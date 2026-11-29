@@ -21,6 +21,9 @@ import Facts from './sections/Facts.astro';
 import Choose from './sections/Choose.astro';
 import Customers from './sections/Customers.astro';
 import UsedTeaser from './sections/UsedTeaser.astro';
+import { customers } from '../data/customers';
+import { reviews } from '../data/reviews';
+const hasStories = customers.length > 0 || reviews.some((r) => r.consent === true && !!r.text);
 import Hub from './sections/Hub.astro';
 import Faq from './sections/Faq.astro';
 import Footer from './sections/Footer.astro';
@@ -135,7 +138,7 @@ const ld = {
       <Facts lang={lang} />
       <Choose lang={lang} />
       <UsedTeaser lang={lang} />
-      <Customers lang={lang} />
+      {hasStories && <Customers lang={lang} />}
       <Hub lang={lang} />
       <Faq lang={lang} />
     </main>

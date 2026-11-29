@@ -5,18 +5,18 @@ import Papers from '../../../../src/components/trust/Papers.astro';
 import Faq from '../../../../src/components/trust/Faq.astro';
 import type { Lang } from '../../../../src/data/i18n';
 import { trustCopy } from '../../../../src/data/trust';
-import { homeFaq6 } from '../../../../src/data/landing';
+import { papersFaq } from '../../../../src/data/landing';
 import { tPath } from '../../../../src/data/used';
 import { langPaths, pathsFor } from '../../langs';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const tc = trustCopy[lang];
-const faq = { '@type': 'FAQPage', mainEntity: homeFaq6[lang].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const faq = { '@type': 'FAQPage', mainEntity: papersFaq[lang].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
 <Layout lang={lang} title={tc.meta.papers.title} description={tc.meta.papers.description} paths={pathsFor('papers')} ld={[faq]} crumbs={[{ name: tc.nav.papers, path: tPath(lang, 'papers') }]}>
   <h1 class="sr-only">{tc.nav.papers}</h1>
   <Checks lang={lang} />
   <Papers lang={lang} />
-  <Faq lang={lang} />
+  <Faq lang={lang} items={papersFaq[lang]} title={tc.paperFaq} />
 </Layout>

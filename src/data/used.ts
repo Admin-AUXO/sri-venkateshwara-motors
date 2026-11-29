@@ -95,7 +95,6 @@ export interface UsedCopy {
   faq: { q: string; a: string }[];
   visitTitle: string;
   mapBody: string;
-  photoSoon: string;
   teaserTitle: string;
   teaserBody: string;
   teaserAll: string;
@@ -163,7 +162,6 @@ export const usedCopy: Record<Lang, UsedCopy> = {
     ],
     visitTitle: 'Come see the bike. Check the papers.',
     mapBody: 'On Chandapura–Anekal Road in Kavalahosahalli, about 2 km north of the TVS showroom. Look for the Trama Club sign; we are on the ground floor.',
-    photoSoon: 'Showroom photos coming soon',
     teaserTitle: 'Second-hand bikes. Papers shown first.',
     teaserBody: 'Trust Sri Venkateshwara Motors sells second-hand scooters, bikes and mopeds of every make, with the paperwork shown before you pay.',
     teaserAll: 'See second-hand bikes',
@@ -235,7 +233,6 @@ export const usedCopy: Record<Lang, UsedCopy> = {
     ],
     visitTitle: 'ಬನ್ನಿ, ಗಾಡಿ ನೋಡಿ, ಪೇಪರ್ಸ್ ಚೆಕ್ ಮಾಡಿ',
     mapBody: 'ಕಾವಲಹೊಸಹಳ್ಳಿಯ ಚಂದಾಪುರ–ಆನೇಕಲ್ ರಸ್ತೆಯಲ್ಲಿ, TVS ಶೋರೂಂನಿಂದ ಸುಮಾರು 2 ಕಿಮೀ ಉತ್ತರಕ್ಕೆ. ಟ್ರಾಮಾ ಕ್ಲಬ್ ಬೋರ್ಡ್ ನೋಡಿ; ನಾವು ನೆಲ ಮಹಡಿಯಲ್ಲಿದ್ದೇವೆ.',
-    photoSoon: 'ಶೋರೂಂ ಫೋಟೋಗಳು ಶೀಘ್ರದಲ್ಲೇ',
     teaserTitle: 'ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್. ಪೇಪರ್ಸ್ ಮೊದಲು ತೋರಿಸ್ತೀವಿ.',
     teaserBody: 'ಟ್ರಸ್ಟ್ ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್ ಎಲ್ಲಾ ಕಂಪನಿಗಳ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಸ್ಕೂಟರ್, ಬೈಕ್, ಮೊಪೆಡ್ ಮಾರುತ್ತದೆ; ಹಣ ಕೊಡುವ ಮೊದಲು ದಾಖಲೆ ತೋರಿಸುತ್ತೇವೆ.',
     teaserAll: 'ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಗಾಡಿಗಳನ್ನು ನೋಡಿ',
@@ -307,7 +304,6 @@ export const usedCopy: Record<Lang, UsedCopy> = {
     ],
     visitTitle: 'வாங்க, வண்டியைப் பாருங்க, பேப்பர் செக் பண்ணுங்க',
     mapBody: 'காவலஹொசஹள்ளி, சந்தாபுரா–ஆனேக்கல் ரோட்டில், TVS ஷோரூமிலிருந்து சுமார் 2 கிமீ வடக்கே. டிராமா கிளப் போர்டைப் பாருங்க; நாங்க தரைத்தளத்தில் இருக்கோம்.',
-    photoSoon: 'ஷோரூம் போட்டோக்கள் விரைவில்',
     teaserTitle: 'செகண்ட் ஹேண்ட் பைக். பேப்பர் முதல்ல காட்டுவோம்.',
     teaserBody: 'டிரஸ்ட் ஸ்ரீ வெங்கடேஸ்வரா மோட்டார்ஸ் எல்லா கம்பெனி செகண்ட் ஹேண்ட் ஸ்கூட்டர், பைக், மொபெட் விற்கிறது; பணம் கொடுக்கும் முன் ஆவணங்களைக் காட்டுவோம்.',
     teaserAll: 'செகண்ட் ஹேண்ட் வண்டிகளைப் பாருங்க',

@@ -1,6 +1,6 @@
 # Photos: what to shoot and where it goes
 
-Until real photos arrive, every photo slot shows a "photo coming soon" placeholder. Each row below is one photo to take, the file name to save it as, and where the site uses it. A photo saved with its file name replaces the placeholder automatically on the next build (drop it in `src/assets/photos/`). How to take each one is further down.
+Until real photos arrive, every photo slot shows a placeholder naming its file. Each row below is one photo to take, the file name to save it as, and where the site uses it. A photo saved with its file name replaces the placeholder automatically on the next build (drop it in `src/assets/photos/`). How to take each one is further down.
 
 | Priority | Shot | Save as | Used on the site |
 |---|---|---|---|
@@ -9,13 +9,34 @@ Until real photos arrive, every photo slot shows a "photo coming soon" placehold
 | 1 | Delivery moment (shot 8) | `src/assets/photos/delivery.jpg` | After you choose, "Bring it home on your day" |
 | 1 | Every new customer (shot 13) | `src/assets/customers/YYYY-MM-firstname-model.jpg` + an entry in `src/data/customers.ts` | "New riders, new stories" (hidden on the live site until the first one) |
 | 2 | XL100 with a load (shot 4) | `src/assets/photos/load-moped.jpg` | The "Milk cans at dawn" rider story card |
-| 2 | Showroom floor, wide (shot 3) | keep for now | Anekal page gallery (next update) |
+| 2 | Showroom floor, wide (shot 3) | `src/assets/photos/tvs-floor.jpg` | Anekal page gallery |
+| 2 | Service desk and waiting area | `src/assets/photos/tvs-desk.jpg` | Anekal page gallery |
 | 2 | Team photo (shot 10) | keep for now | Anekal page "who you'll meet", only with consent |
-| 1 | Trust second-hand showroom front, shutter open with bikes on the tiled forecourt, Trama Club sign in frame | add a `storefront-trust` slot when it arrives | Trust showroom page and card (a key-tag placeholder shows until then) |
+| 1 | Trust second-hand showroom front, shutter open with bikes on the tiled forecourt, Trama Club sign in frame | `src/assets/photos/trust-storefront.jpg` | Trust showroom page and card |
 | 2 | Third showroom (shot 11) | keep for now | Its showroom page, when the address is confirmed |
-| 3 | Storefront evening, model hero shots, EV charging, service desk, lounge, paperwork (shots 2, 4, 5, 7, 9, 12) | keep for now | Google Business Profile posts and later sections |
+| 3 | Storefront evening, model hero shots, EV charging, lounge, paperwork (shots 2, 4, 5, 7, 9, 12) | keep for now | Google Business Profile posts and later sections |
 
 Every Google Business Profile post and photo upload helps ranking (see `local-seo.md`), so the same photos do double duty.
+
+## Photo slots on the sites
+
+Every slot shows a dashed placeholder (or, for backgrounds, a striped band with a small tag) naming the file to add. Save the photo as `src/assets/photos/<slot>.jpg` (jpg, png or webp) and rebuild; the placeholder disappears. Background photos sit behind a dark gradient so text stays readable.
+
+| Slot file | Where | Shot | Size |
+|---|---|---|---|
+| `trust-hero.jpg` | Trust home, hero background | Bikes lined up on the forecourt, shutter open, morning light | 2400 × 1200 |
+| `trust-sell.jpg` | Trust /sell/, hero background | Keys and RC handed across the counter, hands only | 2400 × 1200 |
+| `trust-first.jpg` | Trust /first-bike/, hero background | A scooter and a commuter bike side by side | 2400 × 1200 |
+| `trust-work.jpg` | Trust /bike-for-work/, hero background | A commuter bike and a loaded moped on the road to the industrial area | 2400 × 1200 |
+| `trust-loan.jpg` | Trust /loan/, hero background | Papers, a pen and bike keys on the counter | 2400 × 1200 |
+| `trust-storefront.jpg` | Trust /visit/ gallery, TVS showroom card for the Trust showroom | Storefront from across the road, Trama Club sign above, shutter open | 1600 × 1200 |
+| `trust-floor.jpg` | Trust /visit/ gallery | Inside: bikes and scooters in rows, price tags visible | 1600 × 1200 |
+| `service-bay.jpg` | TVS /service/ | Service bay at work: a TVS on the ramp, tools laid out | 1600 × 1000 |
+| `storefront-day.jpg` | TVS /showrooms/ card, Anekal page hero | Storefront from across the road, whole signboard, vehicles lined up | 2400 × 1600 |
+| `tvs-floor.jpg` | TVS Anekal page gallery | Showroom floor, wide, vehicles in neat rows | 1600 × 1200 |
+| `tvs-desk.jpg` | TVS Anekal page gallery | Service desk and waiting area, no customers | 1600 × 1200 |
+| `delivery.jpg` | TVS /after-you-choose/ | Keys handed over beside the new vehicle, with consent | 1600 × 1067 |
+| `src/assets/used/<bike id>/01.jpg` … | Each Trust bike page and card | Per bike, see `docs/trust-site.md` | 1600 × 1200 |
 
 ## Before the shoot
 

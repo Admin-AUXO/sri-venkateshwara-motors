@@ -1,7 +1,8 @@
 ---
 import Icon from '../Icon.astro';
+import PhotoSlot from '../PhotoSlot.astro';
 import Layout from './Layout.astro';
-import BikeCard from './BikeCard.astro';
+import StockRows from './StockRows.astro';
 import { langs, type Lang } from '../../data/i18n';
 import { waHref } from '../../data/site';
 import { tPath, type TrustPage, type UsedBike } from '../../data/used';
@@ -35,9 +36,12 @@ interface Props {
   filter: StockFilter;
   tail?: StockFilter;
   icons: string[];
+  skip?: [number, number][];
 }
 
-const { lang, page, c, filter, tail, icons } = Astro.props;
+const { lang, page, c, filter, tail, icons, skip = [] } = Astro.props;
+const kinds = ['compare', 'ladder', 'timeline', 'check'] as const;
+const pointsOf = (i: number) => c.blocks[i].points.filter((_, j) => !skip.some(([a, b]) => a === i && b === j));
 const { bikes } = await getStock();
 const pick = (f: StockFilter) =>
   bikes
@@ -50,7 +54,8 @@ const paths = Object.fromEntries(langs.map((l) => [l.code, tPath(l.code, page)])
 const bikesUrl = url(tPath(lang, 'bikes'));
 ---
 <Layout lang={lang} title={c.meta.title} description={c.meta.description} paths={paths} crumbs={[{ name: trustCopy[lang].nav[page as 'first' | 'work'], path: paths[lang] }]}>
-  <section class="band-night u-hero" aria-labelledby="lp-title">
+  <section class="band-night u-hero has-bg" aria-labelledby="lp-title">
+    <PhotoSlot slot={`trust-${page}`} bg brief={page === 'first' ? 'A scooter and a commuter bike side by side, front three-quarter' : 'A commuter bike and a loaded moped on the road to the industrial area'} size="2400 × 1200" />
     <div class="wrap u-hero-grid">
       <div class="u-hero-copy">
         <h1 id="lp-title" class="display u-h1">{c.heroTitle}</h1>
@@ -73,14 +78,17 @@ const bikesUrl = url(tPath(lang, 'bikes'));
           <h2 id={`${b.key}-title`} class="display">{b.title}</h2>
           <p class="lede">{b.lede}</p>
         </div>
-        <ul class="lp-points">
-          {b.points.map((p) => (
-            <li>
-              <h3>{p.t}</h3>
-              <p>{p.d}</p>
+        <ol class:list={['lp-v', `lp-${kinds[i % 4]}`]}>
+          {pointsOf(i).map((p, j, all) => (
+            <li style={kinds[i % 4] === 'ladder' ? `--w:${Math.round(((j + 1) / all.length) * 100)}%` : undefined}>
+              {kinds[i % 4] === 'check' && <span class="u-tick" aria-hidden="true"><Icon name="check" /></span>}
+              {kinds[i % 4] === 'timeline' && <span class="lp-node num" aria-hidden="true">{j + 1}</span>}
+              {kinds[i % 4] === 'compare' && j < 2 && <span class="lp-tag" aria-hidden="true">{String.fromCharCode(65 + j)}</span>}
+              {kinds[i % 4] === 'ladder' && <span class="lp-bar" aria-hidden="true"><i></i></span>}
+              <div><h3>{p.t}</h3><p>{p.d}</p></div>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   ))}
@@ -91,11 +99,11 @@ const bikesUrl = url(tPath(lang, 'bikes'));
           <h2 id="lp-stock" class="display h-section">{c.stockTitle}</h2>
           <p class="lede">{c.stockLede}</p>
         </div>
-        <ul class="u-list">{main.map((b) => <BikeCard lang={lang} b={b} />)}</ul>
+        <StockRows lang={lang} bikes={main} />
         {extra.length > 0 && c.stockScooters && (
           <>
             <h3 class="lp-tail">{c.stockScooters}</h3>
-            <ul class="u-list">{extra.map((b) => <BikeCard lang={lang} b={b} level="h3" />)}</ul>
+            <StockRows lang={lang} bikes={extra} />
           </>
         )}
         <a href={bikesUrl} class="link-arrow mt-6">{c.stockMore}<Icon name="arrow" /></a>

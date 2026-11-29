@@ -1,8 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import type { Lang } from '../data/i18n';
 import { showrooms } from '../data/site';
 import { routeCopy } from '../data/copy-visit';
+import map from '../data/map.json';
+import base from '../assets/map/anekal.webp';
 import '../styles/sections/route-map.css';
 
 interface Props {
@@ -13,51 +16,29 @@ interface Props {
 
 const { lang, focus, href } = Astro.props;
 const c = routeCopy[lang];
-const cw = lang === 'en' ? 8 : 8.4;
-const w = (s: string) => Math.round([...s].length * cw + 22);
-const trustR = showrooms.find((s) => s.brand === 'trust')!;
-const tvsR = showrooms.find((s) => s.brand === 'tvs')!;
+const name = showrooms.find((s) => s.brand === focus)!.name;
 const pins = [
-  { key: 'trust', x: 241, y: 74, label: c.trust },
-  { key: 'tvs', x: 236, y: 224, label: c.tvs }
+  { key: 'trust', ...map.trust, label: c.trust },
+  { key: 'tvs', ...map.tvs, label: c.tvs }
 ];
-const pill = (x: number, y: number, s: string, anchor: 'end' | 'start' = 'end') => {
-  const width = w(s);
-  const x0 = anchor === 'end' ? x - width : x;
-  return { x0, y0: y - 13, width, tx: x0 + width / 2, ty: y + 4.5, s };
-};
+const km = `${((map.kmPx / map.width) * 100).toFixed(2)}%`;
+const top = Math.min(map.trust.y, map.tvs.y);
+const bottom = Math.max(map.trust.y, map.tvs.y);
+const gapX = Math.max(map.trust.x, map.tvs.x) + 4;
 ---
-<a href={href} class="rmap" target="_blank" rel="noopener" aria-label={`${c.open}: ${(focus === 'trust' ? trustR : tvsR).name}`}>
-  <svg viewBox="0 0 400 300" aria-hidden="true">
-    <rect width="400" height="300" class="rmap-bg" />
-    <path d="M-10 150C80 142 160 132 238 140" class="rmap-minor" />
-    <path d="M86 -10C110 90 98 200 140 310" class="rmap-minor" />
-    <path d="M300 -10C296 40 300 90 330 120S400 150 410 150" class="rmap-minor" />
-    <path d="M236 236C290 240 340 250 410 262" class="rmap-road is-side" />
-    <path d="M244 -10C238 80 233 160 236 310" class="rmap-road" />
-    <path d="M244 -10C238 80 233 160 236 310" class="rmap-dash" />
-    <text transform="translate(222 150) rotate(-87)" text-anchor="middle" class="rmap-roadname">{c.road}</text>
-    <g class="rmap-gap">
-      <path d="M262 74v150M257 74h10M257 224h10" />
-      {(() => { const p = pill(268, 149, c.gap, 'start'); return <><rect x={p.x0} y={p.y0} width={p.width} height="26" rx="13" class="rmap-pill is-soft" /><text x={p.tx} y={p.ty} text-anchor="middle" class="rmap-pill-t">{p.s}</text></>; })()}
-    </g>
-    {pins.map((pin) => {
-      const on = pin.key === focus;
-      const p = pill(pin.x - 18, pin.y, pin.label);
-      return (
-        <g class:list={['rmap-place', on && 'is-on']}>
-          {on && <circle cx={pin.x} cy={pin.y} r="20" class="rmap-halo" />}
-          {on ? <circle cx={pin.x} cy={pin.y} r="9" class="rmap-pin" /> : <rect x={pin.x - 7.5} y={pin.y - 7.5} width="15" height="15" rx="3" class="rmap-pin-alt" />}
-          <rect x={p.x0} y={p.y0} width={p.width} height="26" rx="13" class:list={['rmap-pill', on && 'is-on']} />
-          <text x={p.tx} y={p.ty} text-anchor="middle" class:list={['rmap-pill-t', on && 'is-on']}>{p.s}</text>
-        </g>
-      );
-    })}
-    <g class="rmap-edge"><path d="M246 23l6-7 6 7" /><text x="236" y="24" text-anchor="end">{c.north}</text></g>
-    <g class="rmap-edge"><path d="M232 285l6 7 6-7" /><text x="250" y="292">{c.south}</text></g>
-    <g class="rmap-edge"><path d="M380 248l7 6-7 6" /><text x="374" y="244" text-anchor="end">{c.east}</text></g>
-    <g class="rmap-north"><circle cx="28" cy="30" r="15" /><path d="M28 18l5 13h-10Z" /><text x="28" y="42" text-anchor="middle">N</text></g>
-    <g class="rmap-scale"><path d="M20 276v-6M20 273h75M95 276v-6" /><text x="57" y="290" text-anchor="middle">{c.km}</text></g>
-  </svg>
+<a href={href} class="rmap" target="_blank" rel="noopener" aria-label={`${c.open}: ${name}`}>
+  <span class="rmap-stage">
+    <Image src={base} alt="" widths={[600, 900, 1200]} sizes="(min-width: 60rem) 45vw, 100vw" loading="lazy" quality={72} class="rmap-img" />
+    <span class="rmap-gap" style={`left:${gapX}%;top:${top}%;height:${bottom - top}%`} aria-hidden="true"><span class="rmap-gap-t">{c.gap}</span></span>
+    {pins.map((p) => (
+      <span class:list={['rmap-pin', p.key === focus && 'is-on']} style={`left:${p.x}%;top:${p.y}%`} aria-hidden="true">
+        <i></i>
+        <span class="rmap-pill">{p.label}</span>
+      </span>
+    ))}
+    <span class="rmap-north" aria-hidden="true"><b>N</b></span>
+    <span class="rmap-scale" style={`width:${km}`} aria-hidden="true"><span>{c.km}</span></span>
+    <span class="rmap-credit">© OpenStreetMap contributors</span>
+  </span>
   <span class="rmap-cta"><Icon name="pin" />{c.open}</span>
 </a>

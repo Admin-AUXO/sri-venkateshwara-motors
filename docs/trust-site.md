@@ -43,3 +43,7 @@ A daily rebuild, or a rebuild after each sheet edit (Apps Script calling the dep
 ## Copy
 
 All copy is in `src/data/used.ts` (shared with the TVS site's teaser) and `src/data/trust.ts`, in English, Kannada and Tamil. Headline research: `research/used-headlines.md`, `research/trust-headings.md`. Tone: warm and positive; no contrast or put-down lines about other sellers, and no promises (warranty, inspection counts, RC timing) the dealer has not confirmed.
+
+## Map
+
+Both sites share `src/components/RouteMap.astro`: a white-and-grey OpenStreetMap image of Anekal (`src/assets/map/anekal.webp`) with both showrooms pinned, a 2 km marker, north arrow and scale bar drawn on top in HTML. Regenerate it with `node tools/map.mjs` if a showroom moves (it fetches about 30 OSM tiles once and writes pin positions to `src/data/map.json`). Keep the "© OpenStreetMap contributors" credit. Google Maps screenshots are not used because Google's terms do not allow restyled copies.

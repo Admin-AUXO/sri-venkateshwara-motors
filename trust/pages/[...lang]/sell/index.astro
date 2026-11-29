@@ -1,7 +1,6 @@
 ---
 import Layout from '../../../../src/components/trust/Layout.astro';
 import Sell from '../../../../src/components/trust/Sell.astro';
-import Visit from '../../../../src/components/trust/Visit.astro';
 import type { Lang } from '../../../../src/data/i18n';
 import { trustCopy } from '../../../../src/data/trust';
 import { tPath } from '../../../../src/data/used';
@@ -13,5 +12,4 @@ const tc = trustCopy[lang];
 ---
 <Layout lang={lang} title={tc.meta.sell.title} description={tc.meta.sell.description} paths={pathsFor('sell')} crumbs={[{ name: tc.nav.sell, path: tPath(lang, 'sell') }]}>
   <Sell lang={lang} h1 steps />
-  <Visit lang={lang} />
 </Layout>

@@ -38,10 +38,14 @@ export interface TrustCopy {
   details: string;
   byBudget: string;
   bandCount: string;
+  bandOne: string;
   inStock: string;
   from: string;
   makesLine: string;
   footTag: string;
+  paperFaq: string;
+  split: { you: string; lender: string };
+  finder: string;
   sheet: string;
   sheetMore: string;
   where: string[];
@@ -104,10 +108,14 @@ export const trustCopy: Record<Lang, TrustCopy> = {
     details: 'Details',
     byBudget: 'Start with your budget',
     bandCount: '{n} bikes',
+    bandOne: '1 bike',
     inStock: 'bikes in stock',
     from: 'cheapest today',
     makesLine: 'makes on the floor',
     footTag: 'SECOND-HAND · ANEKAL',
+    paperFaq: 'Paperwork questions',
+    split: { you: 'Your down payment', lender: 'Loan from the lender' },
+    finder: 'Find your bike',
     sheet: 'Check sheet',
     sheetMore: 'All six checks and the paperwork',
     where: ['On the frame and engine', 'Vahan, parivahan.gov.in', 'RC and bank NOC', 'e-challan website', 'Meter and service bills', 'Test ride and workshop'],
@@ -173,10 +181,14 @@ export const trustCopy: Record<Lang, TrustCopy> = {
     details: 'ವಿವರ',
     byBudget: 'ನಿಮ್ಮ ಬಜೆಟ್‌ನಿಂದ ಶುರು ಮಾಡಿ',
     bandCount: '{n} ಗಾಡಿಗಳು',
+    bandOne: '1 ಗಾಡಿ',
     inStock: 'ಸ್ಟಾಕ್‌ನಲ್ಲಿರುವ ಗಾಡಿಗಳು',
     from: 'ಇಂದಿನ ಕಡಿಮೆ ಬೆಲೆ',
     makesLine: 'ಕಂಪನಿಗಳ ಗಾಡಿಗಳು',
     footTag: 'ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ · ಆನೇಕಲ್',
+    paperFaq: 'ಪೇಪರ್ ವರ್ಕ್ ಪ್ರಶ್ನೆಗಳು',
+    split: { you: 'ನಿಮ್ಮ ಡೌನ್ ಪೇಮೆಂಟ್', lender: 'ಲೆಂಡರ್ ಕೊಡುವ ಲೋನ್' },
+    finder: 'ನಿಮ್ಮ ಗಾಡಿ ಹುಡುಕಿ',
     sheet: 'ಚೆಕ್ ಶೀಟ್',
     sheetMore: 'ಆರು ಚೆಕ್ ಮತ್ತು ಪೇಪರ್ ವರ್ಕ್ ಎಲ್ಲಾ',
     where: ['ಫ್ರೇಮ್ ಮತ್ತು ಎಂಜಿನ್ ಮೇಲೆ', 'ವಾಹನ್, parivahan.gov.in', 'ಆರ್‌ಸಿ ಮತ್ತು ಬ್ಯಾಂಕ್ NOC', 'ಇ-ಚಲನ್ ವೆಬ್‌ಸೈಟ್', 'ಮೀಟರ್, ಸರ್ವಿಸ್ ಬಿಲ್', 'ಟೆಸ್ಟ್ ರೈಡ್, ವರ್ಕ್‌ಶಾಪ್'],
@@ -242,10 +254,14 @@ export const trustCopy: Record<Lang, TrustCopy> = {
     details: 'விவரம்',
     byBudget: 'உங்க பட்ஜெட்டிலிருந்து தொடங்குங்க',
     bandCount: '{n} வண்டிகள்',
+    bandOne: '1 வண்டி',
     inStock: 'ஸ்டாக்கில் உள்ள வண்டிகள்',
     from: 'இன்றைய குறைந்த விலை',
     makesLine: 'கம்பெனி வண்டிகள்',
     footTag: 'செகண்ட் ஹேண்ட் · ஆனேக்கல்',
+    paperFaq: 'பேப்பர் வேலை கேள்விகள்',
+    split: { you: 'உங்க டவுன் பேமெண்ட்', lender: 'லெண்டர் கொடுக்கும் லோன்' },
+    finder: 'உங்க வண்டியைத் தேடுங்க',
     sheet: 'செக் ஷீட்',
     sheetMore: 'ஆறு செக்கும் பேப்பர் வேலையும்',
     where: ['ஃப்ரேம், இன்ஜின் மேல', 'வாகன், parivahan.gov.in', 'ஆர்சி, பேங்க் NOC', 'இ-சலான் வெப்சைட்', 'மீட்டர், சர்வீஸ் பில்', 'டெஸ்ட் ரைடு, வொர்க்ஷாப்'],

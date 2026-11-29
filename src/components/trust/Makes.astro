@@ -25,7 +25,7 @@ const makes = [...new Set(bikes.map((b) => b.make))]
         <li>
           <a href={`${page}?make=${encodeURIComponent(x.m)}`}>
             <span class="u-makes-name" lang="en">{x.m}</span>
-            <span class="u-makes-n">{tc.bandCount.replace('{n}', String(x.n))}</span>
+            <span class="u-makes-n">{x.n === 1 ? tc.bandOne : tc.bandCount.replace('{n}', String(x.n))}</span>
             <Icon name="arrow" />
           </a>
         </li>

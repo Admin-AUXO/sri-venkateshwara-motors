@@ -11,10 +11,9 @@ interface Props {
   bikes: UsedBike[];
   sample: boolean;
   filters?: boolean;
-  want?: boolean;
 }
 
-const { lang, bikes, sample, filters = false, want = true } = Astro.props;
+const { lang, bikes, sample, filters = false } = Astro.props;
 const u = usedCopy[lang];
 const tc = trustCopy[lang];
 const bands: (Band | 'all')[] = ['all', 'u30', 'b30', 'o60'];
@@ -44,7 +43,6 @@ const makes = [...new Set(bikes.map((b) => b.make))].sort();
 </ul>
 <p class="u-empty" data-used-empty hidden>{u.empty}</p>
 {sample && <p class="u-sample">{u.sample}</p>}
-{want && (
 <div class="u-want">
   <div>
     <h3 class="u-want-t">{u.wantTitle}</h3>
@@ -52,4 +50,3 @@ const makes = [...new Set(bikes.map((b) => b.make))].sort();
   </div>
   <a href={waHref(u.wa.want)} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="chat" />{u.wantCta}</a>
 </div>
-)}

@@ -7,14 +7,14 @@ import { url } from '../../lib/url';
 
 interface Props {
   lang: Lang;
-  count?: number;
+  compact?: boolean;
 }
 
-const { lang, count = 6 } = Astro.props;
+const { lang, compact = false } = Astro.props;
 const u = usedCopy[lang];
 const tc = trustCopy[lang];
 const icons = ['plate', 'card', 'lock', 'ticket', 'gauge', 'wrench'] as const;
-const items = u.checks.map((c, i) => ({ ...c, icon: icons[i], where: tc.where[i] })).slice(0, count);
+const items = u.checks.map((c, i) => ({ ...c, icon: icons[i], where: tc.where[i] }));
 ---
 <section id="checks" class="band-white py-[var(--space-section)]" aria-labelledby="checks-title">
   <div class="wrap">
@@ -22,6 +22,14 @@ const items = u.checks.map((c, i) => ({ ...c, icon: icons[i], where: tc.where[i]
       <h2 id="checks-title" class="display h-section">{u.checksTitle}</h2>
       <p class="lede">{u.checksLede}</p>
     </div>
+    {compact ? (
+      <div class="u-strip">
+        <ul>
+          {u.checks.map((c, i) => <li><span class="u-sheet-ic" aria-hidden="true"><Icon name={icons[i]} /></span><span>{c.t}</span></li>)}
+        </ul>
+        <a href={url(tPath(lang, 'papers'))} class="btn btn-line">{tc.sheetMore}<Icon name="arrow" /></a>
+      </div>
+    ) : (
     <div class="u-sheet">
       <div class="u-sheet-bar">
         <Icon name="doc" />
@@ -40,7 +48,7 @@ const items = u.checks.map((c, i) => ({ ...c, icon: icons[i], where: tc.where[i]
           </li>
         ))}
       </ol>
-      {count < 6 && <a href={url(tPath(lang, 'papers'))} class="u-sheet-more">{tc.sheetMore}<Icon name="arrow" /></a>}
     </div>
+    )}
   </div>
 </section>

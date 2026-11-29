@@ -2,139 +2,165 @@
   position: relative;
   display: block;
   overflow: hidden;
-  background: #e7e6df;
+  background: #eeeeec;
+  color: var(--color-ink);
   text-decoration: none;
 }
 
-.rmap > svg {
+.rmap-stage {
+  position: relative;
   display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.rmap-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  min-height: 16rem;
-  font-family: var(--font-sans);
-}
-
-.rmap-bg {
-  fill: #e7e6df;
-}
-
-.rmap-minor {
-  fill: none;
-  stroke: #fbfaf6;
-  stroke-width: 7;
-  stroke-linecap: round;
-}
-
-.rmap-road {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 18;
-  stroke-linecap: round;
-}
-
-.rmap-road.is-side {
-  stroke-width: 12;
-}
-
-.rmap-dash {
-  fill: none;
-  stroke: #cfcdc3;
-  stroke-width: 1.5;
-  stroke-dasharray: 7 7;
-}
-
-.rmap-roadname {
-  fill: var(--color-ink-3);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.rmap-gap path {
-  fill: none;
-  stroke: var(--color-ink);
-  stroke-width: 1.5;
-}
-
-.rmap-pill {
-  fill: var(--color-white);
-  stroke: rgb(14 16 20 / 0.14);
-}
-
-.rmap-pill.is-on {
-  fill: var(--color-ink);
-  stroke: none;
-}
-
-.rmap-pill.is-soft {
-  fill: var(--color-white);
-}
-
-.rmap-pill-t {
-  fill: var(--color-ink);
-  font-size: 12.5px;
-  font-weight: 700;
-}
-
-.rmap-pill-t.is-on {
-  fill: var(--color-white);
-}
-
-.rmap-halo {
-  fill: rgb(211 21 27 / 0.16);
 }
 
 .rmap-pin {
-  fill: var(--color-accent);
-  stroke: #fff;
-  stroke-width: 3;
+  position: absolute;
+  width: 0;
+  height: 0;
 }
 
-.rmap-pin-alt {
-  fill: var(--color-ink);
-  stroke: #fff;
-  stroke-width: 2.5;
+.rmap-pin i {
+  position: absolute;
+  top: -0.55rem;
+  left: -0.55rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 3px solid #fff;
+  border-radius: 3px;
+  background: var(--color-ink);
+  box-shadow: 0 1px 3px rgb(14 16 20 / 0.35);
 }
 
-.rmap-edge path {
-  fill: none;
-  stroke: var(--color-ink-2);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.rmap-pin.is-on i {
+  top: -0.7rem;
+  left: -0.7rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--color-accent);
 }
 
-.rmap-edge text {
-  fill: var(--color-ink-2);
-  font-size: 12px;
+.rmap-pin.is-on::before {
+  content: '';
+  position: absolute;
+  top: -1.6rem;
+  left: -1.6rem;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: rgb(211 21 27 / 0.18);
+}
+
+.rmap-pill {
+  position: absolute;
+  top: -0.85rem;
+  right: 1.1rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgb(14 16 20 / 0.14);
+  border-radius: 999px;
+  background: var(--color-white);
+  font-size: 0.875rem;
   font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgb(14 16 20 / 0.12);
 }
 
-.rmap-north circle {
-  fill: var(--color-white);
-  stroke: rgb(14 16 20 / 0.14);
+.rmap-pin.is-on .rmap-pill {
+  right: 1.4rem;
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-white);
 }
 
-.rmap-north path {
-  fill: var(--color-ink);
+.rmap-gap {
+  position: absolute;
+  width: 0.7rem;
+  border-block: 2px solid var(--color-ink);
 }
 
-.rmap-north text {
-  fill: var(--color-ink);
-  font-size: 8px;
-  font-weight: 800;
+.rmap-gap::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--color-ink);
 }
 
-.rmap-scale path {
-  fill: none;
-  stroke: var(--color-ink-2);
-  stroke-width: 1.5;
+.rmap-gap-t {
+  position: absolute;
+  top: 50%;
+  left: 1.1rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--color-white);
+  box-shadow: 0 0 0 1px rgb(14 16 20 / 0.14);
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateY(-50%);
 }
 
-.rmap-scale text {
-  fill: var(--color-ink-2);
-  font-size: 11px;
-  font-weight: 600;
+.rmap-north {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: end center;
+  padding-bottom: 0.2rem;
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: 0 0 0 1px rgb(14 16 20 / 0.14);
+  font-size: 0.6rem;
+}
+
+.rmap-north::before {
+  content: '';
+  position: absolute;
+  top: 0.4rem;
+  left: calc(50% - 0.3rem);
+  border-inline: 0.3rem solid transparent;
+  border-bottom: 0.75rem solid var(--color-ink);
+}
+
+.rmap-scale {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  height: 0.45rem;
+  border-inline: 2px solid var(--color-ink);
+  border-bottom: 2px solid var(--color-ink);
+}
+
+.rmap-scale span {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rmap-credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0.15rem 0.4rem;
+  background: rgb(255 255 255 / 0.8);
+  color: var(--color-ink-2);
+  font-size: 0.75rem;
 }
 
 .rmap-cta {
@@ -162,9 +188,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .rmap-halo {
-    transform-box: fill-box;
-    transform-origin: center;
+  .rmap-pin.is-on::before {
     animation: rmap-pulse 2.4s var(--ease) infinite;
   }
 }
@@ -175,24 +199,13 @@
 }
 
 @media (max-width: 40rem) {
-  .rmap-pill-t {
-    font-size: 14px;
-  }
-
-  .rmap-edge text {
-    font-size: 13.5px;
-  }
-
-  .rmap-roadname,
-  .rmap-scale text {
-    font-size: 12.5px;
-  }
-
   .rmap-cta {
-    top: 0.6rem;
-    right: 0.6rem;
-    padding: 0.4rem 0.65rem;
-    font-size: 0.8125rem;
+    position: static;
+    display: flex;
+    justify-content: center;
+    min-height: 3rem;
+    border-radius: 0;
+    box-shadow: inset 0 1px 0 var(--line);
   }
 }
 
@@ -202,6 +215,7 @@
 
 .area.is-towns > .area-towns {
   grid-column: 1 / -1;
+  padding-right: 1.25rem;
 }
 
 @media (min-width: 48rem) {
@@ -209,5 +223,58 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
     column-gap: 2rem;
+  }
+}
+
+.u-vcard > .rmap,
+.area-map > .rmap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+@media (max-width: 47.99rem) {
+  .area.is-towns .towns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .area.is-towns .town {
+    min-width: 0;
+  }
+}
+
+@media (min-width: 48rem) {
+  .area > .area-towns {
+    padding-right: 1.5rem;
+  }
+
+  .area:not(.is-towns) .towns {
+    flex: 1;
+  }
+
+  .area:not(.is-towns) .towns li {
+    display: grid;
+    flex: 1;
+  }
+}
+
+@media (max-width: 24rem) {
+  .rmap-pill,
+  .rmap-pin.is-on .rmap-pill {
+    padding-inline: 0.45rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .rmap-stage .rmap-pin .rmap-pill {
+    width: max-content;
+    max-width: 6.5rem;
+    border-radius: 4px;
+    white-space: normal;
   }
 }

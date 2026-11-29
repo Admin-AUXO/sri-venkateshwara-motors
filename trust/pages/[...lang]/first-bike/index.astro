@@ -7,4 +7,4 @@ import { langPaths } from '../../langs';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 ---
-<Landing lang={lang} page="first" c={firstBikeCopy[lang]} filter={firstBikeFilter} icons={['key', 'card', 'doc', 'check']} />
+<Landing lang={lang} page="first" c={firstBikeCopy[lang]} filter={firstBikeFilter} icons={['key', 'card', 'doc', 'check']} skip={[[0, 2], [1, 3]]} />

@@ -814,3 +814,8 @@
     height: 4rem;
   }
 }
+
+.ch-official {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

@@ -273,10 +273,6 @@
   font-size: 0.95rem;
 }
 
-.plan-photo {
-  display: none;
-}
-
 .plan-photo > img {
   width: 100%;
   height: 100%;
@@ -557,19 +553,13 @@
   }
 
   .plan-photo {
-    display: block;
     height: 9rem;
   }
 
   .plan-fill {
-    flex: 1 1 8rem;
+    display: grid;
+    flex: 1 1 13rem;
     height: auto;
-  }
-
-  .plan-fill .ph {
-    min-height: 0;
-    background-image: none;
-    background-color: transparent;
   }
 
   .plan-cta {
@@ -607,6 +597,7 @@
 }
 
 .service-photo {
+  order: 2;
   overflow: hidden;
   margin-bottom: 1rem;
   border-radius: 4px;
@@ -1149,12 +1140,6 @@
   display: none;
 }
 
-@media (min-width: 48rem) {
-  .xch-more > summary {
-    display: none;
-  }
-}
-
 @media (max-width: 47.99rem) {
   .after-head {
     justify-items: start;
@@ -1162,7 +1147,6 @@
   }
 
   .service-photo {
-    order: 2;
     height: auto;
   }
 }

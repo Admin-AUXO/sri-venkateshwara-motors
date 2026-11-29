@@ -1,19 +1,30 @@
 ---
 import Icon from '../Icon.astro';
+import PhotoSlot from '../PhotoSlot.astro';
 import type { Lang } from '../../data/i18n';
 import { site, waHref, telHref } from '../../data/site';
-import { usedCopy } from '../../data/used';
+import { usedCopy, bandOf, tPath, type Band, type Kind, type UsedBike } from '../../data/used';
+import { trustCopy } from '../../data/trust';
+import { inr } from '../../lib/format';
 import { url } from '../../lib/url';
 
 interface Props {
   lang: Lang;
+  bikes: UsedBike[];
 }
 
-const { lang } = Astro.props;
+const { lang, bikes } = Astro.props;
 const u = usedCopy[lang];
+const tc = trustCopy[lang];
+const page = url(tPath(lang, 'bikes'));
+const bands = (['u30', 'b30', 'o60'] as Band[]).map((b) => ({ b, n: bikes.filter((x) => bandOf(x.price) === b).length }));
+const kinds = (['bike', 'scooter', 'moped'] as Kind[]).map((k) => ({ k, n: bikes.filter((x) => x.kind === k).length })).filter((x) => x.n > 0);
+const cheapest = bikes.length ? Math.min(...bikes.map((b) => b.price)) : 0;
+const makes = new Set(bikes.map((b) => b.make)).size;
 ---
-<section class="band-night u-hero" aria-labelledby="u-title">
-  <div class="wrap u-hero-grid">
+<section class="band-night u-hero has-bg" aria-labelledby="u-title">
+  <PhotoSlot slot="trust-hero" bg brief="Bikes lined up on the forecourt, shutter open, morning light" size="2400 × 1200" />
+  <div class="wrap u-hero-grid u-hero-find">
     <div class="u-hero-copy">
       <h1 id="u-title" class="display u-h1">{u.heroTitle}</h1>
       <p class="lede">{u.heroLede}</p>
@@ -23,6 +34,21 @@ const u = usedCopy[lang];
       </div>
       <p data-open class="v-status u-status" hidden></p>
     </div>
-    <img class="u-hero-mark" src={url('/brand/mark-on-dark.svg')} alt="" width="320" height="320" />
+    <div class="u-find">
+      <p class="u-find-t">{tc.finder}</p>
+      <ul class="u-find-stats">
+        <li><span class="num">{bikes.length}</span><span>{tc.inStock}</span></li>
+        <li><span class="num">{inr(cheapest)}</span><span>{tc.from}</span></li>
+        <li><span class="num">{makes}</span><span>{tc.makesLine}</span></li>
+      </ul>
+      <ul class="u-find-bands">
+        {bands.map((x) => (
+          <li><a href={`${page}?budget=${x.b}`}><span>{u.bands[x.b]}</span><span class="num">{x.n}</span><Icon name="arrow" /></a></li>
+        ))}
+      </ul>
+      <ul class="u-find-kinds">
+        {kinds.map((x) => <li><a href={`${page}?type=${x.k}`}>{u.kinds[x.k]} <span class="num">{x.n}</span></a></li>)}
+      </ul>
+    </div>
   </div>
 </section>

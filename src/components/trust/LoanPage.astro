@@ -1,5 +1,6 @@
 ---
 import Icon from '../Icon.astro';
+import PhotoSlot from '../PhotoSlot.astro';
 import Layout from './Layout.astro';
 import Faq from './Faq.astro';
 import { langs, type Lang } from '../../data/i18n';
@@ -21,7 +22,8 @@ const faq = { '@type': 'FAQPage', mainEntity: c.faq.map((f) => ({ '@type': 'Ques
 const whoIcons = ['card', 'key', 'pin', 'user'] as const;
 ---
 <Layout lang={lang} title={c.meta.title} description={c.meta.description} paths={paths} ld={[faq]} crumbs={[{ name: trustCopy[lang].nav.loan, path: paths[lang] }]}>
-  <section class="band-night u-hero" aria-labelledby="loan-title">
+  <section class="band-night u-hero has-bg" aria-labelledby="loan-title">
+    <PhotoSlot slot="trust-loan" bg brief="Papers, a pen and bike keys on the counter, close-up" size="2400 × 1200" />
     <div class="wrap u-hero-grid">
       <div class="u-hero-copy">
         <h1 id="loan-title" class="display u-h1">{c.heroTitle}</h1>
@@ -66,7 +68,9 @@ const whoIcons = ['card', 'key', 'pin', 'user'] as const;
     <div class="wrap lp-down">
       <div>
         <h2 id="down-title" class="display h-section">{c.downTitle}</h2>
-        <div class="lp-split" aria-hidden="true"><span class="lp-split-you">20%</span><span class="lp-split-lender">80%</span></div>
+      </div>
+      <div class="lp-split-wrap">
+        <div class="lp-split"><span class="lp-split-you"><b class="num">20%</b>{trustCopy[lang].split.you}</span><span class="lp-split-lender"><b class="num">80%</b>{trustCopy[lang].split.lender}</span></div>
       </div>
       <ul class="lp-down-list">
         {c.down.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}

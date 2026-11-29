@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../lib/photos';
+import '../styles/sections/photo-slot.css';
+
+interface Props {
+  slot: string;
+  brief: string;
+  size: string;
+  alt?: string;
+  bg?: boolean;
+  ratio?: string;
+  class?: string;
+}
+
+const { slot, brief, size, alt = '', bg = false, ratio = '4 / 3', class: cls } = Astro.props;
+const img = photo(slot);
+---
+{bg ? (
+  <span class:list={['pslot-bg', !img && 'is-empty', cls]} aria-hidden="true">
+    {img ? <Image src={img} alt="" widths={[800, 1400, 2200]} sizes="100vw" loading="eager" quality={65} /> : <span class="pslot-tag" lang="en">Background photo · {slot}.jpg · {brief} · {size}</span>}
+  </span>
+) : img ? (
+  <Image src={img} alt={alt} widths={[480, 800, 1200]} sizes="(min-width: 64rem) 45vw, 100vw" loading="lazy" quality={68} class:list={['pslot-img', cls]} style={`aspect-ratio:${ratio}`} />
+) : (
+  <span class:list={['pslot', cls]} style={`aspect-ratio:${ratio}`} role="img" aria-label={alt || brief}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2.5h6L17 7h3v12H4Z" /><circle cx="12" cy="13" r="3.5" /></svg>
+    <span class="pslot-name" lang="en">{slot}.jpg</span>
+    <span class="pslot-brief" lang="en">{brief}</span>
+    {size && <span class="pslot-size num" lang="en">{size}</span>}
+  </span>
+)}

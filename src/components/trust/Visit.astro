@@ -1,25 +1,43 @@
 ---
 import Icon from '../Icon.astro';
+import PhotoSlot from '../PhotoSlot.astro';
 import ShowroomRows from '../ShowroomRows.astro';
 import AreaMap from '../AreaMap.astro';
 import RouteMap from '../RouteMap.astro';
 import { copy, type Lang } from '../../data/i18n';
-import { waHref, showrooms } from '../../data/site';
-import { usedCopy } from '../../data/used';
+import { waHref, showrooms, site } from '../../data/site';
+import { usedCopy, tPath } from '../../data/used';
+import { url } from '../../lib/url';
 import { trustCopy } from '../../data/trust';
 
 interface Props {
   lang: Lang;
   full?: boolean;
+  slim?: boolean;
 }
 
-const { lang, full = false } = Astro.props;
+const { lang, full = false, slim = false } = Astro.props;
 const t = copy[lang];
 const u = usedCopy[lang];
 const tc = trustCopy[lang];
 const r = showrooms.find((s) => s.brand === 'trust')!;
 const H = full ? 'h1' : 'h2';
 ---
+{slim ? (
+<section id="visit" class="band-white py-[var(--space-section)]" aria-labelledby="u-visit-title">
+  <div class="wrap u-slim">
+    <div>
+      <h2 id="u-visit-title" class="display u-slim-t">{u.visitTitle}</h2>
+      <p class="u-slim-addr"><Icon name="pin" /><span>{r.landmark?.[lang]} · <span lang="en">{r.street}, {site.locality}</span></span></p>
+      <p data-open class="v-status" hidden></p>
+    </div>
+    <div class="u-actions">
+      <a href={r.directionsUrl} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="pin" />{t.directions}</a>
+      <a href={url(tPath(lang, 'visit'))} class="link-arrow">{tc.nav.visit}<Icon name="arrow" /></a>
+    </div>
+  </div>
+</section>
+) : (
 <section id="visit" class="band-paper py-[var(--space-section)]" aria-labelledby="u-visit-title">
   <div class="wrap">
     <div class="u-head">
@@ -31,13 +49,20 @@ const H = full ? 'h1' : 'h2';
       <div class="u-vinfo">
         <p data-open class="v-status" hidden></p>
         <ul class="u-chips2">{tc.chips.map((c) => <li>{c}</li>)}</ul>
-        <ShowroomRows lang={lang} r={r} withName />
+        <ShowroomRows lang={lang} r={r} withName hoursText />
         <div class="v-actions">
           <a href={r.directionsUrl} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="pin" />{t.directions}</a>
           <a href={waHref(u.wa.stock)} class="btn btn-line" target="_blank" rel="noopener"><Icon name="chat" />{t.whatsapp}</a>
         </div>
       </div>
     </div>
+    {full && (
+      <div class="u-gallery">
+        <PhotoSlot slot="trust-storefront" brief="Storefront from across the road: shutter open, Trama Club sign above, bikes on the forecourt" size="1600 × 1200" alt={r.name} />
+        <PhotoSlot slot="trust-floor" brief="Inside the showroom: bikes and scooters in rows, price tags visible" size="1600 × 1200" alt={r.name} />
+      </div>
+    )}
     {full && <div class="mt-[var(--space-head)]"><AreaMap lang={lang} r={r} map={false} /></div>}
   </div>
 </section>
+)}

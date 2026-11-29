@@ -140,9 +140,18 @@ export function fitText() {
     els.forEach((el) => {
       const target = (el.previousElementSibling as HTMLElement | null)?.getBoundingClientRect().width;
       if (!target) return;
-      el.style.fontSize = '';
-      const base = parseFloat(getComputedStyle(el).fontSize);
-      el.style.fontSize = `${(base * target) / el.scrollWidth}px`;
+      const size = () => {
+        el.style.fontSize = '';
+        const base = parseFloat(getComputedStyle(el).fontSize);
+        const next = (base * target) / el.scrollWidth;
+        el.style.fontSize = `${next}px`;
+        return next;
+      };
+      el.classList.remove('is-stack');
+      if (size() < 12 && el.children.length > 1) {
+        el.classList.add('is-stack');
+        size();
+      }
     });
   document.fonts.ready.then(fit);
   new ResizeObserver(fit).observe(document.documentElement);

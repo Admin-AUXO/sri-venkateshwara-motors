@@ -1,13 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
+import PhotoSlot from '../PhotoSlot.astro';
 import { copy, type Lang } from '../../data/i18n';
 import { site, waHref } from '../../data/site';
 import { waText } from '../../data/wa';
 import { serviceCopy } from '../../data/copy-after';
 import { yearCopy } from '../../data/copy-year';
-import { photo } from '../../lib/photos';
-const lounge = photo('service-bay');
 import '../../styles/sections/after.css';
 import '../../styles/sections/service.css';
 
@@ -24,7 +22,7 @@ const yc = yearCopy[lang];
 <section id="service" class="fade-both py-[var(--space-section)]" aria-labelledby="service-title">
   <div class="wrap service-grid">
     <div class="service-main">
-      {lounge && <div class="service-photo"><Image src={lounge} alt={sc.photo} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 42vw, 100vw" loading="lazy" quality={65} /></div>}
+      <div class="service-photo"><PhotoSlot slot="service-bay" brief="Service bay at work: a TVS on the ramp, tools laid out" size="1600 × 1000" ratio="16 / 10" alt={sc.photo} /></div>
       <h2 id="service-title" class="display h-col">{t.service.title}</h2>
       <p class="lede">{t.service.body}</p>
     </div>

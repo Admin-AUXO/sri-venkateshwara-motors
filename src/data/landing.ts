@@ -679,3 +679,24 @@ export const homeFaq6: Record<Lang, { q: string; a: string }[]> = {
     { q: 'ஆர்சி டிரான்ஸ்பர் யார் பண்றாங்க, எவ்வளவு நாள் ஆகும்?', a: 'டிரான்ஸ்பர் ஆர்டிஓவுல ஃபைல் ஆகும், இன்சூரன்ஸ் உங்க பேருக்கு மாறும். யார், எந்த தேதிக்குள்ள ஃபைல் பண்றாங்கன்னு கேளுங்க, எழுத்துல வாங்கிக்கோங்க. எத்தனை நாள்னு ஆர்டிஓவைப் பொறுத்தது.' }
   ]
 };
+
+export const papersFaq: Record<Lang, { q: string; a: string }[]> = {
+  en: [
+    { q: 'How soon must the transfer be filed?', a: 'Buying guides say the seller and buyer should file Forms 29 and 30 within about 14 days of the sale. Rules and fees change, so check with the RTO, and ask us who files it and by which date.' },
+    { q: 'Does the insurance move with the bike?', a: 'It has to be moved to your name as a separate step. Guides say to do it within about 14 days, because own-damage cover may not pay out until it is in your name. Ask us to show you the policy first.' },
+    { q: 'The bike has a Tamil Nadu number. What changes?', a: 'Before it can move to a Karnataka registration it needs a NOC from the Tamil Nadu RTO (Form 28). Ask us how long that usually takes before you decide.' },
+    { q: 'The RC still shows a bank. Can I still buy it?', a: 'Only once the loan is closed. The seller needs the bank’s NOC and Form 35 so the bank’s name comes off the RC. Ask to see both before you pay.' }
+  ],
+  kn: [
+    { q: 'ಟ್ರಾನ್ಸ್‌ಫರ್ ಎಷ್ಟು ಬೇಗ ಫೈಲ್ ಮಾಡಬೇಕು?', a: 'ಮಾರಾಟವಾದ ಸುಮಾರು 14 ದಿನದೊಳಗೆ ಫಾರ್ಮ್ 29, 30 ಫೈಲ್ ಮಾಡಬೇಕು ಅಂತ ಗೈಡ್‌ಗಳು ಹೇಳುತ್ತವೆ. ನಿಯಮ, ಶುಲ್ಕ ಬದಲಾಗಬಹುದು, RTOನಲ್ಲಿ ಕೇಳಿ; ಯಾರು, ಯಾವ ದಿನದೊಳಗೆ ಫೈಲ್ ಮಾಡ್ತಾರೆ ಅಂತ ನಮ್ಮನ್ನು ಕೇಳಿ.' },
+    { q: 'ಇನ್ಶೂರೆನ್ಸ್ ಗಾಡಿಯ ಜೊತೆ ಬರುತ್ತಾ?', a: 'ಅದನ್ನು ಬೇರೆಯಾಗಿ ನಿಮ್ಮ ಹೆಸರಿಗೆ ಮಾಡಿಸಬೇಕು. ಸುಮಾರು 14 ದಿನದೊಳಗೆ ಮಾಡಿ ಅಂತ ಗೈಡ್‌ಗಳು ಹೇಳುತ್ತವೆ, ಇಲ್ಲದಿದ್ದರೆ ಓನ್ ಡ್ಯಾಮೇಜ್ ಕ್ಲೇಮ್ ಸಿಗದೇ ಇರಬಹುದು. ಮೊದಲು ಪಾಲಿಸಿ ತೋರಿಸಲು ಕೇಳಿ.' },
+    { q: 'ಗಾಡಿಗೆ ತಮಿಳುನಾಡು ನಂಬರ್ ಇದೆ. ಏನು ಬದಲಾಗುತ್ತದೆ?', a: 'ಕರ್ನಾಟಕ ನಂಬರ್‌ಗೆ ಬರುವ ಮೊದಲು ತಮಿಳುನಾಡು RTOನಿಂದ NOC (ಫಾರ್ಮ್ 28) ಬೇಕು. ನಿರ್ಧಾರ ಮಾಡುವ ಮೊದಲು ಎಷ್ಟು ದಿನ ಆಗುತ್ತದೆ ಅಂತ ಕೇಳಿ.' },
+    { q: 'RC ಮೇಲೆ ಇನ್ನೂ ಬ್ಯಾಂಕ್ ಹೆಸರಿದೆ. ತಗೊಳ್ಳಬಹುದಾ?', a: 'ಲೋನ್ ಕ್ಲೋಸ್ ಆದ ಮೇಲೆ ಮಾತ್ರ. RCಯಿಂದ ಬ್ಯಾಂಕ್ ಹೆಸರು ತೆಗೆಯಲು ಮಾರುವವರಿಗೆ ಬ್ಯಾಂಕ್ NOC ಮತ್ತು ಫಾರ್ಮ್ 35 ಬೇಕು. ಹಣ ಕೊಡುವ ಮೊದಲು ಎರಡನ್ನೂ ನೋಡಿ.' }
+  ],
+  ta: [
+    { q: 'டிரான்ஸ்பரை எவ்வளவு சீக்கிரம் ஃபைல் பண்ணணும்?', a: 'விற்ற சுமார் 14 நாளுக்குள் ஃபார்ம் 29, 30 ஃபைல் பண்ணணும்னு கைடுகள் சொல்லுது. விதி, கட்டணம் மாறலாம், RTO-வில் கேளுங்க; யார், எந்தத் தேதிக்குள் ஃபைல் பண்ணுவாங்கன்னு எங்களைக் கேளுங்க.' },
+    { q: 'இன்சூரன்ஸ் வண்டியோடு வருமா?', a: 'அதைத் தனியா உங்க பெயருக்கு மாத்தணும். சுமார் 14 நாளுக்குள் பண்ணுங்கன்னு கைடுகள் சொல்லுது, இல்லைன்னா ஓன் டேமேஜ் க்ளெய்ம் கிடைக்காமப் போகலாம். முதல்ல பாலிசியைக் காட்டச் சொல்லுங்க.' },
+    { q: 'வண்டிக்குத் தமிழ்நாடு நம்பர். என்ன மாறும்?', a: 'கர்நாடகா நம்பருக்கு மாற முன் தமிழ்நாடு RTO-விடம் NOC (ஃபார்ம் 28) வேணும். முடிவு பண்ணும் முன் எத்தனை நாள் ஆகும்னு கேளுங்க.' },
+    { q: 'RC-யில் இன்னும் பேங்க் பெயர் இருக்கு. வாங்கலாமா?', a: 'லோன் க்ளோஸ் ஆன பிறகுதான். RC-யிலிருந்து பேங்க் பெயர் நீக்க விற்பவருக்குப் பேங்க் NOC, ஃபார்ம் 35 வேணும். பணம் கொடுக்கும் முன் இரண்டையும் பாருங்க.' }
+  ]
+};

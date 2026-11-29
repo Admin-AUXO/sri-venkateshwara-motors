@@ -40,6 +40,7 @@ npm run build:trust   # the Trust second-hand site, see docs/trust-site.md
 | Customer stories | `src/data/customers.ts` + photos in `src/assets/customers/` |
 | Site photos | drop named files in `src/assets/photos/` (`docs/photos.md`) |
 | Second-hand stock and copy | `src/data/used.ts` |
+| Showroom map image | `node tools/map.mjs` (OpenStreetMap, white and grey; see `docs/trust-site.md`) |
 | Logo | `tools/marks.mjs`, then `node tools/logo.mjs` and `node tools/og.mjs` (options sheet: `node tools/logo-options.mjs`) |
 | Hero models | ids in `src/components/sections/Hero.astro` and `tools/hero.mjs`, then `node tools/hero.mjs` (trims and centres the images into `src/assets/hero/`) |
 | Link preview images | `node tools/og.mjs` (writes `public/brand/og.png` and `og-trust.png` with Playwright; used until storefront photos exist) |
