@@ -56,8 +56,10 @@ const whoIcons = ['card', 'key', 'pin', 'user'] as const;
       <ul class="lp-docs">
         {c.docs.map((d, i) => (
           <li>
-            <p class="lp-docs-who"><Icon name={whoIcons[i]} />{d.who}</p>
-            <ul>{d.list.map((x) => <li><span class="u-tick" aria-hidden="true"><Icon name="check" /></span>{x}</li>)}</ul>
+            <details open={i === 0} data-wide-open>
+              <summary class="lp-docs-who"><Icon name={whoIcons[i]} />{d.who}</summary>
+              <ul>{d.list.map((x) => <li><span class="u-tick" aria-hidden="true"><Icon name="check" /></span>{x}</li>)}</ul>
+            </details>
           </li>
         ))}
       </ul>
@@ -97,3 +99,6 @@ const whoIcons = ['card', 'key', 'pin', 'user'] as const;
     </div>
   </section>
 </Layout>
+<script>
+  if (window.matchMedia('(min-width: 48rem)').matches) document.querySelectorAll<HTMLDetailsElement>('[data-wide-open]').forEach((d) => (d.open = true));
+</script>

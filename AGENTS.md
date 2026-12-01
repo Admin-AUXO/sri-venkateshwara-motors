@@ -58,6 +58,7 @@ node tools/logo.mjs              # regenerate public/brand/ after logo changes
 | `src/lib/` | `photos.ts` (named photo slots, see `docs/photos.md`), `images.ts` (TVS images and colour pipeline), `model-extras.ts` (specs and variants view-model), `format.ts` (`inr`, `weekDays`), `wa.ts` (`fillWa`, `waUrl`) |
 | `src/scripts/` | `app.ts` (entry), `choose/` (`state`, `finder`, `detail`, `calculators`, `anim`), `data.ts` (page data), `ui.ts` (steppers, tabs, rails, count-up, menu), `status.ts` (open now), `copy.ts`, `motion.ts` (reduced-motion flag), `track.ts` (analytics), `after.ts`, `visit.ts`, `hero.ts`, `customers.ts`, `rails.ts` |
 | `src/styles/global.css`, `sections/*.css` | Tokens, bands, shared components; per-section styles (`choose-finder.css`, `choose-detail.css`, `choose-calc.css` for the Choose section) |
+| `src/styles/sections/compact.css` | Phone layouts (footer, stock rows, steps, galleries) and desktop alignment fixes, loaded on every page by `Footer.astro` |
 | `docs/` | Dealer checklist, photos, local SEO, Google runbook, analytics, TVS image sources |
 | `ops/` | Separate Cloudflare Worker: WhatsApp assistant, staff leads app and lead stats. Own `package.json`, rules in `ops/README.md`. Reads `src/data/site.ts` and `models.ts`, so redeploy it after price or contact changes |
 

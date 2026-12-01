@@ -1877,10 +1877,6 @@
     font-size: 0.875rem;
   }
 
-  .u-row > :nth-child(4)::after {
-    content: ' km';
-  }
-
   .u-row > :nth-child(6) {
     grid-area: price;
     justify-self: end;

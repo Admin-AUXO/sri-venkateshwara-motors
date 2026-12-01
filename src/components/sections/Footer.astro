@@ -2,6 +2,7 @@
 import Lockup from '../Lockup.astro';
 import '../../styles/sections/visit.css';
 import '../../styles/sections/footer.css';
+import '../../styles/sections/compact.css';
 import Icon from '../Icon.astro';
 import { copy, langs, type Lang } from '../../data/i18n';
 import { site, showrooms, telHref, waHref } from '../../data/site';
@@ -65,10 +66,10 @@ const pageOf = (r: (typeof showrooms)[number]) => (r.brand === 'trust' ? trustHr
       {cols.map((c) => (
         <nav class="f-col" aria-label={c.title}>
           <p class="f-col-t">{c.title}</p>
-          <ul>{c.links.map(([h, l]) => <li><a href={h}>{l}</a></li>)}</ul>
+          <ul>{c.links.map(([h, l]) => <li class={h.includes('?budget=') ? 'is-extra' : undefined}><a href={h}>{l}</a></li>)}</ul>
         </nav>
       ))}
-      <div class="f-col">
+      <div class="f-col f-col-visit">
         <p class="f-col-t">{trust ? tc.foot.visit : t.nav.visit}</p>
         <ul class="f-shops">
           {shops.map((r) => (
