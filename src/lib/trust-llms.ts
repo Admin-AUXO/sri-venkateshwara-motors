@@ -14,7 +14,7 @@ export const trustSummary = async () => {
   return [
     `# ${r.name}`,
     '',
-    `> Second-hand bikes, scooters and mopeds of every make in Anekal, Karnataka. ${r.street}, ${site.locality}, ${site.region} ${site.postcode}, India (${r.landmark?.en}). Phone and WhatsApp ${site.phoneDisplay}. Open Monday to Saturday 09:00–19:00, Sunday 09:00–17:00 (to be confirmed). Kannada, Tamil and English.`,
+    `> Pre-owned bikes, scooters and mopeds of every make in Anekal, Karnataka. ${r.street}, ${site.locality}, ${site.region} ${site.postcode}, India (${r.landmark?.en}). Phone and WhatsApp ${site.phoneDisplay}. Open Monday to Saturday 09:00–19:00, Sunday 09:00–17:00 (to be confirmed). Kannada, Tamil and English.`,
     '',
     `Sister business: Sri Venkateshwara Motors, the TVS showroom on Anekal–Hosur Road, about 2 km south (${tvsSite}/). Design preview, not yet approved by the dealer.`,
     '',
@@ -25,7 +25,7 @@ export const trustSummary = async () => {
     `- Bikes in stock: ${abs('/bikes/')}`,
     `- Your first bike: ${abs('/first-bike/')}`,
     `- A bike for work: ${abs('/bike-for-work/')}`,
-    `- Loan on a second-hand bike: ${abs('/loan/')}`,
+    `- Loan on a pre-owned bike: ${abs('/loan/')}`,
     `- Sell or exchange a bike: ${abs('/sell/')}`,
     `- Checks and papers: ${abs('/papers/')}`,
     `- Visit: ${abs('/visit/')}`,

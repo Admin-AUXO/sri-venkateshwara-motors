@@ -69,24 +69,24 @@ export const hubCopy: Record<'en' | 'kn' | 'ta', { title: string; tvsKind: strin
 };
 
 export const routeCopy: Record<'en' | 'kn' | 'ta', { road: string; north: string; south: string; east: string; trust: string; tvs: string; km: string; gap: string; open: string }> = {
-  en: { road: 'Chandapura–Anekal Road', north: 'Chandapura', south: 'Anekal town', east: 'Hosur', trust: 'Trust · second-hand', tvs: 'TVS showroom', km: '1 km', gap: '2 km', open: 'Open in Google Maps' },
+  en: { road: 'Chandapura–Anekal Road', north: 'Chandapura', south: 'Anekal town', east: 'Hosur', trust: 'Trust · pre-owned', tvs: 'TVS showroom', km: '1 km', gap: '2 km', open: 'Open in Google Maps' },
   kn: { road: 'ಚಂದಾಪುರ ರಸ್ತೆ', north: 'ಚಂದಾಪುರ', south: 'ಆನೇಕಲ್ ಪಟ್ಟಣ', east: 'ಹೊಸೂರು', trust: 'ಟ್ರಸ್ಟ್', tvs: 'TVS ಶೋರೂಂ', km: '1 ಕಿಮೀ', gap: '2 ಕಿಮೀ', open: 'Google Maps ನಲ್ಲಿ ತೆರೆಯಿರಿ' },
   ta: { road: 'சந்தாபுரா ரோடு', north: 'சந்தாபுரா', south: 'ஆனேக்கல் நகரம்', east: 'ஓசூர்', trust: 'டிரஸ்ட்', tvs: 'TVS ஷோரூம்', km: '1 கிமீ', gap: '2 கிமீ', open: 'Google Maps-ல் திறக்க' }
 };
 
 export const pageMeta: Record<'en' | 'kn' | 'ta', Record<TvsSeg, string>> = {
   en: {
-    showrooms: 'Both showrooms in Anekal: the TVS showroom on Anekal–Hosur Road and Trust Sri Venkateshwara Motors for second-hand bikes. Hours, map and directions.',
+    showrooms: 'Both showrooms in Anekal: the TVS showroom on Anekal–Hosur Road and Trust Sri Venkateshwara Motors for pre-owned bikes. Hours, map and directions.',
     'after-you-choose': 'Every step after you choose a TVS in Anekal: test ride, price and finance, booking, papers, delivery day and number plate, with what to bring.',
     service: 'TVS service and repairs in Anekal: book on WhatsApp, the roadside helpline, and what your first year of service looks like.'
   },
   kn: {
-    showrooms: 'ಆನೇಕಲ್‌ನ ಎರಡು ಶೋರೂಂಗಳು: ಆನೇಕಲ್–ಹೊಸೂರು ರಸ್ತೆಯ TVS ಶೋರೂಂ ಮತ್ತು ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್‌ಗೆ ಟ್ರಸ್ಟ್ ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್. ಸಮಯ, ನಕ್ಷೆ, ದಾರಿ.',
+    showrooms: 'ಆನೇಕಲ್‌ನ ಎರಡು ಶೋರೂಂಗಳು: ಆನೇಕಲ್–ಹೊಸೂರು ರಸ್ತೆಯ TVS ಶೋರೂಂ ಮತ್ತು ಪ್ರೀ-ಓನ್ಡ್‌ಗೆ ಟ್ರಸ್ಟ್ ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್. ಸಮಯ, ನಕ್ಷೆ, ದಾರಿ.',
     'after-you-choose': 'ಆನೇಕಲ್‌ನಲ್ಲಿ TVS ಆರಿಸಿದ ನಂತರದ ಎಲ್ಲಾ ಹಂತ: ಟೆಸ್ಟ್ ರೈಡ್, ಬೆಲೆ, ಫೈನಾನ್ಸ್, ಬುಕಿಂಗ್, ದಾಖಲೆ, ಡೆಲಿವರಿ, ನಂಬರ್ ಪ್ಲೇಟ್.',
     service: 'ಆನೇಕಲ್‌ನಲ್ಲಿ TVS ಸರ್ವಿಸ್, ರಿಪೇರಿ: ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಬುಕ್ ಮಾಡಿ, ರೋಡ್‌ಸೈಡ್ ಸಹಾಯವಾಣಿ, ಮೊದಲ ವರ್ಷದ ಸರ್ವಿಸ್.'
   },
   ta: {
-    showrooms: 'ஆனேக்கலில் இரண்டு ஷோரூம்கள்: ஆனேக்கல்–ஓசூர் ரோடு TVS ஷோரூம், செகண்ட் ஹேண்டுக்கு டிரஸ்ட் ஸ்ரீ வெங்கடேஸ்வரா மோட்டார்ஸ். நேரம், வரைபடம், வழி.',
+    showrooms: 'ஆனேக்கலில் இரண்டு ஷோரூம்கள்: ஆனேக்கல்–ஓசூர் ரோடு TVS ஷோரூம், ப்ரீ-ஓன்டுக்கு டிரஸ்ட் ஸ்ரீ வெங்கடேஸ்வரா மோட்டார்ஸ். நேரம், வரைபடம், வழி.',
     'after-you-choose': 'ஆனேக்கலில் TVS தேர்ந்தெடுத்த பின் எல்லா படிகளும்: டெஸ்ட் ரைடு, விலை, ஃபைனான்ஸ், புக்கிங், ஆவணம், டெலிவரி, நம்பர் பிளேட்.',
     service: 'ஆனேக்கலில் TVS சர்வீஸ், ரிப்பேர்: வாட்ஸ்அப்பில் புக் பண்ணுங்க, ரோடுசைடு ஹெல்ப்லைன், முதல் வருட சர்வீஸ்.'
   }

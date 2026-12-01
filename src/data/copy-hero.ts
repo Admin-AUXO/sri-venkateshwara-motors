@@ -12,7 +12,7 @@ export const heroCopy: Record<'en' | 'kn' | 'ta', {
     showrooms: '2 showrooms',
     lineup: 'Featured TVS models',
     footnote: '*Indicative starting ex-showroom price in Bengaluru, checked 27 Nov 2026. Ask us for the on-road price.',
-    facts: { models: 'TVS models to compare here', from: 'starting ex-showroom*', days: 'days a week open', showrooms: 'showrooms in Anekal: new TVS and second-hand' },
+    facts: { models: 'TVS models to compare here', from: 'starting ex-showroom*', days: 'days a week open', showrooms: 'showrooms in Anekal: new TVS and pre-owned' },
     factsLabel: 'Key facts',
     you: {
       jupiter: 'Ask us for a Jupiter test ride.',
@@ -26,7 +26,7 @@ export const heroCopy: Record<'en' | 'kn' | 'ta', {
     showrooms: '2 ಶೋರೂಂಗಳು',
     lineup: 'ಆಯ್ದ TVS ಮಾಡೆಲ್‌ಗಳು',
     footnote: '*ಬೆಂಗಳೂರಿನ ಆರಂಭಿಕ ಎಕ್ಸ್-ಶೋರೂಂ ಬೆಲೆ, 27 ನವೆಂಬರ್ 2026ರಂದು ನೋಡಿದ್ದು. ಆನ್-ರೋಡ್ ಬೆಲೆಗೆ ನಮ್ಮನ್ನು ಕೇಳಿ.',
-    facts: { models: 'ಇಲ್ಲಿ ಹೋಲಿಸಬಹುದಾದ TVS ಮಾಡೆಲ್‌ಗಳು', from: 'ಆರಂಭಿಕ ಎಕ್ಸ್-ಶೋರೂಂ ಬೆಲೆ*', days: 'ವಾರದ ಎಲ್ಲಾ ದಿನ ತೆರೆದಿರುತ್ತದೆ', showrooms: 'ಆನೇಕಲ್‌ನಲ್ಲಿ ಶೋರೂಂಗಳು: ಹೊಸ TVS, ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್' },
+    facts: { models: 'ಇಲ್ಲಿ ಹೋಲಿಸಬಹುದಾದ TVS ಮಾಡೆಲ್‌ಗಳು', from: 'ಆರಂಭಿಕ ಎಕ್ಸ್-ಶೋರೂಂ ಬೆಲೆ*', days: 'ವಾರದ ಎಲ್ಲಾ ದಿನ ತೆರೆದಿರುತ್ತದೆ', showrooms: 'ಆನೇಕಲ್‌ನಲ್ಲಿ ಶೋರೂಂಗಳು: ಹೊಸ TVS, ಪ್ರೀ-ಓನ್ಡ್' },
     factsLabel: 'ಮುಖ್ಯ ಅಂಕಿಅಂಶಗಳು',
     you: {
       jupiter: 'Jupiter ಟೆಸ್ಟ್ ರೈಡ್‌ಗೆ ನಮ್ಮನ್ನು ಕೇಳಿ.',
@@ -40,7 +40,7 @@ export const heroCopy: Record<'en' | 'kn' | 'ta', {
     showrooms: '2 ஷோரூம்கள்',
     lineup: 'தேர்ந்தெடுத்த TVS மாடல்கள்',
     footnote: '*பெங்களூரு தொடக்க எக்ஸ்-ஷோரூம் விலை, 27 நவம்பர் 2026 அன்று பார்த்தது. ஆன்-ரோடு விலைக்கு எங்களைக் கேளுங்க.',
-    facts: { models: 'இங்கே ஒப்பிடக்கூடிய TVS மாடல்கள்', from: 'தொடக்க எக்ஸ்-ஷோரூம் விலை*', days: 'வாரம் முழுக்க திறந்திருக்கும்', showrooms: 'ஆனேக்கலில் ஷோரூம்கள்: புது TVS, செகண்ட் ஹேண்ட்' },
+    facts: { models: 'இங்கே ஒப்பிடக்கூடிய TVS மாடல்கள்', from: 'தொடக்க எக்ஸ்-ஷோரூம் விலை*', days: 'வாரம் முழுக்க திறந்திருக்கும்', showrooms: 'ஆனேக்கலில் ஷோரூம்கள்: புது TVS, ப்ரீ-ஓன்ட்' },
     factsLabel: 'முக்கிய கணக்குகள்',
     you: {
       jupiter: 'Jupiter டெஸ்ட் ரைடுக்கு எங்களிடம் கேளுங்க.',

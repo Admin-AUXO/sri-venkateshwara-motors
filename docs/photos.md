@@ -17,7 +17,7 @@ Every Google Business Profile post and photo upload helps ranking (see `local-se
 
 ## What to use where
 
-Each empty slot on the preview shows its role, file name, what to shoot and the size. Save the photo as `src/assets/photos/<slot>.jpg` (jpg, png or webp) and rebuild; the placeholder disappears. Shoot everything landscape.
+Each empty slot on the preview shows its role, file name, what to shoot and the size. Save the photo as `src/assets/photos/<slot>.jpg` (jpg, png or webp) and rebuild; the placeholder disappears. Shoot everything landscape. A placeholder always keeps the shape of the photo it stands for (4:3 unless the slot says otherwise); in small boxes the description shortens and the size line, camera icon and then the description drop out.
 
 **Which photo suits which role**
 
@@ -63,7 +63,7 @@ Each empty slot on the preview shows its role, file name, what to shoot and the 
 | TVS Anekal page | `tvs-floor`: floor, wide (shot 3) | `tvs-desk`: service desk and waiting area (shots 7, 9) | `tvs-lineup`: one model, hero style (shot 4) | `storefront-evening` (shot 2) |
 | Trust /visit/ | `trust-storefront` | `trust-floor`: bikes in rows, price tags visible | `trust-row`: bikes in a line outside | `trust-counter`: RC, insurance and keys, numbers hidden |
 
-**Each second-hand bike:** `src/assets/used/<bike id>/`. `01` front three-quarter is the main and card photo; then the gallery: `02` side, `03` rear, `04` dashboard and odometer, `05` engine, `06` tyres, `07` papers with numbers masked. Once the first photo arrives, that bike's placeholders go.
+**Each pre-owned bike:** `src/assets/used/<bike id>/`. `01` front three-quarter is the main and card photo; then the gallery: `02` side, `03` rear, `04` dashboard and odometer, `05` engine, `06` tyres, `07` papers with numbers masked. Once the first photo arrives, that bike's placeholders go.
 
 **Customer deliveries:** `src/assets/customers/`, shown in the stories gallery once there is consent (shot 13).
 

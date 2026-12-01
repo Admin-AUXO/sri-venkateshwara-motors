@@ -66,16 +66,16 @@ export interface TrustCopy {
 
 export const trustCopy: Record<Lang, TrustCopy> = {
   en: {
-    nav: { bikes: 'Bikes in stock', sell: 'Sell your bike', papers: 'Checks and papers', visit: 'Visit us', tvs: 'New TVS showroom', loan: 'Loan on a second-hand bike', first: 'Your first bike', work: 'A bike for work' },
+    nav: { bikes: 'Bikes in stock', sell: 'Sell your bike', papers: 'Checks and papers', visit: 'Visit us', tvs: 'New TVS showroom', loan: 'Loan on a pre-owned bike', first: 'Your first bike', work: 'A bike for work' },
     meta: {
-      home: { title: 'Trust Sri Venkateshwara Motors, Anekal | Second-hand bikes', description: 'Second-hand bikes, scooters and mopeds of every make on Chandapura–Anekal Road. See the bike, ride it, and check the RC, loan and challans before you pay.' },
-      bikes: { title: 'Second-hand bikes in stock, Anekal | TSV Motors', description: 'Every second-hand bike and scooter on our floor in Anekal, with year, kilometres, owners and asking price. Filter by budget, type and make.' },
-      sell: { title: 'Sell or exchange your bike in Anekal | TSV Motors', description: 'Send your bike’s details on WhatsApp for a price. Sell it, or put it towards a second-hand bike or a new TVS.' },
-      papers: { title: 'Six checks and the papers for a second-hand bike | TSV Motors', description: 'What to check on any second-hand bike before you pay, and who signs which paper for the RC transfer in Karnataka.' },
+      home: { title: 'Trust Sri Venkateshwara Motors, Anekal | Pre-owned bikes', description: 'Pre-owned (second-hand) bikes, scooters and mopeds of every make on Chandapura–Anekal Road. See the bike, ride it, and check the RC, loan and challans before you pay.' },
+      bikes: { title: 'Pre-owned bikes in stock, Anekal | TSV Motors', description: 'Every pre-owned (second-hand) bike and scooter on our floor in Anekal, with year, kilometres, owners and asking price. Filter by budget, type and make.' },
+      sell: { title: 'Sell or exchange your bike in Anekal | TSV Motors', description: 'Send your bike’s details on WhatsApp for a price. Sell it, or put it towards a pre-owned bike or a new TVS.' },
+      papers: { title: 'Six checks and the papers for a pre-owned bike | TSV Motors', description: 'What to check on any pre-owned bike before you pay, and who signs which paper for the RC transfer in Karnataka.' },
       visit: { title: 'Visit Trust Sri Venkateshwara Motors, Chandapura Road, Anekal', description: 'Ground floor, 502/1, Chandapura–Anekal Road, Kavalahosahalli, below the Trama Club sign. Hours, directions, call and WhatsApp.' }
     },
     bikeTitle: '{bike} {year}, {km} km, {price} | TSV Motors',
-    bikeDesc: 'Second-hand {bike}, {year}, {km} km, {owner}, {reg}. Asking {price} at Trust Sri Venkateshwara Motors, Anekal.',
+    bikeDesc: 'Pre-owned {bike}, {year}, {km} km, {owner}, {reg}. Asking {price} at Trust Sri Venkateshwara Motors, Anekal.',
     latest: 'Newly added bikes',
     seeAll: 'See all {n} bikes',
     checksMore: 'All six checks and the papers',
@@ -96,7 +96,7 @@ export const trustCopy: Record<Lang, TrustCopy> = {
     papersList: ['RC in the seller’s name, chassis and engine numbers matching', 'Insurance, valid or ready to renew', 'Pollution certificate', 'Service record, if there is one', 'Bank NOC and Form 35, if it ever had a loan'],
     tnNote: 'Tamil Nadu number: it needs a NOC from the Tamil Nadu RTO (Form 28) before it moves to Karnataka. Ask us how long that takes.',
     share: 'Share on WhatsApp',
-    shareText: 'Have a look at this second-hand {bike} at Trust Sri Venkateshwara Motors, Anekal: {url}',
+    shareText: 'Have a look at this pre-owned {bike} at Trust Sri Venkateshwara Motors, Anekal: {url}',
     similar: 'More bikes in this budget',
     stepsTitle: 'Selling in four steps',
     steps: [
@@ -141,16 +141,16 @@ export const trustCopy: Record<Lang, TrustCopy> = {
     chips: ['Ground floor', 'Below the Trama Club sign', 'About 2 km from the TVS showroom'],
   },
   kn: {
-    nav: { bikes: 'ಸ್ಟಾಕ್‌ನಲ್ಲಿರುವ ಗಾಡಿಗಳು', sell: 'ನಿಮ್ಮ ಗಾಡಿ ಮಾರಿ', papers: 'ಪರಿಶೀಲನೆ, ದಾಖಲೆಗಳು', visit: 'ನಮ್ಮಲ್ಲಿಗೆ ಬನ್ನಿ', tvs: 'ಹೊಸ TVS ಶೋರೂಂ', loan: 'ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್ ಲೋನ್', first: 'ನಿಮ್ಮ ಮೊದಲ ಬೈಕ್', work: 'ಕೆಲಸಕ್ಕೆ ಬೈಕ್' },
+    nav: { bikes: 'ಸ್ಟಾಕ್‌ನಲ್ಲಿರುವ ಗಾಡಿಗಳು', sell: 'ನಿಮ್ಮ ಗಾಡಿ ಮಾರಿ', papers: 'ಪರಿಶೀಲನೆ, ದಾಖಲೆಗಳು', visit: 'ನಮ್ಮಲ್ಲಿಗೆ ಬನ್ನಿ', tvs: 'ಹೊಸ TVS ಶೋರೂಂ', loan: 'ಪ್ರೀ-ಓನ್ಡ್ ಬೈಕ್ ಲೋನ್', first: 'ನಿಮ್ಮ ಮೊದಲ ಬೈಕ್', work: 'ಕೆಲಸಕ್ಕೆ ಬೈಕ್' },
     meta: {
-      home: { title: 'ಟ್ರಸ್ಟ್ ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್ | ಆನೇಕಲ್ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್', description: 'ಚಂದಾಪುರ–ಆನೇಕಲ್ ರಸ್ತೆಯಲ್ಲಿ ಎಲ್ಲಾ ಕಂಪನಿಗಳ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್, ಸ್ಕೂಟರ್, ಮೊಪೆಡ್. ಗಾಡಿ ನೋಡಿ, ಓಡಿಸಿ, ಹಣ ಕೊಡುವ ಮೊದಲು ಆರ್‌ಸಿ, ಲೋನ್, ಚಲನ್ ಚೆಕ್ ಮಾಡಿ.' },
-      bikes: { title: 'ಆನೇಕಲ್‌ನಲ್ಲಿ ಸ್ಟಾಕ್‌ನಲ್ಲಿರುವ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್‌ಗಳು | TSV Motors', description: 'ನಮ್ಮ ಶೋರೂಂನಲ್ಲಿರುವ ಎಲ್ಲಾ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್, ಸ್ಕೂಟರ್: ವರ್ಷ, ಕಿಲೋಮೀಟರ್, ಓನರ್‌ಗಳು, ಹೇಳಿದ ಬೆಲೆ. ಬಜೆಟ್, ವಿಧ, ಕಂಪನಿ ಪ್ರಕಾರ ನೋಡಿ.' },
-      sell: { title: 'ಆನೇಕಲ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಗಾಡಿ ಮಾರಿ ಅಥವಾ ಎಕ್ಸ್‌ಚೇಂಜ್ ಮಾಡಿ | TSV Motors', description: 'ಗಾಡಿ ವಿವರ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳಿಸಿ, ಬೆಲೆ ಹೇಳುತ್ತೇವೆ. ಮಾರಿ, ಅಥವಾ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಗಾಡಿ ಅಥವಾ ಹೊಸ TVSಗೆ ಹಾಕಿ.' },
-      papers: { title: 'ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್: ಆರು ಪರಿಶೀಲನೆ, ದಾಖಲೆಗಳು | TSV Motors', description: 'ಹಣ ಕೊಡುವ ಮೊದಲು ಯಾವುದೇ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್‌ನಲ್ಲಿ ಏನು ನೋಡಬೇಕು, ಕರ್ನಾಟಕದಲ್ಲಿ ಆರ್‌ಸಿ ಟ್ರಾನ್ಸ್‌ಫರ್‌ಗೆ ಯಾರು ಯಾವ ದಾಖಲೆಗೆ ಸಹಿ ಮಾಡಬೇಕು.' },
+      home: { title: 'ಟ್ರಸ್ಟ್ ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್ | ಆನೇಕಲ್ ಪ್ರೀ-ಓನ್ಡ್ ಬೈಕ್', description: 'ಚಂದಾಪುರ–ಆನೇಕಲ್ ರಸ್ತೆಯಲ್ಲಿ ಎಲ್ಲಾ ಕಂಪನಿಗಳ ಪ್ರೀ-ಓನ್ಡ್ ಬೈಕ್, ಸ್ಕೂಟರ್, ಮೊಪೆಡ್. ಗಾಡಿ ನೋಡಿ, ಓಡಿಸಿ, ಹಣ ಕೊಡುವ ಮೊದಲು ಆರ್‌ಸಿ, ಲೋನ್, ಚಲನ್ ಚೆಕ್ ಮಾಡಿ.' },
+      bikes: { title: 'ಆನೇಕಲ್‌ನಲ್ಲಿ ಸ್ಟಾಕ್‌ನಲ್ಲಿರುವ ಪ್ರೀ-ಓನ್ಡ್ ಬೈಕ್‌ಗಳು | TSV Motors', description: 'ನಮ್ಮ ಶೋರೂಂನಲ್ಲಿರುವ ಎಲ್ಲಾ ಪ್ರೀ-ಓನ್ಡ್ ಬೈಕ್, ಸ್ಕೂಟರ್: ವರ್ಷ, ಕಿಲೋಮೀಟರ್, ಓನರ್‌ಗಳು, ಹೇಳಿದ ಬೆಲೆ. ಬಜೆಟ್, ವಿಧ, ಕಂಪನಿ ಪ್ರಕಾರ ನೋಡಿ.' },
+      sell: { title: 'ಆನೇಕಲ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಗಾಡಿ ಮಾರಿ ಅಥವಾ ಎಕ್ಸ್‌ಚೇಂಜ್ ಮಾಡಿ | TSV Motors', description: 'ಗಾಡಿ ವಿವರ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳಿಸಿ, ಬೆಲೆ ಹೇಳುತ್ತೇವೆ. ಮಾರಿ, ಅಥವಾ ಪ್ರೀ-ಓನ್ಡ್ ಗಾಡಿ ಅಥವಾ ಹೊಸ TVSಗೆ ಹಾಕಿ.' },
+      papers: { title: 'ಪ್ರೀ-ಓನ್ಡ್ ಬೈಕ್: ಆರು ಪರಿಶೀಲನೆ, ದಾಖಲೆಗಳು | TSV Motors', description: 'ಹಣ ಕೊಡುವ ಮೊದಲು ಯಾವುದೇ ಪ್ರೀ-ಓನ್ಡ್ ಬೈಕ್‌ನಲ್ಲಿ ಏನು ನೋಡಬೇಕು, ಕರ್ನಾಟಕದಲ್ಲಿ ಆರ್‌ಸಿ ಟ್ರಾನ್ಸ್‌ಫರ್‌ಗೆ ಯಾರು ಯಾವ ದಾಖಲೆಗೆ ಸಹಿ ಮಾಡಬೇಕು.' },
       visit: { title: 'ಟ್ರಸ್ಟ್ ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್, ಚಂದಾಪುರ ರಸ್ತೆ, ಆನೇಕಲ್‌ಗೆ ಬನ್ನಿ', description: 'ನೆಲ ಮಹಡಿ, 502/1, ಚಂದಾಪುರ–ಆನೇಕಲ್ ರಸ್ತೆ, ಕಾವಲಹೊಸಹಳ್ಳಿ, ಟ್ರಾಮಾ ಕ್ಲಬ್ ಬೋರ್ಡ್ ಕೆಳಗೆ. ಸಮಯ, ದಾರಿ, ಕರೆ, ವಾಟ್ಸಾಪ್.' }
     },
-    bikeTitle: '{bike} {year} ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್, {km} km, {price} | TSV Motors',
-    bikeDesc: 'ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ {bike}, {year}, {km} km, {owner}, {reg}. ಆನೇಕಲ್‌ನ ಟ್ರಸ್ಟ್ ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್‌ನಲ್ಲಿ ಹೇಳಿದ ಬೆಲೆ {price}.',
+    bikeTitle: '{bike} {year} ಪ್ರೀ-ಓನ್ಡ್, {km} km, {price} | TSV Motors',
+    bikeDesc: 'ಪ್ರೀ-ಓನ್ಡ್ {bike}, {year}, {km} km, {owner}, {reg}. ಆನೇಕಲ್‌ನ ಟ್ರಸ್ಟ್ ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್‌ನಲ್ಲಿ ಹೇಳಿದ ಬೆಲೆ {price}.',
     latest: 'ಹೊಸದಾಗಿ ಸೇರಿದ ಗಾಡಿಗಳು',
     seeAll: 'ಎಲ್ಲಾ {n} ಗಾಡಿಗಳನ್ನು ನೋಡಿ',
     checksMore: 'ಆರು ಪರಿಶೀಲನೆ ಮತ್ತು ದಾಖಲೆಗಳು',
@@ -171,7 +171,7 @@ export const trustCopy: Record<Lang, TrustCopy> = {
     papersList: ['ಮಾರುವವರ ಹೆಸರಲ್ಲಿ ಆರ್‌ಸಿ, ಚಾಸಿ ಮತ್ತು ಎಂಜಿನ್ ನಂಬರ್ ಹೊಂದಿಕೆ', 'ಇನ್ಶೂರೆನ್ಸ್, ಚಾಲ್ತಿಯಲ್ಲಿ ಅಥವಾ ರಿನ್ಯೂಗೆ ರೆಡಿ', 'ಪೊಲ್ಯೂಷನ್ ಸರ್ಟಿಫಿಕೇಟ್', 'ಸರ್ವಿಸ್ ರೆಕಾರ್ಡ್, ಇದ್ದರೆ', 'ಎಂದಾದರೂ ಲೋನ್ ಇದ್ದಿದ್ದರೆ ಬ್ಯಾಂಕ್ NOC ಮತ್ತು ಫಾರ್ಮ್ 35'],
     tnNote: 'ತಮಿಳುನಾಡು ನಂಬರ್: ಕರ್ನಾಟಕಕ್ಕೆ ಬರಲು ತಮಿಳುನಾಡು RTO NOC (ಫಾರ್ಮ್ 28) ಮೊದಲು ಬೇಕು. ಎಷ್ಟು ದಿನ ಆಗುತ್ತದೆ ಅಂತ ನಮ್ಮನ್ನು ಕೇಳಿ.',
     share: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಶೇರ್ ಮಾಡಿ',
-    shareText: 'ಆನೇಕಲ್‌ನ ಟ್ರಸ್ಟ್ ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್‌ನಲ್ಲಿ ಈ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ {bike} ನೋಡಿ: {url}',
+    shareText: 'ಆನೇಕಲ್‌ನ ಟ್ರಸ್ಟ್ ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ ಮೋಟಾರ್ಸ್‌ನಲ್ಲಿ ಈ ಪ್ರೀ-ಓನ್ಡ್ {bike} ನೋಡಿ: {url}',
     similar: 'ಇದೇ ಬಜೆಟ್‌ನ ಇನ್ನಷ್ಟು ಗಾಡಿಗಳು',
     stepsTitle: 'ನಾಲ್ಕು ಹಂತದಲ್ಲಿ ಮಾರಾಟ',
     steps: [
@@ -216,16 +216,16 @@ export const trustCopy: Record<Lang, TrustCopy> = {
     chips: ['ನೆಲ ಮಹಡಿ', 'ಟ್ರಾಮಾ ಕ್ಲಬ್ ಬೋರ್ಡ್ ಕೆಳಗೆ', 'TVS ಶೋರೂಂನಿಂದ ಸುಮಾರು 2 ಕಿಮೀ'],
   },
   ta: {
-    nav: { bikes: 'ஸ்டாக்கில் உள்ள வண்டிகள்', sell: 'உங்க வண்டியை விற்க', papers: 'சரிபார்ப்பு, ஆவணங்கள்', visit: 'எங்களிடம் வாங்க', tvs: 'புது TVS ஷோரூம்', loan: 'செகண்ட் ஹேண்ட் பைக் லோன்', first: 'உங்க முதல் பைக்', work: 'வேலைக்கு ஒரு பைக்' },
+    nav: { bikes: 'ஸ்டாக்கில் உள்ள வண்டிகள்', sell: 'உங்க வண்டியை விற்க', papers: 'சரிபார்ப்பு, ஆவணங்கள்', visit: 'எங்களிடம் வாங்க', tvs: 'புது TVS ஷோரூம்', loan: 'ப்ரீ-ஓன்ட் பைக் லோன்', first: 'உங்க முதல் பைக்', work: 'வேலைக்கு ஒரு பைக்' },
     meta: {
-      home: { title: 'டிரஸ்ட் ஸ்ரீ வெங்கடேஸ்வரா மோட்டார்ஸ் | ஆனேக்கல் செகண்ட் ஹேண்ட் பைக்', description: 'சந்தாபுரா–ஆனேக்கல் ரோட்டில் எல்லா கம்பெனி செகண்ட் ஹேண்ட் பைக், ஸ்கூட்டர், மொபெட். வண்டியைப் பாருங்க, ஓட்டிப் பாருங்க, பணம் கொடுக்கும் முன் ஆர்சி, லோன், சலான் செக் பண்ணுங்க.' },
-      bikes: { title: 'ஆனேக்கலில் ஸ்டாக்கில் உள்ள செகண்ட் ஹேண்ட் பைக்குகள் | TSV Motors', description: 'எங்க ஷோரூமில் உள்ள எல்லா செகண்ட் ஹேண்ட் பைக், ஸ்கூட்டர்: வருடம், கிலோமீட்டர், ஓனர்கள், சொல்லும் விலை. பட்ஜெட், வகை, கம்பெனி வாரியாகப் பாருங்க.' },
-      sell: { title: 'ஆனேக்கலில் உங்க வண்டியை விற்கவும், எக்ஸ்சேஞ்ச் செய்யவும் | TSV Motors', description: 'வண்டி விவரத்தை வாட்ஸ்அப்பில் அனுப்புங்க, விலை சொல்றோம். விற்கலாம், அல்லது செகண்ட் ஹேண்ட் வண்டிக்கோ புது TVS-க்கோ போடலாம்.' },
-      papers: { title: 'செகண்ட் ஹேண்ட் பைக்: ஆறு சரிபார்ப்பு, ஆவணங்கள் | TSV Motors', description: 'பணம் கொடுக்கும் முன் எந்த செகண்ட் ஹேண்ட் பைக்கிலும் என்ன பார்க்கணும், கர்நாடகாவில் ஆர்சி டிரான்ஸ்பருக்கு யார் எந்த ஆவணத்தில் கையெழுத்திடணும்.' },
+      home: { title: 'டிரஸ்ட் ஸ்ரீ வெங்கடேஸ்வரா மோட்டார்ஸ் | ஆனேக்கல் ப்ரீ-ஓன்ட் பைக்', description: 'சந்தாபுரா–ஆனேக்கல் ரோட்டில் எல்லா கம்பெனி ப்ரீ-ஓன்ட் பைக், ஸ்கூட்டர், மொபெட். வண்டியைப் பாருங்க, ஓட்டிப் பாருங்க, பணம் கொடுக்கும் முன் ஆர்சி, லோன், சலான் செக் பண்ணுங்க.' },
+      bikes: { title: 'ஆனேக்கலில் ஸ்டாக்கில் உள்ள ப்ரீ-ஓன்ட் பைக்குகள் | TSV Motors', description: 'எங்க ஷோரூமில் உள்ள எல்லா ப்ரீ-ஓன்ட் பைக், ஸ்கூட்டர்: வருடம், கிலோமீட்டர், ஓனர்கள், சொல்லும் விலை. பட்ஜெட், வகை, கம்பெனி வாரியாகப் பாருங்க.' },
+      sell: { title: 'ஆனேக்கலில் உங்க வண்டியை விற்கவும், எக்ஸ்சேஞ்ச் செய்யவும் | TSV Motors', description: 'வண்டி விவரத்தை வாட்ஸ்அப்பில் அனுப்புங்க, விலை சொல்றோம். விற்கலாம், அல்லது ப்ரீ-ஓன்ட் வண்டிக்கோ புது TVS-க்கோ போடலாம்.' },
+      papers: { title: 'ப்ரீ-ஓன்ட் பைக்: ஆறு சரிபார்ப்பு, ஆவணங்கள் | TSV Motors', description: 'பணம் கொடுக்கும் முன் எந்த ப்ரீ-ஓன்ட் பைக்கிலும் என்ன பார்க்கணும், கர்நாடகாவில் ஆர்சி டிரான்ஸ்பருக்கு யார் எந்த ஆவணத்தில் கையெழுத்திடணும்.' },
       visit: { title: 'டிரஸ்ட் ஸ்ரீ வெங்கடேஸ்வரா மோட்டார்ஸ், சந்தாபுரா ரோடு, ஆனேக்கல்', description: 'தரைத்தளம், 502/1, சந்தாபுரா–ஆனேக்கல் ரோடு, காவலஹொசஹள்ளி, டிராமா கிளப் போர்டுக்குக் கீழே. நேரம், வழி, கால், வாட்ஸ்அப்.' }
     },
-    bikeTitle: '{bike} {year} செகண்ட் ஹேண்ட், {km} km, {price} | TSV Motors',
-    bikeDesc: 'செகண்ட் ஹேண்ட் {bike}, {year}, {km} km, {owner}, {reg}. ஆனேக்கல் டிரஸ்ட் ஸ்ரீ வெங்கடேஸ்வரா மோட்டார்ஸில் சொல்லும் விலை {price}.',
+    bikeTitle: '{bike} {year} ப்ரீ-ஓன்ட், {km} km, {price} | TSV Motors',
+    bikeDesc: 'ப்ரீ-ஓன்ட் {bike}, {year}, {km} km, {owner}, {reg}. ஆனேக்கல் டிரஸ்ட் ஸ்ரீ வெங்கடேஸ்வரா மோட்டார்ஸில் சொல்லும் விலை {price}.',
     latest: 'புதுசா சேர்ந்த வண்டிகள்',
     seeAll: 'எல்லா {n} வண்டிகளையும் பாருங்க',
     checksMore: 'ஆறு சரிபார்ப்பும் ஆவணங்களும்',
@@ -246,7 +246,7 @@ export const trustCopy: Record<Lang, TrustCopy> = {
     papersList: ['விற்பவர் பெயரில் ஆர்சி, சேஸி, இன்ஜின் நம்பர் பொருத்தம்', 'இன்சூரன்ஸ், செல்லுபடியானது அல்லது ரினியூவுக்கு ரெடி', 'பொல்யூஷன் சர்டிபிகேட்', 'சர்வீஸ் ரெக்கார்டு, இருந்தால்', 'எப்போதாவது லோன் இருந்திருந்தால் பேங்க் NOC, ஃபார்ம் 35'],
     tnNote: 'தமிழ்நாடு நம்பர்: கர்நாடகாவுக்கு மாற தமிழ்நாடு RTO NOC (ஃபார்ம் 28) முதலில் வேணும். எத்தனை நாள் ஆகும்னு எங்களைக் கேளுங்க.',
     share: 'வாட்ஸ்அப்பில் ஷேர் பண்ணுங்க',
-    shareText: 'ஆனேக்கல் டிரஸ்ட் ஸ்ரீ வெங்கடேஸ்வரா மோட்டார்ஸில் இந்த செகண்ட் ஹேண்ட் {bike}-ஐப் பாருங்க: {url}',
+    shareText: 'ஆனேக்கல் டிரஸ்ட் ஸ்ரீ வெங்கடேஸ்வரா மோட்டார்ஸில் இந்த ப்ரீ-ஓன்ட் {bike}-ஐப் பாருங்க: {url}',
     similar: 'இதே பட்ஜெட்டில இன்னும் வண்டிகள்',
     stepsTitle: 'நாலு படியில விற்பனை',
     steps: [

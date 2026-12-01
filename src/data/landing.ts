@@ -92,10 +92,10 @@ export const firstBikeCopy: Record<Lang, FirstBikeCopy> = {
     nav: 'First bike',
     meta: {
       title: 'Your first bike or scooter in Anekal | TSV Motors',
-      description: 'Your first second-hand bike or scooter in Anekal: scooter or bike, what a budget buys, the papers and licence you need, and first-month tips.'
+      description: 'Your first pre-owned bike or scooter in Anekal: scooter or bike, what a budget buys, the papers and licence you need, and first-month tips.'
     },
     heroTitle: 'Your first ride, sorted.',
-    heroLede: 'Tell us your budget and where you ride. We will send photos of second-hand scooters and bikes that fit, and explain every paper before you decide.',
+    heroLede: 'Tell us your budget and where you ride. We will send photos of pre-owned scooters and bikes that fit, and explain every paper before you decide.',
     cta: 'Tell us your budget on WhatsApp',
     ctaSecondary: 'See bikes under ₹60,000',
     wa: "Hi, this is my first bike and I'd like some help choosing.\nBudget:\nWhere I ride (home, college, work):\nScooter or bike:\nI have: learner's licence / driving licence / neither yet\n(web: first-bike)",
@@ -147,7 +147,7 @@ export const firstBikeCopy: Record<Lang, FirstBikeCopy> = {
     ],
     stockTitle: 'Scooters and bikes under ₹60,000',
     stockLede: 'Asking prices with kilometres and owners. Stock changes every few days.',
-    stockMore: 'See all second-hand bikes',
+    stockMore: 'See all pre-owned bikes',
     closingTitle: 'Not sure where to start?',
     closingBody: 'Send your budget and how you ride. No need to know the model. We will reply with bikes to look at.',
     closingCta: 'Ask on WhatsApp'
@@ -157,10 +157,10 @@ export const firstBikeCopy: Record<Lang, FirstBikeCopy> = {
     nav: 'ಮೊದಲ ಬೈಕ್',
     meta: {
       title: 'ಆನೇಕಲ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಮೊದಲ ಬೈಕ್, ಸ್ಕೂಟರ್ | TSV Motors',
-      description: 'ಮೊದಲ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್ ಅಥವಾ ಸ್ಕೂಟರ್ ಆಯ್ಕೆ: ಸ್ಕೂಟರ್ ಬೇಕಾ ಬೈಕ್ ಬೇಕಾ, ಬಜೆಟ್‌ಗೆ ಏನು ಸಿಗುತ್ತದೆ, ಬೇಕಾದ ಪೇಪರ್ಸ್, ಲೈಸೆನ್ಸ್, ಮೊದಲ ತಿಂಗಳ ಟಿಪ್ಸ್.'
+      description: 'ಮೊದಲ ಪ್ರೀ-ಓನ್ಡ್ ಬೈಕ್ ಅಥವಾ ಸ್ಕೂಟರ್ ಆಯ್ಕೆ: ಸ್ಕೂಟರ್ ಬೇಕಾ ಬೈಕ್ ಬೇಕಾ, ಬಜೆಟ್‌ಗೆ ಏನು ಸಿಗುತ್ತದೆ, ಬೇಕಾದ ಪೇಪರ್ಸ್, ಲೈಸೆನ್ಸ್, ಮೊದಲ ತಿಂಗಳ ಟಿಪ್ಸ್.'
     },
     heroTitle: 'ನಿಮ್ಮ ಮೊದಲ ಗಾಡಿ, ಸುಲಭವಾಗಿ.',
-    heroLede: 'ನಿಮ್ಮ ಬಜೆಟ್ ಮತ್ತು ಎಲ್ಲಿ ಓಡಿಸ್ತೀರಿ ಅಂತ ಹೇಳಿ. ಹೊಂದುವ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಸ್ಕೂಟರ್, ಬೈಕ್ ಫೋಟೋ ಕಳಿಸ್ತೀವಿ. ನಿರ್ಧಾರ ಮಾಡುವ ಮೊದಲು ಪ್ರತಿ ಪೇಪರ್ ಬಗ್ಗೆ ವಿವರಿಸ್ತೀವಿ.',
+    heroLede: 'ನಿಮ್ಮ ಬಜೆಟ್ ಮತ್ತು ಎಲ್ಲಿ ಓಡಿಸ್ತೀರಿ ಅಂತ ಹೇಳಿ. ಹೊಂದುವ ಪ್ರೀ-ಓನ್ಡ್ ಸ್ಕೂಟರ್, ಬೈಕ್ ಫೋಟೋ ಕಳಿಸ್ತೀವಿ. ನಿರ್ಧಾರ ಮಾಡುವ ಮೊದಲು ಪ್ರತಿ ಪೇಪರ್ ಬಗ್ಗೆ ವಿವರಿಸ್ತೀವಿ.',
     cta: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಬಜೆಟ್ ಹೇಳಿ',
     ctaSecondary: '₹60,000 ಒಳಗಿನ ಗಾಡಿಗಳನ್ನು ನೋಡಿ',
     wa: 'ನಮಸ್ಕಾರ, ಇದು ನನ್ನ ಮೊದಲ ಬೈಕ್, ಆಯ್ಕೆ ಮಾಡಲು ಸಹಾಯ ಬೇಕು.\nಬಜೆಟ್:\nಎಲ್ಲಿ ಓಡಿಸ್ತೀನಿ (ಮನೆ, ಕಾಲೇಜ್, ಕೆಲಸ):\nಸ್ಕೂಟರ್ ಅಥವಾ ಬೈಕ್:\nನನ್ನ ಹತ್ತಿರ: ಎಲ್‌ಎಲ್ / ಡ್ರೈವಿಂಗ್ ಲೈಸೆನ್ಸ್ / ಇನ್ನೂ ಇಲ್ಲ\n(web: first-bike · ಕನ್ನಡ)',
@@ -212,7 +212,7 @@ export const firstBikeCopy: Record<Lang, FirstBikeCopy> = {
     ],
     stockTitle: '₹60,000 ಒಳಗಿನ ಸ್ಕೂಟರ್, ಬೈಕ್',
     stockLede: 'ಹೇಳಿದ ಬೆಲೆ, ಕಿಮೀ, ಓನರ್ ವಿವರ ಸಹಿತ. ಸ್ಟಾಕ್ ಕೆಲವು ದಿನಕ್ಕೊಮ್ಮೆ ಬದಲಾಗುತ್ತದೆ.',
-    stockMore: 'ಎಲ್ಲಾ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಗಾಡಿಗಳನ್ನು ನೋಡಿ',
+    stockMore: 'ಎಲ್ಲಾ ಪ್ರೀ-ಓನ್ಡ್ ಗಾಡಿಗಳನ್ನು ನೋಡಿ',
     closingTitle: 'ಎಲ್ಲಿಂದ ಶುರು ಮಾಡಬೇಕು ಅಂತ ಗೊತ್ತಿಲ್ಲವಾ?',
     closingBody: 'ನಿಮ್ಮ ಬಜೆಟ್, ಹೇಗೆ ಓಡಿಸ್ತೀರಿ ಅಂತ ಕಳಿಸಿ. ಮಾಡೆಲ್ ಗೊತ್ತಿರಬೇಕಾಗಿಲ್ಲ. ನೋಡಬೇಕಾದ ಗಾಡಿಗಳನ್ನು ನಾವು ಕಳಿಸ್ತೀವಿ.',
     closingCta: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೇಳಿ'
@@ -222,10 +222,10 @@ export const firstBikeCopy: Record<Lang, FirstBikeCopy> = {
     nav: 'முதல் பைக்',
     meta: {
       title: 'ஆனேக்கல்ல உங்க முதல் பைக், ஸ்கூட்டர் | TSV Motors',
-      description: 'முதல் செகண்ட் ஹேண்ட் பைக் அல்லது ஸ்கூட்டர் தேர்வு: ஸ்கூட்டரா பைக்கா, பட்ஜெட்டுக்கு என்ன கிடைக்கும், தேவையான பேப்பர், லைசென்ஸ், முதல் மாச டிப்ஸ்.'
+      description: 'முதல் ப்ரீ-ஓன்ட் பைக் அல்லது ஸ்கூட்டர் தேர்வு: ஸ்கூட்டரா பைக்கா, பட்ஜெட்டுக்கு என்ன கிடைக்கும், தேவையான பேப்பர், லைசென்ஸ், முதல் மாச டிப்ஸ்.'
     },
     heroTitle: 'உங்க முதல் வண்டி, சுலபமா.',
-    heroLede: 'உங்க பட்ஜெட்டும் எங்க ஓட்டுவீங்கன்னும் சொல்லுங்க. பொருந்துற செகண்ட் ஹேண்ட் ஸ்கூட்டர், பைக் போட்டோ அனுப்புறோம். முடிவு பண்றதுக்கு முன்னாடி ஒவ்வொரு பேப்பரையும் விளக்குறோம்.',
+    heroLede: 'உங்க பட்ஜெட்டும் எங்க ஓட்டுவீங்கன்னும் சொல்லுங்க. பொருந்துற ப்ரீ-ஓன்ட் ஸ்கூட்டர், பைக் போட்டோ அனுப்புறோம். முடிவு பண்றதுக்கு முன்னாடி ஒவ்வொரு பேப்பரையும் விளக்குறோம்.',
     cta: 'வாட்ஸ்அப்ல உங்க பட்ஜெட் சொல்லுங்க',
     ctaSecondary: '₹60,000-க்குள்ள வண்டிகளைப் பாருங்க',
     wa: 'வணக்கம், இது என் முதல் பைக், தேர்வு பண்ண உதவி வேணும்.\nபட்ஜெட்:\nஎங்க ஓட்டுவேன் (வீடு, காலேஜ், வேலை):\nஸ்கூட்டர் அல்லது பைக்:\nஎன்கிட்ட: எல்எல் / டிரைவிங் லைசென்ஸ் / இன்னும் இல்ல\n(web: first-bike · தமிழ்)',
@@ -277,7 +277,7 @@ export const firstBikeCopy: Record<Lang, FirstBikeCopy> = {
     ],
     stockTitle: '₹60,000-க்குள்ள ஸ்கூட்டர், பைக்',
     stockLede: 'சொன்ன விலை, கிமீ, ஓனர் விவரத்தோட. ஸ்டாக் சில நாளுக்கு ஒரு தடவை மாறும்.',
-    stockMore: 'எல்லா செகண்ட் ஹேண்ட் வண்டிகளையும் பாருங்க',
+    stockMore: 'எல்லா ப்ரீ-ஓன்ட் வண்டிகளையும் பாருங்க',
     closingTitle: 'எங்க இருந்து ஆரம்பிக்கறதுன்னு தெரியலையா?',
     closingBody: 'உங்க பட்ஜெட்டும் எப்படி ஓட்டுவீங்கன்னும் அனுப்புங்க. மாடல் தெரிய வேண்டாம். பார்க்க வேண்டிய வண்டிகளை நாங்க அனுப்புறோம்.',
     closingCta: 'வாட்ஸ்அப்ல கேளுங்க'
@@ -289,11 +289,11 @@ export const workBikeCopy: Record<Lang, WorkBikeCopy> = {
     slug: 'bike-for-work',
     nav: 'Bike for work',
     meta: {
-      title: 'Second-hand bikes for work and deliveries in Anekal | TSV Motors',
-      description: 'Second-hand bikes and mopeds for commutes, factory shifts and deliveries around Anekal, Jigani and Attibele: running cost, comfort, load and servicing.'
+      title: 'Pre-owned bikes for work and deliveries in Anekal | TSV Motors',
+      description: 'Pre-owned bikes and mopeds for commutes, factory shifts and deliveries around Anekal, Jigani and Attibele: running cost, comfort, load and servicing.'
     },
     heroTitle: 'A bike that works as hard as you do.',
-    heroLede: 'For daily commutes, factory shifts and delivery rounds around Anekal. Tell us your route and your shift, and we will show second-hand bikes that suit it.',
+    heroLede: 'For daily commutes, factory shifts and delivery rounds around Anekal. Tell us your route and your shift, and we will show pre-owned bikes that suit it.',
     cta: 'Tell us your route on WhatsApp',
     ctaSecondary: 'See bikes in stock',
     wa: "Hi, I need a bike for work.\nWork: commute / factory shift / delivery\nDaily distance (km):\nBudget:\nLoad I carry (if any):\n(web: work-bike)",
@@ -336,7 +336,7 @@ export const workBikeCopy: Record<Lang, WorkBikeCopy> = {
         title: 'Servicing close by',
         lede: 'A bike that stops is a day without pay. Know where it will be looked after.',
         points: [
-          { t: 'Our TVS showroom runs a workshop', d: 'It is about 2 km away on Anekal–Hosur Road. Ask us what it can look at on a second-hand bike of another make, and how to book.' },
+          { t: 'Our TVS showroom runs a workshop', d: 'It is about 2 km away on Anekal–Hosur Road. Ask us what it can look at on a pre-owned bike of another make, and how to book.' },
           { t: 'Have a mechanic look first', d: 'Ask our workshop to look over the bike with you before you decide.' },
           { t: 'Plan the first service', d: 'Ask when the next service is due, so it does not fall on a busy week.' },
           { t: 'Spares for your make', d: 'Common commuter makes usually have spares and mechanics nearby. Ask us before you choose an unusual one.' }
@@ -346,7 +346,7 @@ export const workBikeCopy: Record<Lang, WorkBikeCopy> = {
     stockTitle: 'Bikes and mopeds under ₹60,000',
     stockLede: 'Asking prices with kilometres and owners. Stock changes every few days.',
     stockScooters: 'Scooters in the same budget',
-    stockMore: 'See all second-hand bikes',
+    stockMore: 'See all pre-owned bikes',
     closingTitle: 'Starting a new job on Monday?',
     closingBody: 'Send your route, your shift and your budget. We will reply with bikes to look at, and tell you which papers to bring.',
     closingCta: 'Ask on WhatsApp'
@@ -355,11 +355,11 @@ export const workBikeCopy: Record<Lang, WorkBikeCopy> = {
     slug: 'bike-for-work',
     nav: 'ಕೆಲಸಕ್ಕೆ ಬೈಕ್',
     meta: {
-      title: 'ಆನೇಕಲ್‌ನಲ್ಲಿ ಕೆಲಸ, ಡೆಲಿವರಿಗೆ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್ | TSV Motors',
-      description: 'ಆನೇಕಲ್, ಜಿಗಣಿ, ಬೊಮ್ಮಸಂದ್ರ, ಅತ್ತಿಬೆಲೆ, ಚಂದಾಪುರ ಸುತ್ತ ದಿನದ ಓಡಾಟ, ಫ್ಯಾಕ್ಟರಿ ಶಿಫ್ಟ್, ಡೆಲಿವರಿ ಕೆಲಸಕ್ಕೆ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್, ಮೊಪೆಡ್. ರನ್ನಿಂಗ್ ಕಾಸ್ಟ್, ಆರಾಮ, ಲೋಡ್, ಸರ್ವಿಸ್ ವಿವರ.'
+      title: 'ಆನೇಕಲ್‌ನಲ್ಲಿ ಕೆಲಸ, ಡೆಲಿವರಿಗೆ ಪ್ರೀ-ಓನ್ಡ್ ಬೈಕ್ | TSV Motors',
+      description: 'ಆನೇಕಲ್, ಜಿಗಣಿ, ಬೊಮ್ಮಸಂದ್ರ, ಅತ್ತಿಬೆಲೆ, ಚಂದಾಪುರ ಸುತ್ತ ದಿನದ ಓಡಾಟ, ಫ್ಯಾಕ್ಟರಿ ಶಿಫ್ಟ್, ಡೆಲಿವರಿ ಕೆಲಸಕ್ಕೆ ಪ್ರೀ-ಓನ್ಡ್ ಬೈಕ್, ಮೊಪೆಡ್. ರನ್ನಿಂಗ್ ಕಾಸ್ಟ್, ಆರಾಮ, ಲೋಡ್, ಸರ್ವಿಸ್ ವಿವರ.'
     },
     heroTitle: 'ನಿಮ್ಮಷ್ಟೇ ದುಡಿಯುವ ಬೈಕ್.',
-    heroLede: 'ಆನೇಕಲ್ ಸುತ್ತ ದಿನದ ಓಡಾಟ, ಫ್ಯಾಕ್ಟರಿ ಶಿಫ್ಟ್, ಡೆಲಿವರಿಗೆ. ನಿಮ್ಮ ರೂಟ್, ಶಿಫ್ಟ್ ಹೇಳಿ, ಹೊಂದುವ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್ ತೋರಿಸ್ತೀವಿ.',
+    heroLede: 'ಆನೇಕಲ್ ಸುತ್ತ ದಿನದ ಓಡಾಟ, ಫ್ಯಾಕ್ಟರಿ ಶಿಫ್ಟ್, ಡೆಲಿವರಿಗೆ. ನಿಮ್ಮ ರೂಟ್, ಶಿಫ್ಟ್ ಹೇಳಿ, ಹೊಂದುವ ಪ್ರೀ-ಓನ್ಡ್ ಬೈಕ್ ತೋರಿಸ್ತೀವಿ.',
     cta: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ನಿಮ್ಮ ರೂಟ್ ಹೇಳಿ',
     ctaSecondary: 'ಸ್ಟಾಕ್‌ನಲ್ಲಿರುವ ಗಾಡಿ ನೋಡಿ',
     wa: 'ನಮಸ್ಕಾರ, ಕೆಲಸಕ್ಕೆ ಬೈಕ್ ಬೇಕು.\nಕೆಲಸ: ಓಡಾಟ / ಫ್ಯಾಕ್ಟರಿ ಶಿಫ್ಟ್ / ಡೆಲಿವರಿ\nದಿನಕ್ಕೆ ಎಷ್ಟು ಕಿಮೀ:\nಬಜೆಟ್:\nಲೋಡ್ ಇದ್ದರೆ:\n(web: work-bike · ಕನ್ನಡ)',
@@ -402,7 +402,7 @@ export const workBikeCopy: Record<Lang, WorkBikeCopy> = {
         title: 'ಹತ್ತಿರದಲ್ಲೇ ಸರ್ವಿಸ್',
         lede: 'ಗಾಡಿ ನಿಂತರೆ ಆ ದಿನದ ಸಂಬಳ ಹೋಗುತ್ತದೆ. ಎಲ್ಲಿ ನೋಡಿಕೊಳ್ಳುತ್ತಾರೆ ಅಂತ ಮೊದಲೇ ತಿಳಿಯಿರಿ.',
         points: [
-          { t: 'ನಮ್ಮ TVS ಶೋರೂಂನಲ್ಲಿ ವರ್ಕ್‌ಶಾಪ್ ಇದೆ', d: 'ಆನೇಕಲ್–ಹೊಸೂರು ರಸ್ತೆಯಲ್ಲಿ ಇಲ್ಲಿಂದ ಸುಮಾರು 2 ಕಿಮೀ. ಬೇರೆ ಕಂಪನಿಯ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್‌ಗೆ ಅಲ್ಲಿ ಏನು ನೋಡ್ತಾರೆ, ಬುಕ್ ಮಾಡುವುದು ಹೇಗೆ ಅಂತ ನಮ್ಮನ್ನು ಕೇಳಿ.' },
+          { t: 'ನಮ್ಮ TVS ಶೋರೂಂನಲ್ಲಿ ವರ್ಕ್‌ಶಾಪ್ ಇದೆ', d: 'ಆನೇಕಲ್–ಹೊಸೂರು ರಸ್ತೆಯಲ್ಲಿ ಇಲ್ಲಿಂದ ಸುಮಾರು 2 ಕಿಮೀ. ಬೇರೆ ಕಂಪನಿಯ ಪ್ರೀ-ಓನ್ಡ್ ಬೈಕ್‌ಗೆ ಅಲ್ಲಿ ಏನು ನೋಡ್ತಾರೆ, ಬುಕ್ ಮಾಡುವುದು ಹೇಗೆ ಅಂತ ನಮ್ಮನ್ನು ಕೇಳಿ.' },
           { t: 'ಮೊದಲು ಮೆಕ್ಯಾನಿಕ್ ನೋಡಲಿ', d: 'ನಿರ್ಧರಿಸುವ ಮೊದಲು ನಮ್ಮ ವರ್ಕ್‌ಶಾಪ್‌ನವರು ನಿಮ್ಮ ಜೊತೆ ಬೈಕ್ ನೋಡಲಿ ಅಂತ ಕೇಳಿ.' },
           { t: 'ಮೊದಲ ಸರ್ವಿಸ್ ಪ್ಲಾನ್ ಮಾಡಿ', d: 'ಮುಂದಿನ ಸರ್ವಿಸ್ ಯಾವಾಗ ಅಂತ ಕೇಳಿ, ಬ್ಯುಸಿ ವಾರದಲ್ಲಿ ಬರದಂತೆ.' },
           { t: 'ನಿಮ್ಮ ಕಂಪನಿಯ ಸ್ಪೇರ್ಸ್', d: 'ಸಾಮಾನ್ಯ ಕಮ್ಯೂಟರ್ ಕಂಪನಿಗಳಿಗೆ ಸ್ಪೇರ್ಸ್, ಮೆಕ್ಯಾನಿಕ್ ಹತ್ತಿರದಲ್ಲೇ ಸಿಗುತ್ತಾರೆ. ಅಪರೂಪದ ಮಾಡೆಲ್ ಆರಿಸುವ ಮೊದಲು ನಮ್ಮನ್ನು ಕೇಳಿ.' }
@@ -412,7 +412,7 @@ export const workBikeCopy: Record<Lang, WorkBikeCopy> = {
     stockTitle: '₹60,000 ಒಳಗಿನ ಬೈಕ್, ಮೊಪೆಡ್',
     stockLede: 'ಹೇಳಿದ ಬೆಲೆ, ಕಿಮೀ, ಓನರ್ ವಿವರ ಸಹಿತ. ಸ್ಟಾಕ್ ಕೆಲವು ದಿನಕ್ಕೊಮ್ಮೆ ಬದಲಾಗುತ್ತದೆ.',
     stockScooters: 'ಇದೇ ಬಜೆಟ್‌ನ ಸ್ಕೂಟರ್‌ಗಳು',
-    stockMore: 'ಎಲ್ಲಾ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಗಾಡಿಗಳನ್ನು ನೋಡಿ',
+    stockMore: 'ಎಲ್ಲಾ ಪ್ರೀ-ಓನ್ಡ್ ಗಾಡಿಗಳನ್ನು ನೋಡಿ',
     closingTitle: 'ಸೋಮವಾರದಿಂದ ಹೊಸ ಕೆಲಸ ಶುರುನಾ?',
     closingBody: 'ನಿಮ್ಮ ರೂಟ್, ಶಿಫ್ಟ್, ಬಜೆಟ್ ಕಳಿಸಿ. ನೋಡಬೇಕಾದ ಗಾಡಿಗಳನ್ನು, ತರಬೇಕಾದ ಪೇಪರ್ಸ್ ಅನ್ನು ನಾವು ಹೇಳ್ತೀವಿ.',
     closingCta: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೇಳಿ'
@@ -421,11 +421,11 @@ export const workBikeCopy: Record<Lang, WorkBikeCopy> = {
     slug: 'bike-for-work',
     nav: 'வேலைக்கு பைக்',
     meta: {
-      title: 'ஆனேக்கல்ல வேலை, டெலிவரிக்கு செகண்ட் ஹேண்ட் பைக் | TSV Motors',
-      description: 'ஆனேக்கல், ஜிகனி, பொம்மசந்திரா, அத்திப்பள்ளி, சந்தாபுரா சுத்தி தினசரி போக்குவரத்து, ஃபேக்டரி ஷிஃப்ட், டெலிவரி வேலைக்கு செகண்ட் ஹேண்ட் பைக், மொபெட். ரன்னிங் காஸ்ட், வசதி, லோடு, சர்வீஸ் விவரம்.'
+      title: 'ஆனேக்கல்ல வேலை, டெலிவரிக்கு ப்ரீ-ஓன்ட் பைக் | TSV Motors',
+      description: 'ஆனேக்கல், ஜிகனி, பொம்மசந்திரா, அத்திப்பள்ளி, சந்தாபுரா சுத்தி தினசரி போக்குவரத்து, ஃபேக்டரி ஷிஃப்ட், டெலிவரி வேலைக்கு ப்ரீ-ஓன்ட் பைக், மொபெட். ரன்னிங் காஸ்ட், வசதி, லோடு, சர்வீஸ் விவரம்.'
     },
     heroTitle: 'உங்கள மாதிரியே உழைக்கிற பைக்.',
-    heroLede: 'ஆனேக்கல் சுத்தி தினசரி போக்குவரத்து, ஃபேக்டரி ஷிஃப்ட், டெலிவரிக்கு. உங்க ரூட், ஷிஃப்ட் சொல்லுங்க, பொருந்துற செகண்ட் ஹேண்ட் பைக் காட்டுறோம்.',
+    heroLede: 'ஆனேக்கல் சுத்தி தினசரி போக்குவரத்து, ஃபேக்டரி ஷிஃப்ட், டெலிவரிக்கு. உங்க ரூட், ஷிஃப்ட் சொல்லுங்க, பொருந்துற ப்ரீ-ஓன்ட் பைக் காட்டுறோம்.',
     cta: 'வாட்ஸ்அப்ல உங்க ரூட் சொல்லுங்க',
     ctaSecondary: 'ஸ்டாக்ல இருக்கற வண்டிகளைப் பாருங்க',
     wa: 'வணக்கம், வேலைக்கு பைக் வேணும்.\nவேலை: போக்குவரத்து / ஃபேக்டரி ஷிஃப்ட் / டெலிவரி\nதினமும் எத்தனை கிமீ:\nபட்ஜெட்:\nலோடு இருந்தா:\n(web: work-bike · தமிழ்)',
@@ -468,7 +468,7 @@ export const workBikeCopy: Record<Lang, WorkBikeCopy> = {
         title: 'பக்கத்துலயே சர்வீஸ்',
         lede: 'வண்டி நின்னா அன்னைக்கு சம்பளம் போச்சு. எங்க பார்த்துப்பாங்கன்னு முன்னாடியே தெரிஞ்சுக்கோங்க.',
         points: [
-          { t: 'எங்க TVS ஷோரூம்ல வொர்க்ஷாப் இருக்கு', d: 'ஆனேக்கல்–ஓசூர் ரோட்ல இங்க இருந்து சுமார் 2 கிமீ. வேற கம்பெனி செகண்ட் ஹேண்ட் பைக்குக்கு அங்க என்ன பார்ப்பாங்க, எப்படி புக் பண்றதுன்னு எங்ககிட்ட கேளுங்க.' },
+          { t: 'எங்க TVS ஷோரூம்ல வொர்க்ஷாப் இருக்கு', d: 'ஆனேக்கல்–ஓசூர் ரோட்ல இங்க இருந்து சுமார் 2 கிமீ. வேற கம்பெனி ப்ரீ-ஓன்ட் பைக்குக்கு அங்க என்ன பார்ப்பாங்க, எப்படி புக் பண்றதுன்னு எங்ககிட்ட கேளுங்க.' },
           { t: 'முதல்ல மெக்கானிக் பார்க்கட்டும்', d: 'முடிவு பண்றதுக்கு முன்னாடி எங்க வொர்க்ஷாப் ஆளை உங்களோட சேர்ந்து பைக்கைப் பார்க்கச் சொல்லுங்க.' },
           { t: 'முதல் சர்வீஸை பிளான் பண்ணுங்க', d: 'அடுத்த சர்வீஸ் எப்பன்னு கேளுங்க, பிஸியான வாரத்துல வராம இருக்க.' },
           { t: 'உங்க கம்பெனிக்கு ஸ்பேர்ஸ்', d: 'பொதுவான கம்யூட்டர் கம்பெனிகளுக்கு ஸ்பேர்ஸ், மெக்கானிக் பக்கத்துலயே கிடைக்கும். அபூர்வமான மாடல் எடுக்கறதுக்கு முன்னாடி எங்ககிட்ட கேளுங்க.' }
@@ -478,7 +478,7 @@ export const workBikeCopy: Record<Lang, WorkBikeCopy> = {
     stockTitle: '₹60,000-க்குள்ள பைக், மொபெட்',
     stockLede: 'சொன்ன விலை, கிமீ, ஓனர் விவரத்தோட. ஸ்டாக் சில நாளுக்கு ஒரு தடவை மாறும்.',
     stockScooters: 'இதே பட்ஜெட்டுல ஸ்கூட்டர்கள்',
-    stockMore: 'எல்லா செகண்ட் ஹேண்ட் வண்டிகளையும் பாருங்க',
+    stockMore: 'எல்லா ப்ரீ-ஓன்ட் வண்டிகளையும் பாருங்க',
     closingTitle: 'திங்கள்ல இருந்து புது வேலையா?',
     closingBody: 'உங்க ரூட், ஷிஃப்ட், பட்ஜெட் அனுப்புங்க. பார்க்க வேண்டிய வண்டிகளையும் கொண்டு வர வேண்டிய பேப்பரையும் நாங்க சொல்றோம்.',
     closingCta: 'வாட்ஸ்அப்ல கேளுங்க'
@@ -490,13 +490,13 @@ export const loanPageCopy: Record<Lang, LoanPageCopy> = {
     slug: 'loan',
     nav: 'Bike loan',
     meta: {
-      title: 'Second-hand bike loan in Anekal: what to bring | TSV Motors',
-      description: 'Second-hand bike loan in Anekal: what lenders look at, documents for salaried, self-employed, farmers and students, and how the down payment works.'
+      title: 'Pre-owned bike loan in Anekal: what to bring | TSV Motors',
+      description: 'Pre-owned bike loan in Anekal: what lenders look at, documents for salaried, self-employed, farmers and students, and how the down payment works.'
     },
-    heroTitle: 'Planning a loan for a second-hand bike?',
+    heroTitle: 'Planning a loan for a pre-owned bike?',
     heroLede: 'Know what to bring before you apply. Lenders differ, so we tell you what is usual and then ask the lender for the rest.',
     cta: 'Ask about a loan on WhatsApp',
-    wa: "Hi, I'd like a loan on a second-hand bike.\nBike I like:\nBudget:\nDown payment I can make:\nI am: salaried / self-employed / a farmer / a student\n(web: loan-page)",
+    wa: "Hi, I'd like a loan on a pre-owned bike.\nBike I like:\nBudget:\nDown payment I can make:\nI am: salaried / self-employed / a farmer / a student\n(web: loan-page)",
     noteTitle: 'Read this first',
     note: 'This page is general guidance, not an offer. Lenders set their own rules, rates and approvals. Ask us which lenders work with us and what they need, and get every figure in writing from the lender.',
     looksTitle: 'What lenders usually look at',
@@ -533,7 +533,7 @@ export const loanPageCopy: Record<Lang, LoanPageCopy> = {
     faqTitle: 'Loan questions',
     faq: [
       { q: 'How much loan can I get?', a: 'The lender decides, based on your income, the bike’s value and its age. Ask the lender for the amount in writing.' },
-      { q: 'Can I get a loan on any second-hand bike?', a: 'Not always. Many lenders prefer bikes up to about five years old with clear papers and no earlier loan pending. Ask us before you fall for a bike.' },
+      { q: 'Can I get a loan on any pre-owned bike?', a: 'Not always. Many lenders prefer bikes up to about five years old with clear papers and no earlier loan pending. Ask us before you fall for a bike.' },
       { q: 'What if I have no salary slip?', a: 'Self-employed riders and farmers can usually show bank statements and business or land papers instead. Ask the lender what they accept.' },
       { q: 'Will you tell me the interest rate and EMI?', a: 'Rates and EMI come from the lender, and they change by person and bike. Ask the lender for the full figures, including all fees, before you sign.' }
     ],
@@ -545,13 +545,13 @@ export const loanPageCopy: Record<Lang, LoanPageCopy> = {
     slug: 'loan',
     nav: 'ಬೈಕ್ ಲೋನ್',
     meta: {
-      title: 'ಆನೇಕಲ್‌ನಲ್ಲಿ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್ ಲೋನ್: ಏನು ತರಬೇಕು | TSV Motors',
-      description: 'ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್ ಲೋನ್‌ಗೆ ಲೆಂಡರ್ ಸಾಮಾನ್ಯವಾಗಿ ಏನು ನೋಡ್ತಾರೆ, ಸಂಬಳದವರು, ಸ್ವಂತ ಕೆಲಸದವರು, ರೈತರು, ವಿದ್ಯಾರ್ಥಿಗಳು ತರಬೇಕಾದ ದಾಖಲೆ, ಡೌನ್ ಪೇಮೆಂಟ್ ಹೇಗೆ, ಹಂತಗಳು.'
+      title: 'ಆನೇಕಲ್‌ನಲ್ಲಿ ಪ್ರೀ-ಓನ್ಡ್ ಬೈಕ್ ಲೋನ್: ಏನು ತರಬೇಕು | TSV Motors',
+      description: 'ಪ್ರೀ-ಓನ್ಡ್ ಬೈಕ್ ಲೋನ್‌ಗೆ ಲೆಂಡರ್ ಸಾಮಾನ್ಯವಾಗಿ ಏನು ನೋಡ್ತಾರೆ, ಸಂಬಳದವರು, ಸ್ವಂತ ಕೆಲಸದವರು, ರೈತರು, ವಿದ್ಯಾರ್ಥಿಗಳು ತರಬೇಕಾದ ದಾಖಲೆ, ಡೌನ್ ಪೇಮೆಂಟ್ ಹೇಗೆ, ಹಂತಗಳು.'
     },
-    heroTitle: 'ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್‌ಗೆ ಲೋನ್ ಯೋಚನೆ ಇದೆಯಾ?',
+    heroTitle: 'ಪ್ರೀ-ಓನ್ಡ್ ಬೈಕ್‌ಗೆ ಲೋನ್ ಯೋಚನೆ ಇದೆಯಾ?',
     heroLede: 'ಅರ್ಜಿ ಹಾಕುವ ಮೊದಲು ಏನು ತರಬೇಕು ಅಂತ ತಿಳಿಯಿರಿ. ಲೆಂಡರ್‌ಗಳು ಬೇರೆ ಬೇರೆ, ಹಾಗಾಗಿ ಸಾಮಾನ್ಯವಾಗಿ ಏನು ಅಂತ ನಾವು ಹೇಳ್ತೀವಿ, ಉಳಿದದ್ದು ಲೆಂಡರ್‌ನ್ನು ಕೇಳ್ತೀವಿ.',
     cta: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಲೋನ್ ಬಗ್ಗೆ ಕೇಳಿ',
-    wa: 'ನಮಸ್ಕಾರ, ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್‌ಗೆ ಲೋನ್ ಬೇಕು.\nಇಷ್ಟವಾದ ಬೈಕ್:\nಬಜೆಟ್:\nಡೌನ್ ಪೇಮೆಂಟ್ ಎಷ್ಟು ಕೊಡಬಹುದು:\nನಾನು: ಸಂಬಳದವರು / ಸ್ವಂತ ಕೆಲಸ / ರೈತ / ವಿದ್ಯಾರ್ಥಿ\n(web: loan-page · ಕನ್ನಡ)',
+    wa: 'ನಮಸ್ಕಾರ, ಪ್ರೀ-ಓನ್ಡ್ ಬೈಕ್‌ಗೆ ಲೋನ್ ಬೇಕು.\nಇಷ್ಟವಾದ ಬೈಕ್:\nಬಜೆಟ್:\nಡೌನ್ ಪೇಮೆಂಟ್ ಎಷ್ಟು ಕೊಡಬಹುದು:\nನಾನು: ಸಂಬಳದವರು / ಸ್ವಂತ ಕೆಲಸ / ರೈತ / ವಿದ್ಯಾರ್ಥಿ\n(web: loan-page · ಕನ್ನಡ)',
     noteTitle: 'ಮೊದಲು ಇದನ್ನು ಓದಿ',
     note: 'ಇದು ಸಾಮಾನ್ಯ ಮಾಹಿತಿ, ಆಫರ್ ಅಲ್ಲ. ನಿಯಮ, ಬಡ್ಡಿ, ಅನುಮೋದನೆ ಲೆಂಡರ್‌ನದ್ದು. ನಮ್ಮ ಜೊತೆ ಯಾವ ಲೆಂಡರ್‌ಗಳು ಕೆಲಸ ಮಾಡ್ತಾರೆ, ಅವರಿಗೆ ಏನು ಬೇಕು ಅಂತ ನಮ್ಮನ್ನು ಕೇಳಿ. ಪ್ರತಿ ಅಂಕಿ ಲೆಂಡರ್‌ನಿಂದ ಬರವಣಿಗೆಯಲ್ಲಿ ತಗೊಳ್ಳಿ.',
     looksTitle: 'ಲೆಂಡರ್ ಸಾಮಾನ್ಯವಾಗಿ ಏನು ನೋಡ್ತಾರೆ',
@@ -588,7 +588,7 @@ export const loanPageCopy: Record<Lang, LoanPageCopy> = {
     faqTitle: 'ಲೋನ್ ಬಗ್ಗೆ ಪ್ರಶ್ನೆಗಳು',
     faq: [
       { q: 'ಎಷ್ಟು ಲೋನ್ ಸಿಗುತ್ತದೆ?', a: 'ನಿಮ್ಮ ಆದಾಯ, ಬೈಕ್ ಮೌಲ್ಯ, ಬೈಕ್ ವಯಸ್ಸು ನೋಡಿ ಲೆಂಡರ್ ನಿರ್ಧರಿಸ್ತಾರೆ. ಮೊತ್ತವನ್ನು ಲೆಂಡರ್‌ನಿಂದ ಬರವಣಿಗೆಯಲ್ಲಿ ಕೇಳಿ.' },
-      { q: 'ಯಾವುದೇ ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಬೈಕ್‌ಗೆ ಲೋನ್ ಸಿಗುತ್ತದೆಯಾ?', a: 'ಯಾವಾಗಲೂ ಇಲ್ಲ. ಹಲವು ಲೆಂಡರ್‌ಗಳು ಸುಮಾರು ಐದು ವರ್ಷದ ಒಳಗಿನ, ಕ್ಲೀನ್ ಪೇಪರ್ಸ್ ಇರುವ, ಹಳೆಯ ಲೋನ್ ಬಾಕಿ ಇಲ್ಲದ ಬೈಕ್ ಇಷ್ಟಪಡ್ತಾರೆ. ಬೈಕ್ ಮೇಲೆ ಮನಸ್ಸಾಗುವ ಮೊದಲು ನಮ್ಮನ್ನು ಕೇಳಿ.' },
+      { q: 'ಯಾವುದೇ ಪ್ರೀ-ಓನ್ಡ್ ಬೈಕ್‌ಗೆ ಲೋನ್ ಸಿಗುತ್ತದೆಯಾ?', a: 'ಯಾವಾಗಲೂ ಇಲ್ಲ. ಹಲವು ಲೆಂಡರ್‌ಗಳು ಸುಮಾರು ಐದು ವರ್ಷದ ಒಳಗಿನ, ಕ್ಲೀನ್ ಪೇಪರ್ಸ್ ಇರುವ, ಹಳೆಯ ಲೋನ್ ಬಾಕಿ ಇಲ್ಲದ ಬೈಕ್ ಇಷ್ಟಪಡ್ತಾರೆ. ಬೈಕ್ ಮೇಲೆ ಮನಸ್ಸಾಗುವ ಮೊದಲು ನಮ್ಮನ್ನು ಕೇಳಿ.' },
       { q: 'ಸ್ಯಾಲರಿ ಸ್ಲಿಪ್ ಇಲ್ಲದಿದ್ದರೆ?', a: 'ಸ್ವಂತ ಕೆಲಸದವರು, ರೈತರು ಸಾಮಾನ್ಯವಾಗಿ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್, ವ್ಯಾಪಾರ ಅಥವಾ ಜಮೀನು ಪೇಪರ್ಸ್ ತೋರಿಸಬಹುದು. ಏನು ಒಪ್ಪುತ್ತಾರೆ ಅಂತ ಲೆಂಡರ್‌ನ್ನು ಕೇಳಿ.' },
       { q: 'ಬಡ್ಡಿ, EMI ನೀವು ಹೇಳ್ತೀರಾ?', a: 'ಬಡ್ಡಿ, EMI ಲೆಂಡರ್‌ನಿಂದ ಬರುತ್ತದೆ, ವ್ಯಕ್ತಿ ಮತ್ತು ಬೈಕ್ ಪ್ರಕಾರ ಬದಲಾಗುತ್ತದೆ. ಸಹಿ ಮಾಡುವ ಮೊದಲು ಎಲ್ಲಾ ಶುಲ್ಕ ಸೇರಿದ ಪೂರ್ತಿ ಅಂಕಿಗಳನ್ನು ಲೆಂಡರ್‌ನಿಂದ ಕೇಳಿ.' }
     ],
@@ -600,13 +600,13 @@ export const loanPageCopy: Record<Lang, LoanPageCopy> = {
     slug: 'loan',
     nav: 'பைக் லோன்',
     meta: {
-      title: 'ஆனேக்கல்ல செகண்ட் ஹேண்ட் பைக் லோன்: என்ன கொண்டு வரணும் | TSV Motors',
-      description: 'செகண்ட் ஹேண்ட் பைக் லோனுக்கு லெண்டர் பொதுவா என்ன பார்ப்பாங்க, சம்பளக்காரர், சுயதொழில், விவசாயி, மாணவர் கொண்டு வர வேண்டிய ஆவணம், டவுன் பேமெண்ட் எப்படி, படிகள்.'
+      title: 'ஆனேக்கல்ல ப்ரீ-ஓன்ட் பைக் லோன்: என்ன கொண்டு வரணும் | TSV Motors',
+      description: 'ப்ரீ-ஓன்ட் பைக் லோனுக்கு லெண்டர் பொதுவா என்ன பார்ப்பாங்க, சம்பளக்காரர், சுயதொழில், விவசாயி, மாணவர் கொண்டு வர வேண்டிய ஆவணம், டவுன் பேமெண்ட் எப்படி, படிகள்.'
     },
-    heroTitle: 'செகண்ட் ஹேண்ட் பைக்குக்கு லோன் யோசிக்கறீங்களா?',
+    heroTitle: 'ப்ரீ-ஓன்ட் பைக்குக்கு லோன் யோசிக்கறீங்களா?',
     heroLede: 'அப்ளை பண்றதுக்கு முன்னாடி என்ன கொண்டு வரணும்னு தெரிஞ்சுக்கோங்க. லெண்டர்கள் வேற வேற, அதனால பொதுவா என்னன்னு நாங்க சொல்றோம், மீதியை லெண்டர்கிட்ட கேட்போம்.',
     cta: 'வாட்ஸ்அப்ல லோன் பத்தி கேளுங்க',
-    wa: 'வணக்கம், செகண்ட் ஹேண்ட் பைக்குக்கு லோன் வேணும்.\nபிடிச்ச பைக்:\nபட்ஜெட்:\nடவுன் பேமெண்ட் எவ்வளவு கொடுக்கலாம்:\nநான்: சம்பளக்காரர் / சுயதொழில் / விவசாயி / மாணவர்\n(web: loan-page · தமிழ்)',
+    wa: 'வணக்கம், ப்ரீ-ஓன்ட் பைக்குக்கு லோன் வேணும்.\nபிடிச்ச பைக்:\nபட்ஜெட்:\nடவுன் பேமெண்ட் எவ்வளவு கொடுக்கலாம்:\nநான்: சம்பளக்காரர் / சுயதொழில் / விவசாயி / மாணவர்\n(web: loan-page · தமிழ்)',
     noteTitle: 'முதல்ல இதைப் படிங்க',
     note: 'இது பொதுவான தகவல், ஆஃபர் இல்ல. விதி, வட்டி, அனுமதி எல்லாம் லெண்டரோடது. எங்க கூட எந்த லெண்டர்கள் வேலை செய்றாங்க, அவங்களுக்கு என்ன வேணும்னு எங்ககிட்ட கேளுங்க. ஒவ்வொரு எண்ணையும் லெண்டர்கிட்ட எழுத்துல வாங்கிக்கோங்க.',
     looksTitle: 'லெண்டர் பொதுவா என்ன பார்ப்பாங்க',
@@ -643,7 +643,7 @@ export const loanPageCopy: Record<Lang, LoanPageCopy> = {
     faqTitle: 'லோன் பத்தி கேள்விகள்',
     faq: [
       { q: 'எவ்வளவு லோன் கிடைக்கும்?', a: 'உங்க வருமானம், பைக் மதிப்பு, பைக் வயசு பார்த்து லெண்டர் முடிவு பண்றாங்க. தொகையை லெண்டர்கிட்ட எழுத்துல கேளுங்க.' },
-      { q: 'எந்த செகண்ட் ஹேண்ட் பைக்குக்கும் லோன் கிடைக்குமா?', a: 'எப்பவும் இல்ல. நிறைய லெண்டர்கள் சுமார் அஞ்சு வருஷத்துக்குள்ள, கிளீன் பேப்பர் இருக்கற, பழைய லோன் பாக்கி இல்லாத பைக்கை விரும்புவாங்க. ஒரு பைக் மேல மனசு போகறதுக்கு முன்னாடி எங்ககிட்ட கேளுங்க.' },
+      { q: 'எந்த ப்ரீ-ஓன்ட் பைக்குக்கும் லோன் கிடைக்குமா?', a: 'எப்பவும் இல்ல. நிறைய லெண்டர்கள் சுமார் அஞ்சு வருஷத்துக்குள்ள, கிளீன் பேப்பர் இருக்கற, பழைய லோன் பாக்கி இல்லாத பைக்கை விரும்புவாங்க. ஒரு பைக் மேல மனசு போகறதுக்கு முன்னாடி எங்ககிட்ட கேளுங்க.' },
       { q: 'சேலரி ஸ்லிப் இல்லன்னா?', a: 'சுயதொழில் செய்றவங்க, விவசாயிகள் பொதுவா பேங்க் ஸ்டேட்மெண்ட், தொழில் அல்லது நில பேப்பரைக் காட்டலாம். எதை ஏத்துக்குவாங்கன்னு லெண்டர்கிட்ட கேளுங்க.' },
       { q: 'வட்டி, EMI நீங்க சொல்வீங்களா?', a: 'வட்டி, EMI லெண்டர்கிட்ட இருந்து வரும், ஆளுக்கும் பைக்குக்கும் ஏத்தபடி மாறும். கையெழுத்து போடறதுக்கு முன்னாடி எல்லா கட்டணமும் சேர்ந்த முழு எண்களை லெண்டர்கிட்ட கேளுங்க.' }
     ],

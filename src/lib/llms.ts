@@ -8,7 +8,7 @@ export const summary = () =>
   [
     `# ${site.name} (${site.names.kn}, ${site.names.ta})`,
     '',
-    `> TVS two-wheelers, and second-hand two-wheelers of every make at Trust Sri Venkateshwara Motors (ground floor, 502/1, Chandapura–Anekal Road, Kavalahosahalli, Anekal; ${trustSite}/). TVS showroom: ${site.street}, ${site.locality}, ${site.region} ${site.postcode}, India. Phone ${site.phoneDisplay}. Riders come from ${site.areas.join(', ')}.`,
+    `> TVS two-wheelers, and pre-owned two-wheelers of every make at Trust Sri Venkateshwara Motors (ground floor, 502/1, Chandapura–Anekal Road, Kavalahosahalli, Anekal; ${trustSite}/). TVS showroom: ${site.street}, ${site.locality}, ${site.region} ${site.postcode}, India. Phone ${site.phoneDisplay}. Riders come from ${site.areas.join(', ')}.`,
     '',
     'Design preview, not approved by the dealer or TVS Motor Company.',
     '',

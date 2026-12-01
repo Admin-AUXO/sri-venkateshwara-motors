@@ -32,7 +32,7 @@ Everything the dealer must confirm, decide or do before the site goes live. Unti
 | 19 | Makes sold (all makes or mostly TVS), test rides, warranty, free services, return window | FAQ says "ask us"; no promise shown |
 | 20 | Who files the RC transfer and insurance change, and typical time | "Ask us to write down who files the transfer and by which date" |
 | 21 | Lenders for second-hand bikes | "Ask us which lenders work with us" |
-| 22 | Headlines "See it. Ride it. Take it home." and "Second-hand bikes. Papers shown first." (en, kn, ta) | `research/used-headlines.md`; Kannada and Tamil need a native read |
+| 22 | Headlines "See it. Ride it. Take it home." and "Pre-owned bikes. Papers shown first." (en, kn, ta), and the word "pre-owned" (ಪ್ರೀ-ಓನ್ಡ್, ப்ரீ-ஓன்ட்) in place of "second-hand" across both sites | `research/used-headlines.md`; Kannada and Tamil need a native read |
 
 ## 2. Supply
 
