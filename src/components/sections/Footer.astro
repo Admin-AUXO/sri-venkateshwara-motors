@@ -27,7 +27,7 @@ const fc = faqCopy[lang];
 const tc = trustCopy[lang];
 const u = usedCopy[lang];
 const tag = trust ? tc.footTag : fc.brandTag;
-const alt = (['kn', 'ta'] as const).filter((l) => l !== lang).map((l) => ({ l, name: `${trust ? { kn: 'ಟ್ರಸ್ಟ್ ', ta: 'டிரஸ்ட் ' }[l] : ''}${site.names[l]}` }));
+const alt = (lang === 'en' ? (['kn', 'ta'] as const) : []).map((l) => ({ l, name: `${trust ? { kn: 'ಟ್ರಸ್ಟ್ ', ta: 'டிரஸ்ட் ' }[l] : ''}${site.names[l]}` }));
 const home = langs.find((l) => l.code === lang)!.path;
 const cols: { title: string; links: [string, string][] }[] = trust
   ? [
@@ -52,7 +52,7 @@ const pageOf = (r: (typeof showrooms)[number]) => (r.brand === 'trust' ? trustHr
           <img src={url('/brand/mark-on-dark.svg')} alt="" width="44" height="44" />
           <span class="f-lockup"><Lockup trust={trust} tag={tag} tagLang={lang === 'en' ? 'en' : lang} /></span>
         </a>
-        <p class="f-alt" data-fit>{alt.map((a, i) => <>{i > 0 && <span class="f-alt-sep" aria-hidden="true">·</span>}<span lang={a.l}>{a.name}</span></>)}</p>
+        {alt.length > 0 && <p class="f-alt">{alt.map((a, i) => <>{i > 0 && <span class="f-alt-sep" aria-hidden="true">·</span>}<span lang={a.l}>{a.name}</span></>)}</p>}
       </div>
       <div class="f-act">
         <a href={telHref} class="btn btn-line btn-sm"><Icon name="phone" /><span class="num">{site.phoneDisplay}</span></a>

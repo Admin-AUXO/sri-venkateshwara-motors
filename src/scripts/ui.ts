@@ -133,30 +133,6 @@ export function spy() {
   });
 }
 
-export function fitText() {
-  const els = [...document.querySelectorAll<HTMLElement>('[data-fit]')];
-  if (!els.length) return;
-  const fit = () =>
-    els.forEach((el) => {
-      const target = (el.previousElementSibling as HTMLElement | null)?.getBoundingClientRect().width;
-      if (!target) return;
-      const size = () => {
-        el.style.fontSize = '';
-        const base = parseFloat(getComputedStyle(el).fontSize);
-        const next = (base * target) / el.scrollWidth;
-        el.style.fontSize = `${next}px`;
-        return next;
-      };
-      el.classList.remove('is-stack');
-      if (size() < 12 && el.children.length > 1) {
-        el.classList.add('is-stack');
-        size();
-      }
-    });
-  document.fonts.ready.then(fit);
-  new ResizeObserver(fit).observe(document.documentElement);
-}
-
 export function headerHide() {
   const h = document.querySelector<HTMLElement>('body > header');
   const m = document.querySelector<HTMLDetailsElement>('details.menu');

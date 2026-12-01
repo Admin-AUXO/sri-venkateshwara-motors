@@ -125,13 +125,9 @@
 }
 
 .f-alt {
-  display: block;
-  width: 100%;
-  contain: inline-size;
   margin-top: 0.75rem;
-  overflow: hidden;
   color: var(--color-mist);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   line-height: 1.4;
   text-align: left;
   white-space: nowrap;
@@ -159,13 +155,6 @@
   }
 }
 
-.f-alt.is-stack [lang] {
-  display: block;
-}
-
-.f-alt.is-stack .f-alt-sep {
-  display: none;
-}
 
 @media (min-width: 48rem) and (max-width: 63.99rem) {
   .f-brand .f-logo,

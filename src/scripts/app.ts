@@ -1,7 +1,7 @@
 import { data } from './data';
 import { openStatus } from './status';
 import { copyButtons } from './copy';
-import { steppers, tabs, railNav, countUp, menu, interest, barYield, spy, headerHide, faqMore, disclosures, fitText } from './ui';
+import { steppers, tabs, railNav, countUp, menu, interest, barYield, spy, headerHide, faqMore, disclosures } from './ui';
 import { swatches } from './choose/detail';
 import { finder, update, deepLinks } from './choose/finder';
 import { budget } from './choose/calculators';
@@ -24,4 +24,3 @@ spy();
 headerHide();
 faqMore();
 disclosures();
-fitText();
