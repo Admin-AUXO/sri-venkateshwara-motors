@@ -133,6 +133,21 @@ export function spy() {
   });
 }
 
+export function fitText() {
+  const els = [...document.querySelectorAll<HTMLElement>('[data-fit]')];
+  if (!els.length) return;
+  const fit = () =>
+    els.forEach((el) => {
+      const target = (el.previousElementSibling as HTMLElement | null)?.getBoundingClientRect().width;
+      if (!target) return;
+      el.style.fontSize = '';
+      const base = parseFloat(getComputedStyle(el).fontSize);
+      el.style.fontSize = `${(base * target) / el.scrollWidth}px`;
+    });
+  document.fonts.ready.then(fit);
+  new ResizeObserver(fit).observe(document.documentElement);
+}
+
 export function headerHide() {
   const h = document.querySelector<HTMLElement>('body > header');
   const m = document.querySelector<HTMLDetailsElement>('details.menu');

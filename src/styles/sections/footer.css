@@ -146,19 +146,20 @@
 }
 
 @media (min-width: 64rem) {
-  .f-brand .f-logo {
-    font-size: 1.75rem;
-  }
-
+  .f-brand .f-logo,
   .f-brand .f-lockup {
-    font-size: 1.75rem;
+    font-size: 2.2rem;
   }
 }
 
 
 @media (min-width: 48rem) and (max-width: 63.99rem) {
+  .f-top {
+    grid-template-columns: 1fr;
+  }
+
   .f-brand .f-logo,
   .f-brand .f-lockup {
-    font-size: 1.55rem;
+    font-size: 2rem;
   }
 }

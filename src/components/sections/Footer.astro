@@ -52,7 +52,7 @@ const pageOf = (r: (typeof showrooms)[number]) => (r.brand === 'trust' ? trustHr
           <img src={url('/brand/mark-on-dark.svg')} alt="" width="44" height="44" />
           <span class="f-lockup"><Lockup trust={trust} tag={tag} tagLang={lang === 'en' ? 'en' : lang} /></span>
         </a>
-        {alt.length > 0 && <p class="f-alt">{alt.map((a, i) => <>{i > 0 && <span class="f-alt-sep" aria-hidden="true">·</span>}<span lang={a.l}>{a.name}</span></>)}</p>}
+        {alt.length > 0 && <p class="f-alt" data-fit>{alt.map((a, i) => <>{i > 0 && <span class="f-alt-sep" aria-hidden="true">·</span>}<span lang={a.l}>{a.name}</span></>)}</p>}
       </div>
       <div class="f-act">
         <a href={telHref} class="btn btn-line btn-sm"><Icon name="phone" /><span class="num">{site.phoneDisplay}</span></a>

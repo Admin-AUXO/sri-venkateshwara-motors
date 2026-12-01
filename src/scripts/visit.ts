@@ -1,6 +1,6 @@
 import { openStatus } from './status';
 import { copyButtons } from './copy';
-import { menu, headerHide } from './ui';
+import { menu, headerHide, fitText } from './ui';
 
 type Standalone = { hours: { days: number[]; open: string; close: string }[]; t: Record<string, string> };
 
@@ -12,6 +12,7 @@ const standalone = () => {
   copyButtons();
   menu();
   headerHide();
+  fitText();
 };
 
 standalone();
