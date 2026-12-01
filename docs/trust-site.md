@@ -17,7 +17,7 @@ The second-hand showroom has its own website, built from this repo. It shares co
 | Path | What |
 |---|---|
 | `/` | Hero, stock snapshot and budget tiles, newest bikes, browse by make, how buying works, check sheet (4 of 6), sell (WhatsApp preview), FAQ, visit card with route map |
-| `/bikes/` | All bikes, filter by budget, type, make and number plate, sort by newest, price or km; filters stay in the URL so a view can be shared |
+| `/bikes/` | All bikes, filter by budget, type, make and number plate (KA / TN plate tiles), sort by newest, price or km. Budget, type and make are one chip family; make chips carry the maker's emblem and allow several makes at once (`?make=TVS,Hero`). Each option shows how many bikes it would give with the other filters, empty options go grey and dashed, and Clear filters resets them. On phones the filters fold behind a Filters button that shows how many are set; the bike count and Clear filters stay visible. Filters stay in the URL so a view can be shared |
 | `/bikes/<make>-<model>-<year>-<id>/` | One page per bike: photos, price, facts, papers to see, WhatsApp, call, share, similar bikes, `Vehicle` structured data |
 | `/sell/` | Sell or exchange, four steps |
 | `/papers/` | Six checks and the paperwork order |
@@ -43,6 +43,10 @@ A daily rebuild, or a rebuild after each sheet edit (Apps Script calling the dep
 ## Copy
 
 All copy is in `src/data/used.ts` (shared with the TVS site's teaser) and `src/data/trust.ts`, in English, Kannada and Tamil. Headline research: `research/used-headlines.md`, `research/trust-headings.md`. Tone: warm and positive; no contrast or put-down lines about other sellers, and no promises (warranty, inspection counts, RC timing) the dealer has not confirmed.
+
+## Make logos
+
+Bike cards and the bike page show each make's full logo from `src/assets/makes/<make>.svg`; the make chips (filter and home page) show the emblem alone from `src/assets/makes/emblem/<make>.svg`, the same file with its viewBox cropped to the symbol (Royal Enfield has no symbol, so its chip shows the name only) (file name is the make in lower case, spaces as hyphens: `royal-enfield.svg`). A make with no file shows its name instead. Current set: TVS, Honda, Hero, Bajaj, Yamaha, Suzuki, KTM, Royal Enfield. Honda, Hero, Bajaj, TVS and Royal Enfield come from Wikimedia Commons and Wikipedia; Yamaha, Suzuki and KTM from Simple Icons 16.39 in their brand colours. Every file is cropped to its drawing so logos of different shapes size evenly (`MakeLogo.astro` scales wide wordmarks down by their aspect ratio). Yamaha and Suzuki are symbols only, so their name is printed beside them (`emblems` in `src/lib/makes.ts`). The logos are the makers' trademarks, shown only to say which make a bike is; confirm with the dealer before launch.
 
 ## Map
 

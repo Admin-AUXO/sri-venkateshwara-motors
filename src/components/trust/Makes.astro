@@ -1,5 +1,5 @@
 ---
-import Icon from '../Icon.astro';
+import MakeMark from './MakeMark.astro';
 import type { Lang } from '../../data/i18n';
 import { tPath, type UsedBike } from '../../data/used';
 import { trustCopy } from '../../data/trust';
@@ -20,13 +20,11 @@ const makes = [...new Set(bikes.map((b) => b.make))]
 <section class="band-white py-[var(--space-section)]" aria-labelledby="makes-title">
   <div class="wrap">
     <h2 id="makes-title" class="display h-section mb-[var(--space-head)]">{tc.makesTitle}</h2>
-    <ul class="u-makes">
+    <ul class="u-chips u-makes" role="list">
       {makes.map((x) => (
         <li>
-          <a href={`${page}?make=${encodeURIComponent(x.m)}`}>
-            <span class="u-makes-name" lang="en">{x.m}</span>
-            <span class="u-makes-n">{x.n === 1 ? tc.bandOne : tc.bandCount.replace('{n}', String(x.n))}</span>
-            <Icon name="arrow" />
+          <a href={`${page}?make=${encodeURIComponent(x.m)}`} class="u-chip mk-chip" aria-label={`${x.m}, ${x.n === 1 ? tc.bandOne : tc.bandCount.replace('{n}', String(x.n))}`}>
+            <span><MakeMark make={x.m} /><span class="uf-n num">{x.n}</span></span>
           </a>
         </li>
       ))}

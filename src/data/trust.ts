@@ -19,6 +19,8 @@ export interface TrustCopy {
   sort: string;
   sorts: Record<'new' | 'low' | 'high' | 'km', string>;
   count: string;
+  clear: string;
+  filters: string;
   back: string;
   status: Record<'available' | 'reserved' | 'sold', string>;
   facts: Record<'year' | 'km' | 'owner' | 'reg' | 'kind' | 'added', string>;
@@ -83,6 +85,8 @@ export const trustCopy: Record<Lang, TrustCopy> = {
     anyReg: 'Any',
     sort: 'Sort',
     sorts: { new: 'Newest first', low: 'Price: low to high', high: 'Price: high to low', km: 'Lowest km' },
+    clear: 'Clear filters',
+    filters: 'Filters',
     count: '{n} bikes',
     back: 'All bikes',
     status: { available: 'Available', reserved: 'Reserved', sold: 'Sold' },
@@ -153,9 +157,11 @@ export const trustCopy: Record<Lang, TrustCopy> = {
     make: 'ಕಂಪನಿ',
     allMakes: 'ಎಲ್ಲಾ ಕಂಪನಿ',
     regLabel: 'ನಂಬರ್ ಪ್ಲೇಟ್',
-    anyReg: 'ಯಾವುದಾದರೂ',
+    anyReg: 'ಎಲ್ಲಾ',
     sort: 'ಕ್ರಮ',
     sorts: { new: 'ಹೊಸದು ಮೊದಲು', low: 'ಬೆಲೆ: ಕಡಿಮೆಯಿಂದ', high: 'ಬೆಲೆ: ಹೆಚ್ಚಿನಿಂದ', km: 'ಕಡಿಮೆ ಕಿಮೀ' },
+    clear: 'ಫಿಲ್ಟರ್ ತೆಗೆಯಿರಿ',
+    filters: 'ಫಿಲ್ಟರ್',
     count: '{n} ಗಾಡಿಗಳು',
     back: 'ಎಲ್ಲಾ ಗಾಡಿಗಳು',
     status: { available: 'ಲಭ್ಯವಿದೆ', reserved: 'ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ', sold: 'ಮಾರಾಟವಾಗಿದೆ' },
@@ -229,6 +235,8 @@ export const trustCopy: Record<Lang, TrustCopy> = {
     anyReg: 'எதுவும்',
     sort: 'வரிசை',
     sorts: { new: 'புதியது முதலில்', low: 'விலை: குறைவிலிருந்து', high: 'விலை: அதிகத்திலிருந்து', km: 'குறைந்த கிமீ' },
+    clear: 'ஃபில்டரை நீக்கு',
+    filters: 'ஃபில்டர்',
     count: '{n} வண்டிகள்',
     back: 'எல்லா வண்டிகளும்',
     status: { available: 'கிடைக்கும்', reserved: 'ரிசர்வ் ஆகியிருக்கு', sold: 'விற்றாச்சு' },

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import Silhouette from './Silhouette.astro';
+import MakeLogo from './MakeLogo.astro';
 import type { Lang } from '../../data/i18n';
 import { waHref } from '../../data/site';
 import { usedCopy, bandOf, bikePath, perYear, type UsedBike } from '../../data/used';
@@ -35,7 +36,7 @@ const fill = Math.min(100, Math.round((yearly / 15000) * 100));
     {b.status === 'reserved' && <span class="u-flag">{tc.status.reserved}</span>}
   </a>
   <div class="u-body">
-    <p class="u-make" lang="en">{b.make}</p>
+    <p class="u-make"><MakeLogo make={b.make} /></p>
     <H class="u-model" lang="en"><a href={href}>{b.model}</a></H>
     <dl class="u-stats">
       <div><dt>{tc.facts.year}</dt><dd class="num">{b.year}</dd></div>
@@ -47,7 +48,7 @@ const fill = Math.min(100, Math.round((yearly / 15000) * 100));
       <p class="u-price"><span class="num">{inr(b.price)}</span><small>{tc.asking}</small></p>
       <div class="u-buy-actions">
         <a href={waHref(fillWa(u.wa.bike, { bike: `${name} [${b.id.toUpperCase()}]`, year: String(b.year), km, price: inr(b.price) }))} class="btn btn-line btn-icon" target="_blank" rel="noopener" aria-label={`${u.available} ${name}`} data-ev="Used Bike Ask"><Icon name="chat" /></a>
-        <a href={href} class="btn btn-primary btn-sm">{tc.details}<Icon name="arrow" /></a>
+        <a href={href} class="btn btn-ink btn-sm">{tc.details}<Icon name="arrow" /></a>
       </div>
     </div>
   </div>

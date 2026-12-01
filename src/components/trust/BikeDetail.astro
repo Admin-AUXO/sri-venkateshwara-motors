@@ -4,6 +4,7 @@ import Icon from '../Icon.astro';
 import StockRows from './StockRows.astro';
 import PhotoSlot from '../PhotoSlot.astro';
 import Silhouette from './Silhouette.astro';
+import MakeLogo from './MakeLogo.astro';
 import Layout from './Layout.astro';
 import { langs, type Lang } from '../../data/i18n';
 import { site, waHref, telHref } from '../../data/site';
@@ -76,7 +77,7 @@ const ld = [
           )}
         </div>
         <div class="b-info">
-          <p class="u-make" lang="en">{b.make}</p>
+          <p class="u-make"><MakeLogo make={b.make} /></p>
           <h1 id="bike-title" class="display b-title" lang="en">{b.model}</h1>
           <p class:list={['b-status', `is-${b.status}`]}>{tc.status[b.status]}</p>
           <p class="b-price num">{price}</p>

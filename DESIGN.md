@@ -229,6 +229,7 @@ Easing is one curve, cubic-bezier(0.16, 1, 0.3, 1). Durations are tokens: `--dur
 - Every photo slot shows a night "photo coming soon" panel with the mark (`Ph.astro`) until a real photo is saved in `src/assets/photos/` (see `docs/photos.md`). The low-quality listing photos were removed. Link previews use `public/brand/og.png` (`tools/og.mjs`) until a storefront photo exists.
 - TVS official product images are used for illustration only until the dealer confirms permission under the TVS dealer agreement. Where one is missing the model name stands in as display type.
 - Photos get a dark gradient scrim only where text sits on them. No stock riders, no illustrated people.
+- Make logos on the Trust site are the makers' own marks in their own colours (`docs/trust-site.md`). They are content, not decoration, so the One Red Rule does not apply to them. Number plates are drawn as HSRP plates: white, ink border, blue strip on the left, for both KA and TN. On bike cards the Details button is ink, so red stays on the WhatsApp and call actions.
 - Icons are the in-house stroke set (2px, round caps, 1.15em); phone, chat and pin are filled.
 
 ## Logo

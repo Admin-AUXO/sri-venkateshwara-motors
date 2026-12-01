@@ -1,0 +1,20 @@
+---
+import { logoOf } from '../../lib/makes';
+
+interface Props {
+  make: string;
+  class?: string;
+}
+
+const { make, class: cls } = Astro.props;
+const logo = logoOf(make);
+const k = logo && logo.ratio > 1.5 ? Math.pow(logo.ratio, -0.4).toFixed(3) : '1';
+---
+{logo ? (
+  <span class:list={['mk', logo.emblem && 'is-emblem', cls]} style={`--mk-k:${k}`}>
+    <img src={logo.src} alt={logo.emblem ? '' : make} width={Math.round(100 * logo.ratio)} height="100" loading="lazy" decoding="async" />
+    {logo.emblem && <span class="mk-name" lang="en">{make}</span>}
+  </span>
+) : (
+  <span class:list={['mk', 'is-text', cls]} lang="en">{make}</span>
+)}

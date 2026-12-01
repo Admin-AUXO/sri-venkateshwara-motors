@@ -1,6 +1,8 @@
 ---
 import Icon from '../Icon.astro';
 import BikeCard from './BikeCard.astro';
+import MakeMark from './MakeMark.astro';
+import Silhouette from './Silhouette.astro';
 import type { Lang } from '../../data/i18n';
 import { waHref } from '../../data/site';
 import { usedCopy, type Band, type Kind, type UsedBike } from '../../data/used';
@@ -18,24 +20,48 @@ const u = usedCopy[lang];
 const tc = trustCopy[lang];
 const bands: (Band | 'all')[] = ['all', 'u30', 'b30', 'o60'];
 const kinds: (Kind | 'all')[] = ['all', 'bike', 'scooter', 'moped'];
-const makes = [...new Set(bikes.map((b) => b.make))].sort();
+const makes = [...new Set(bikes.map((b) => b.make))]
+  .map((m) => ({ m, n: bikes.filter((b) => b.make === m).length }))
+  .sort((a, b) => b.n - a.n || a.m.localeCompare(b.m));
+const plates = (['KA', 'TN'] as const).map((r) => ({ r, n: bikes.filter((b) => b.reg === r).length }));
+const total = bikes.length;
 ---
 {filters && (
-  <form class="u-filters" data-used-filters hidden>
-    <fieldset>
-      <legend class="label">{u.budgetLabel}</legend>
-      <div class="u-chips">{bands.map((b) => <label class="u-chip"><input type="radio" name="budget" value={b} checked={b === 'all'} /><span>{u.bands[b]}</span></label>)}</div>
-    </fieldset>
-    <fieldset>
-      <legend class="label">{u.kindLabel}</legend>
-      <div class="u-chips">{kinds.map((k) => <label class="u-chip"><input type="radio" name="type" value={k} checked={k === 'all'} /><span>{u.kinds[k]}</span></label>)}</div>
-    </fieldset>
-    <div class="u-selects">
-      <label class="u-select"><span class="label">{tc.make}</span><select name="make"><option value="all">{tc.allMakes}</option>{makes.map((m) => <option value={m} lang="en">{m}</option>)}</select></label>
-      <label class="u-select"><span class="label">{tc.regLabel}</span><select name="plate"><option value="all">{tc.anyReg}</option><option value="KA">{u.reg.KA}</option><option value="TN">{u.reg.TN}</option></select></label>
-      <label class="u-select"><span class="label">{tc.sort}</span><select name="sort">{Object.entries(tc.sorts).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
+  <form class="uf" data-used-filters hidden>
+    <button type="button" class="uf-toggle" aria-expanded="false" aria-controls="uf-body" data-used-toggle><Icon name="filter" />{tc.filters}<span class="uf-n num" data-used-active hidden></span></button>
+    <div class="uf-body" id="uf-body">
+    <div class="uf-pair">
+      <fieldset class="uf-set">
+        <legend class="label">{u.budgetLabel}</legend>
+        <div class="u-chips">{bands.map((b) => <label class="u-chip" data-opt><input type="radio" name="budget" value={b} checked={b === 'all'} /><span>{u.bands[b]}<span class="uf-n num" data-n></span></span></label>)}</div>
+      </fieldset>
+      <fieldset class="uf-set">
+        <legend class="label">{u.kindLabel}</legend>
+        <div class="u-chips">{kinds.map((k) => <label class="u-chip uf-kind" data-opt><input type="radio" name="type" value={k} checked={k === 'all'} /><span>{k !== 'all' && <Silhouette kind={k} />}{u.kinds[k]}<span class="uf-n num" data-n></span></span></label>)}</div>
+      </fieldset>
     </div>
-    <p class="u-count" data-used-count data-template={tc.count} aria-live="polite">{tc.count.replace('{n}', String(bikes.length))}</p>
+    <fieldset class="uf-set">
+      <legend class="label">{tc.make}</legend>
+      <div class="u-chips uf-makes">
+        <label class="u-chip" data-opt><input type="checkbox" name="make" value="all" checked /><span>{tc.allMakes}<span class="uf-n num" data-n>{total}</span></span></label>
+        {makes.map((x) => <label class="u-chip mk-chip" data-opt><input type="checkbox" name="make" value={x.m} /><span><MakeMark make={x.m} /><span class="uf-n num" data-n>{x.n}</span></span></label>)}
+      </div>
+    </fieldset>
+    <div class="uf-pair is-plates">
+      <fieldset class="uf-set">
+        <legend class="label">{tc.regLabel}</legend>
+        <div class="uf-plates">
+          <label class="uf-tile" data-opt><input type="radio" name="plate" value="all" checked /><span class="uf-face"><span class="uf-all">{tc.anyReg}</span><span class="uf-n num" data-n>{total}</span></span></label>
+          {plates.map((p) => <label class="uf-tile" data-opt><input type="radio" name="plate" value={p.r} /><span class="uf-face"><span class="hsrp" lang="en"><i aria-hidden="true">IND</i><b>{p.r}</b></span><span class="uf-sub">{u.reg[p.r]}</span><span class="uf-n num" data-n>{p.n}</span></span></label>)}
+        </div>
+      </fieldset>
+      <label class="u-select uf-sort"><span class="label">{tc.sort}</span><select name="sort">{Object.entries(tc.sorts).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
+    </div>
+    </div>
+    <div class="uf-foot">
+      <p class="u-count" data-used-count data-template={tc.count} aria-live="polite">{tc.count.replace('{n}', String(total))}</p>
+      <button type="reset" class="uf-clear" data-used-clear hidden>{tc.clear}</button>
+    </div>
   </form>
 )}
 <ul class="u-list" data-used-list>

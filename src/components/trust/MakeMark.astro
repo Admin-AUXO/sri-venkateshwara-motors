@@ -1,0 +1,12 @@
+---
+import { markOf } from '../../lib/makes';
+
+interface Props {
+  make: string;
+}
+
+const { make } = Astro.props;
+const mark = markOf(make);
+---
+{mark && <span class="mm" aria-hidden="true"><img src={mark.src} alt="" width={Math.round(100 * mark.ratio)} height="100" loading="lazy" decoding="async" /></span>}
+<span class="mm-name" lang="en">{make}</span>
